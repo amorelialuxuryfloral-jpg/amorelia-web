@@ -105,7 +105,7 @@ export const en = {
   home: {
     heroSubtitle: "Luxury roses, made by hand",
     heroTitle: "Luxury Rose Bouquets in Miami — Same-Day Delivery",
-    heroDescription: "Signature rose bouquets from 50 to 200 stems, in natural, painted or glitter finishes.",
+    heroDescription: "Signature rose bouquets from 50 to 300 stems, in natural, painted or glitter finishes.",
     viewBouquets: "View bouquets",
     buildYourBouquet: "Build your bouquet",
     storePickup: "Store pickup",
@@ -126,7 +126,7 @@ export const en = {
       value2Title: "Same-Day Delivery",
       value2Desc: "Up to 90 miles across Miami. Order today, delivered today.",
       value3Title: "Custom Designs",
-      value3Desc: "Personalized bouquets from 50 to 200 roses, your way.",
+      value3Desc: "Personalized bouquets from 50 to 300 roses, your way.",
       value4Title: "Hand-Crafted with Love",
       value4Desc: "Every bouquet made to order by our floral artisans.",
     },
@@ -156,13 +156,13 @@ export const en = {
     storyTitle: "Our Story",
     offeringsTitle: "Why Order from Amorelia Luxury Floral Gifts",
     p1: "Amorelia Luxury Floral Gifts is a Miami-based florist specializing in premium, hand-crafted rose bouquets. Every arrangement is made to order with fresh roses and delivered with the care your gift deserves.",
-    p2: "We offer bouquets from 50 to 200 roses, in single or mixed colors, with your choice of natural, glitter or painted finish — each one hand-arranged by our florists.",
+    p2: "We offer bouquets from 50 to 300 roses, in single or mixed colors, with your choice of natural, glitter or painted finish — each one hand-arranged by our florists.",
     p3: "Order before 3 PM for same-day delivery across Miami (up to 90 miles), pick up free at our store, or ship nationwide via FedEx. Beautiful, premium flowers at fair prices.",
     p4: "",
     p5: "",
     p6: "",
     founder: "",
-    roses: "50–200 Roses",
+    roses: "50–300 Roses",
     rosesDesc: "Per bouquet, handcrafted",
     aiPreview: "AI Preview",
     aiPreviewDesc: "See before you order",
@@ -221,12 +221,12 @@ export const en = {
     faqs: [
       { q: "Do you offer same-day flower delivery in Miami?", a: "Yes! We offer same-day delivery across Miami up to 90 miles. Order before 3PM and your bouquet will be delivered today. Minimum 2 hours preparation time." },
       { q: "How much does flower delivery cost in Miami?", a: "$30 flat rate for the first 10 miles. $1.60 per mile from 10 to 90 miles. Free in-store pickup available at 7257 NW 12th St, Miami, FL 33126." },
-      { q: "Can I choose the size and finish of my bouquet?", a: "Yes. On every bouquet you choose the number of roses (from 50 to 200) and the finish (natural, painted or glitter), and you can add accessories like a note or butterflies at checkout." },
+      { q: "Can I choose the size and finish of my bouquet?", a: "Yes. On every bouquet you choose the number of roses (from 50 to 300) and the finish (natural, painted or glitter), and you can add accessories like a note or butterflies at checkout." },
       { q: "What is the difference between glitter and natural bouquets?", a: "Natural bouquets use fresh roses in their original color. Glitter bouquets have a premium glitter coating applied to the petals for a glamorous, long-lasting effect." },
       { q: "What flowers are best for birthdays?", a: "For birthdays we recommend bright single-color bouquets like Fuchsia Glow, Golden Sunshine or Amber Radiance, or a vibrant mixed-color bouquet in the recipient's favorite tones." },
       { q: "Can I schedule a delivery for a specific time?", a: "Yes, you can request a preferred delivery window at checkout. Same-day delivery requires ordering before 3PM with a minimum 2-hour preparation time." },
       { q: "What flowers are best for quinceañeras?", a: "Popular choices include Fuchsia Glow, Blush Petals and mixed-color bouquets like Rose Harmony, in tones that match the theme." },
-      { q: "Can I order 100 roses in one bouquet?", a: "Absolutely! We offer bouquets with 50, 75, 100, 150, and 200 roses, in a range of colors and finishes." },
+      { q: "Can I order 100 roses in one bouquet?", a: "Absolutely! We offer bouquets from 50 to 300 roses, including 100, in a range of colors and finishes." },
       { q: "Do you deliver to Coral Gables, Doral, Hialeah, Kendall, Brickell?", a: "Yes! We deliver to all Miami neighborhoods and surrounding areas up to 90 miles, including Coral Gables, Doral, Hialeah, Kendall, Brickell, Wynwood, Miami Beach, and Aventura." },
       { q: "Is there a minimum order for delivery?", a: "No minimum order for delivery. Any bouquet can be delivered. Delivery starts at $30 for the first 10 miles." },
     ],
@@ -346,7 +346,7 @@ export const en = {
       },
       {
         q: "Can I choose the size and finish?",
-        a: "Yes. On every bouquet you pick the number of roses (50–200) and the finish (natural, painted or glitter), and you can add a handwritten note or butterflies at checkout.",
+        a: "Yes. On every bouquet you pick the number of roses (50–300) and the finish (natural, painted or glitter), and you can add a handwritten note or butterflies at checkout.",
       },
       {
         q: "Shipping & Delivery",
@@ -363,7 +363,7 @@ export const en = {
   bouquetProducts: {
     subtitle: "Handcrafted bouquets",
     title: "Fresh Rose Bouquets Miami",
-    description: "Hand-tied bouquets of 50 to 200 fresh roses, delivered same-day across Miami when you order before 3PM. Shop by color:",
+    description: "Hand-tied bouquets of 50 to 300 fresh roses, delivered same-day across Miami when you order before 3PM. Shop by color:",
     collectionsTitle: "Collections",
     colorsTitle: "Colors",
     seeAll: "See All",
@@ -489,7 +489,7 @@ export const en = {
     unbeatablePrices: "Premium, long-lasting roses",
     handcrafted: "Artisan bouquets, hand-tied to order",
     sameDayDelivery: "Same-day delivery across Miami",
-    rosesPerBouquet: "50 to 200 roses in every design",
+    rosesPerBouquet: "50 to 300 roses in every design",
     finishOptions: "Natural, painted or glitter finishes",
   },
 
@@ -622,7 +622,7 @@ export const en = {
   // Bouquet FAQ (translated for CollectionFAQ component)
   bouquetFaq: {
     q1: "How many roses can I order in one bouquet?",
-    a1: "Our bouquets range from 50 to 200 roses. Choose any quantity in increments of 25 during checkout.",
+    a1: "Our bouquets range from 50 to 300 roses. Each design shows its available sizes, most of them in steps of 25.",
     q2: "What finishes are available?",
     a2: "We offer three finishes: natural (fresh roses), glitter (sparkle-coated petals), and painted (custom color roses like blue, black, or green).",
     q3: "Do you offer same-day delivery for bouquets?",
@@ -682,71 +682,71 @@ export const en = {
     },
     bouquets: {
       title: "Fresh Bouquets Miami | Single Color & Mixed | Amorelia Luxury Floral Gifts",
-      description: "Handcrafted rose bouquets in Miami: single-color and mixed designs, 50 to 200 roses. Same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Handcrafted rose bouquets in Miami: single-color and mixed designs, 50 to 300 roses. Same-day delivery up to 90 miles. Order before 3PM.",
     },
     bouquetsSingleColor: {
       title: "Single Color Rose Bouquets Miami | Amorelia Luxury Floral Gifts",
-      description: "Single color rose bouquets in Miami, from 50 to 200 roses. Pick your favorite shade with same-day delivery Miami. Order now.",
+      description: "Single color rose bouquets in Miami, from 50 to 300 roses. Pick your favorite shade with same-day delivery Miami. Order now.",
       h1: "Single Color Rose Bouquets",
     },
     bouquetsMixed: {
       title: "Mixed Color Rose Bouquets Miami | Amorelia Luxury Floral Gifts",
-      description: "Mixed color rose bouquets in Miami, from 50 to 200 roses. Multicolor arrangements with same-day delivery Miami. Order yours today.",
+      description: "Mixed color rose bouquets in Miami, from 50 to 300 roses. Multicolor arrangements with same-day delivery Miami. Order yours today.",
       h1: "Mixed Color Rose Bouquets",
     },
     bouquetsZodiac: {
       title: "Zodiac Rose Bouquets Miami | Amorelia Luxury Floral Gifts",
-      description: "Zodiac rose bouquets in Miami, one design per sign, 50 to 200 roses. A unique gift with same-day delivery Miami. Order now.",
+      description: "Zodiac rose bouquets in Miami, one design per sign, 50 to 300 roses. A unique gift with same-day delivery Miami. Order now.",
       h1: "Zodiac Rose Bouquets",
     },
     bouquetsBicolor: {
       title: "Bicolor Roses Bouquet Miami | Two-Tone Roses | Amorelia Luxury Floral Gifts",
-      description: "Bicolor rose bouquets in Miami — two-tone arrangements from 50 to 200 roses with same-day delivery. Red and white and other pairings. Order now.",
+      description: "Bicolor rose bouquets in Miami — two-tone arrangements from 50 to 300 roses with same-day delivery. Red and white and other pairings. Order now.",
       h1: "Bicolor Roses Bouquet Miami",
     },
     bouquetsRedRoses: {
       title: "Red Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Red roses bouquets in Miami, from 50 to 200 roses. The classic symbol of love, handcrafted with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Red roses bouquets in Miami, from 50 to 300 roses. The classic symbol of love, handcrafted with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Red Roses in Miami",
     },
     bouquetsWhiteRoses: {
       title: "White Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "White roses bouquets in Miami, from 50 to 200 roses. Pure, elegant arrangements with same-day delivery up to 90 miles. Order yours before 3PM.",
+      description: "White roses bouquets in Miami, from 50 to 300 roses. Pure, elegant arrangements with same-day delivery up to 90 miles. Order yours before 3PM.",
       h1: "White Roses in Miami",
     },
     bouquetsPinkRoses: {
       title: "Pink Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Pink roses bouquets in Miami, from 50 to 200 roses. Soft and hot pink designs with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Pink roses bouquets in Miami, from 50 to 300 roses. Soft and hot pink designs with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Pink Roses in Miami",
     },
     bouquetsYellowRoses: {
       title: "Yellow Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Yellow roses bouquets in Miami, from 50 to 200 roses. Bright, joyful arrangements with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Yellow roses bouquets in Miami, from 50 to 300 roses. Bright, joyful arrangements with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Yellow Roses in Miami",
     },
     bouquetsBlackRoses: {
       title: "Black Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Black roses bouquets in Miami, from 50 to 200 roses. Bold, dramatic designs with same-day delivery up to 90 miles. Order yours before 3PM.",
+      description: "Black roses bouquets in Miami, from 50 to 300 roses. Bold, dramatic designs with same-day delivery up to 90 miles. Order yours before 3PM.",
       h1: "Black Roses in Miami",
     },
     bouquetsBlueRoses: {
       title: "Blue Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Blue roses bouquets in Miami, from 50 to 200 roses. Unique painted blue designs with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Blue roses bouquets in Miami, from 50 to 300 roses. Unique painted blue designs with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Blue Roses in Miami",
     },
     bouquetsPurpleRoses: {
       title: "Purple Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Purple roses bouquets in Miami, from 50 to 200 roses. Elegant, enchanting arrangements with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Purple roses bouquets in Miami, from 50 to 300 roses. Elegant, enchanting arrangements with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Purple Roses in Miami",
     },
     bouquetsOrangeRoses: {
       title: "Orange Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Orange roses bouquets in Miami, from 50 to 200 roses. Warm, vibrant designs with same-day delivery up to 90 miles. Order yours before 3PM.",
+      description: "Orange roses bouquets in Miami, from 50 to 300 roses. Warm, vibrant designs with same-day delivery up to 90 miles. Order yours before 3PM.",
       h1: "Orange Roses in Miami",
     },
     bouquetsGreenRoses: {
       title: "Green Roses in Miami | Same-Day Delivery | Amorelia Luxury Floral Gifts",
-      description: "Green roses bouquets in Miami, from 50 to 200 roses. Fresh, original arrangements with same-day delivery up to 90 miles. Order before 3PM.",
+      description: "Green roses bouquets in Miami, from 50 to 300 roses. Fresh, original arrangements with same-day delivery up to 90 miles. Order before 3PM.",
       h1: "Green Roses in Miami",
     },
     roomDecors: {
@@ -756,7 +756,7 @@ export const en = {
     },
     about: {
       title: "Miami's Premier Flower Shop | Amorelia Luxury Floral Gifts",
-      description: "Amorelia Luxury Floral Gifts is Miami's premier rose boutique. Handcrafted bouquets from 50 to 200 roses, same-day delivery up to 90 miles, free pickup.",
+      description: "Amorelia Luxury Floral Gifts is Miami's premier rose boutique. Handcrafted bouquets from 50 to 300 roses, same-day delivery up to 90 miles, free pickup.",
     },
     contact: {
       title: "Contact Amorelia Luxury Floral Gifts – Miami FL",
@@ -776,7 +776,7 @@ export const en = {
     },
     mothersDay: {
       title: "Mother's Day Flowers in Miami | Amorelia Luxury Floral Gifts",
-      description: "Limited-edition Mother's Day rose bouquets, handcrafted in Miami from $163. Choose 50 to 200 roses. Same-day delivery in Miami — order before 3 PM.",
+      description: "Limited-edition Mother's Day rose bouquets, handcrafted in Miami from $163. Choose 50 to 300 roses. Same-day delivery in Miami — order before 3 PM.",
     },
     bouquetBuilder: {
       title: "Custom Bouquet Builder Miami | Amorelia Luxury Floral Gifts",
@@ -833,7 +833,7 @@ export const en = {
     freePickup: "Free Pickup",
     freePickupDesc: "Pick up for free at 7257 NW 12th St, Miami, FL 33126.",
     customBouquets: "Custom Bouquets",
-    customBouquetsDesc: "Design your own bouquet with AI preview. 50-200 roses, any color.",
+    customBouquetsDesc: "Design your own bouquet with AI preview. 50-300 roses, any color.",
     deliveryRatesTitle: "Delivery Rates",
     rateClose: "0–5 miles",
     rateCloseDetail: "$25 flat rate",

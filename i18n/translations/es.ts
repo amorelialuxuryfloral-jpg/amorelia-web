@@ -101,7 +101,7 @@ export const es = {
   home: {
     heroSubtitle: "Rosas de lujo, hechas a mano",
     heroTitle: "Ramos de Rosas de Lujo en Miami — Entrega el Mismo Día",
-    heroDescription: "Ramos de rosas exclusivos de 50 a 200 tallos, en acabado natural, pintado o glitter.",
+    heroDescription: "Ramos de rosas exclusivos de 50 a 300 tallos, en acabado natural, pintado o glitter.",
     viewBouquets: "Ver ramos",
     buildYourBouquet: "Crea tu ramo",
     storePickup: "Recogida en tienda",
@@ -122,7 +122,7 @@ export const es = {
       value2Title: "Entrega el Mismo Día",
       value2Desc: "Hasta 90 millas en Miami. Pide hoy, recibe hoy.",
       value3Title: "Diseños Personalizados",
-      value3Desc: "Ramos personalizados de 50 a 200 rosas, a tu gusto.",
+      value3Desc: "Ramos personalizados de 50 a 300 rosas, a tu gusto.",
       value4Title: "Hechos con Amor",
       value4Desc: "Cada ramo elaborado a mano por nuestros artesanos florales.",
     },
@@ -151,13 +151,13 @@ export const es = {
     storyTitle: "Nuestra Historia",
     offeringsTitle: "Por qué comprar en Amorelia Luxury Floral Gifts",
     p1: "Amorelia Luxury Floral Gifts es una floristería de Miami especializada en ramos de rosas premium hechos a mano. Cada ramo se prepara por encargo con rosas frescas y se entrega con el cuidado que merece tu regalo.",
-    p2: "Ofrecemos ramos de 50 a 200 rosas, en un solo color o colores mezclados, con acabado natural, glitter o pintado — cada uno montado a mano por nuestros floristas.",
+    p2: "Ofrecemos ramos de 50 a 300 rosas, en un solo color o colores mezclados, con acabado natural, glitter o pintado — cada uno montado a mano por nuestros floristas.",
     p3: "Pide antes de las 3 PM para entrega el mismo día en Miami (hasta 90 millas), recoge gratis en nuestra tienda, o envía a todo el país por FedEx. Flores premium y hermosas a precios justos.",
     p4: "",
     p5: "",
     p6: "",
     founder: "",
-    roses: "50–200 Rosas",
+    roses: "50–300 Rosas",
     rosesDesc: "Por ramo, hecho a mano",
     aiPreview: "Vista Previa IA",
     aiPreviewDesc: "Ve antes de pedir",
@@ -212,12 +212,12 @@ export const es = {
     faqs: [
       { q: "¿Ofrecen envío el mismo día en Miami?", a: "¡Sí! Ofrecemos envío el mismo día en todo Miami hasta 90 millas. Pide antes de las 3PM y tu ramo será entregado hoy. Tiempo mínimo de preparación: 2 horas." },
       { q: "¿Cuánto cuesta el envío de flores en Miami?", a: "$30 tarifa fija para las primeras 10 millas. $1.60 por milla de 10 a 90 millas. Recogida gratis disponible en 7257 NW 12th St, Miami, FL 33126." },
-      { q: "¿Puedo elegir el tamaño y el acabado de mi ramo?", a: "Sí. En cada ramo eliges el número de rosas (de 50 a 200) y el acabado (natural, pintado o glitter), y puedes añadir accesorios como una nota o mariposas al finalizar el pedido." },
+      { q: "¿Puedo elegir el tamaño y el acabado de mi ramo?", a: "Sí. En cada ramo eliges el número de rosas (de 50 a 300) y el acabado (natural, pintado o glitter), y puedes añadir accesorios como una nota o mariposas al finalizar el pedido." },
       { q: "¿Cuál es la diferencia entre ramos con glitter y naturales?", a: "Los ramos naturales usan rosas frescas en su color original. Los ramos con glitter tienen un revestimiento premium de glitter aplicado a los pétalos para un efecto glamoroso y duradero." },
       { q: "¿Qué flores son mejores para cumpleaños?", a: "Para cumpleaños recomendamos ramos brillantes de un solo color como Fuchsia Glow, Golden Sunshine o Amber Radiance, o un vibrante ramo de varios colores en los tonos favoritos del destinatario." },
       { q: "¿Puedo programar una entrega para una hora específica?", a: "Sí, puedes solicitar una ventana de entrega preferida al hacer el pedido. El envío el mismo día requiere pedir antes de las 3PM con un tiempo mínimo de preparación de 2 horas." },
       { q: "¿Qué flores son mejores para quinceañeras?", a: "Las opciones populares incluyen Fuchsia Glow, Blush Petals y ramos de varios colores como Rose Harmony, en tonos que combinan con el tema." },
-      { q: "¿Puedo pedir 100 rosas en un ramo?", a: "¡Absolutamente! Ofrecemos ramos con 50, 75, 100, 150 y 200 rosas, en una variedad de colores y acabados." },
+      { q: "¿Puedo pedir 100 rosas en un ramo?", a: "¡Absolutamente! Ofrecemos ramos de 50 a 300 rosas, incluido el de 100, en una variedad de colores y acabados." },
       { q: "¿Entregan a Coral Gables, Doral, Hialeah, Kendall, Brickell?", a: "¡Sí! Entregamos a todos los vecindarios de Miami y áreas circundantes hasta 90 millas, incluyendo Coral Gables, Doral, Hialeah, Kendall, Brickell, Wynwood, Miami Beach y Aventura." },
       { q: "¿Hay un pedido mínimo para envío?", a: "No hay pedido mínimo para envío. Cualquier ramo puede ser enviado. El envío comienza en $30 para las primeras 10 millas." },
     ],
@@ -334,7 +334,7 @@ export const es = {
       },
       {
         q: "¿Puedo elegir el tamaño y el acabado?",
-        a: "Sí. En cada ramo eliges el número de rosas (50–200) y el acabado (natural, pintado o glitter), y puedes añadir una nota escrita a mano o mariposas al finalizar el pedido.",
+        a: "Sí. En cada ramo eliges el número de rosas (50–300) y el acabado (natural, pintado o glitter), y puedes añadir una nota escrita a mano o mariposas al finalizar el pedido.",
       },
       {
         q: "Envío y entrega",
@@ -350,7 +350,7 @@ export const es = {
   bouquetProducts: {
     subtitle: "Ramos artesanales",
     title: "Ramos de Rosas Frescas en Miami",
-    description: "Ramos montados a mano con 50 a 200 rosas frescas, con entrega el mismo día en todo Miami si pides antes de las 3PM. Compra por color:",
+    description: "Ramos montados a mano con 50 a 300 rosas frescas, con entrega el mismo día en todo Miami si pides antes de las 3PM. Compra por color:",
     collectionsTitle: "Colecciones",
     colorsTitle: "Colores",
     seeAll: "Ver Todos",
@@ -473,7 +473,7 @@ export const es = {
     unbeatablePrices: "Rosas premium de larga duración",
     handcrafted: "Ramos artesanales, montados a mano por encargo",
     sameDayDelivery: "Entrega el mismo día en todo Miami",
-    rosesPerBouquet: "De 50 a 200 rosas en cada diseño",
+    rosesPerBouquet: "De 50 a 300 rosas en cada diseño",
     finishOptions: "Acabado natural, pintado o glitter",
   },
 
@@ -597,7 +597,7 @@ export const es = {
 
   bouquetFaq: {
     q1: "¿Cuántas rosas puedo pedir en un ramo?",
-    a1: "Nuestros ramos van de 50 a 200 rosas. Elige cualquier cantidad en incrementos de 25 durante el pedido.",
+    a1: "Nuestros ramos van de 50 a 300 rosas. Cada diseño muestra sus tamaños disponibles, la mayoría de 25 en 25.",
     q2: "¿Qué acabados están disponibles?",
     a2: "Ofrecemos tres acabados: natural (rosas frescas), glitter (pétalos con brillo) y pintado (rosas de colores personalizados como azul, negro o verde).",
     q3: "¿Ofrecen envío el mismo día para ramos?",
@@ -653,71 +653,71 @@ export const es = {
     },
     bouquets: {
       title: "Ramos de Rosas en Miami | Un Color y Mixtos | Amorelia Luxury Floral Gifts",
-      description: "Ramos artesanales en Miami, de 50 a 200 rosas, con envío el mismo día. Flores a domicilio de tu florería de confianza. Pide ahora.",
+      description: "Ramos artesanales en Miami, de 50 a 300 rosas, con envío el mismo día. Flores a domicilio de tu florería de confianza. Pide ahora.",
     },
     bouquetsSingleColor: {
       title: "Ramos de Rosas de un Color en Miami | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas de un color en Miami, de 50 a 200 rosas. Elige tu tono favorito con envío el mismo día en Miami. Pide ahora.",
+      description: "Ramos de rosas de un color en Miami, de 50 a 300 rosas. Elige tu tono favorito con envío el mismo día en Miami. Pide ahora.",
       h1: "Ramos de Rosas de un Color",
     },
     bouquetsMixed: {
       title: "Ramos de Rosas Multicolor en Miami | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas multicolor en Miami, de 50 a 200 rosas. Arreglos de varios colores con envío el mismo día en Miami. Pide el tuyo hoy.",
+      description: "Ramos de rosas multicolor en Miami, de 50 a 300 rosas. Arreglos de varios colores con envío el mismo día en Miami. Pide el tuyo hoy.",
       h1: "Ramos de Rosas Multicolor",
     },
     bouquetsZodiac: {
       title: "Ramos del Zodiaco en Miami | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas del zodiaco en Miami, un diseño por signo, de 50 a 200 rosas. Un regalo único con envío el mismo día en Miami. Pide ahora.",
+      description: "Ramos de rosas del zodiaco en Miami, un diseño por signo, de 50 a 300 rosas. Un regalo único con envío el mismo día en Miami. Pide ahora.",
       h1: "Ramos del Zodiaco",
     },
     bouquetsBicolor: {
       title: "Ramo de Rosas Bicolor en Miami | Dos Colores | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas bicolor en Miami — de dos colores, de 50 a 200 rosas, con envío el mismo día. Rojas y blancas y otras combinaciones. Pídelo hoy.",
+      description: "Ramos de rosas bicolor en Miami — de dos colores, de 50 a 300 rosas, con envío el mismo día. Rojas y blancas y otras combinaciones. Pídelo hoy.",
       h1: "Ramo de Rosas Bicolor en Miami",
     },
     bouquetsRedRoses: {
       title: "Rosas Rojas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas rojas en Miami, de 50 a 200 rosas. El símbolo clásico del amor, hechos a mano con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas rojas en Miami, de 50 a 300 rosas. El símbolo clásico del amor, hechos a mano con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Rojas en Miami",
     },
     bouquetsWhiteRoses: {
       title: "Rosas Blancas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas blancas en Miami, de 50 a 200 rosas. Arreglos puros y elegantes con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
+      description: "Ramos de rosas blancas en Miami, de 50 a 300 rosas. Arreglos puros y elegantes con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
       h1: "Rosas Blancas en Miami",
     },
     bouquetsPinkRoses: {
       title: "Rosas Rosadas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas rosadas en Miami, de 50 a 200 rosas. Diseños en pink y hot pink con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas rosadas en Miami, de 50 a 300 rosas. Diseños en pink y hot pink con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Rosadas en Miami",
     },
     bouquetsYellowRoses: {
       title: "Rosas Amarillas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas amarillas en Miami, de 50 a 200 rosas. Arreglos alegres y luminosos con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas amarillas en Miami, de 50 a 300 rosas. Arreglos alegres y luminosos con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Amarillas en Miami",
     },
     bouquetsBlackRoses: {
       title: "Rosas Negras en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas negras en Miami, de 50 a 200 rosas. Diseños audaces y dramáticos con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
+      description: "Ramos de rosas negras en Miami, de 50 a 300 rosas. Diseños audaces y dramáticos con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
       h1: "Rosas Negras en Miami",
     },
     bouquetsBlueRoses: {
       title: "Rosas Azules en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas azules en Miami, de 50 a 200 rosas. Diseños únicos en azul pintado con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas azules en Miami, de 50 a 300 rosas. Diseños únicos en azul pintado con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Azules en Miami",
     },
     bouquetsPurpleRoses: {
       title: "Rosas Moradas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas moradas en Miami, de 50 a 200 rosas. Arreglos elegantes y encantadores con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas moradas en Miami, de 50 a 300 rosas. Arreglos elegantes y encantadores con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Moradas en Miami",
     },
     bouquetsOrangeRoses: {
       title: "Rosas Naranjas en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas naranjas en Miami, de 50 a 200 rosas. Diseños cálidos y vibrantes con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
+      description: "Ramos de rosas naranjas en Miami, de 50 a 300 rosas. Diseños cálidos y vibrantes con envío el mismo día hasta 90 millas. Pide el tuyo antes de las 3PM.",
       h1: "Rosas Naranjas en Miami",
     },
     bouquetsGreenRoses: {
       title: "Rosas Verdes en Miami | Envío el Mismo Día | Amorelia Luxury Floral Gifts",
-      description: "Ramos de rosas verdes en Miami, de 50 a 200 rosas. Arreglos frescos y originales con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
+      description: "Ramos de rosas verdes en Miami, de 50 a 300 rosas. Arreglos frescos y originales con envío el mismo día hasta 90 millas. Pide antes de las 3PM.",
       h1: "Rosas Verdes en Miami",
     },
     roomDecors: {
@@ -726,7 +726,7 @@ export const es = {
     },
     about: {
       title: "La Mejor Floristería de Miami | Amorelia Luxury Floral Gifts",
-      description: "Amorelia Luxury Floral Gifts, la boutique de rosas de referencia en Miami. Ramos artesanales de 50 a 200 rosas, envío el mismo día y recogida gratis.",
+      description: "Amorelia Luxury Floral Gifts, la boutique de rosas de referencia en Miami. Ramos artesanales de 50 a 300 rosas, envío el mismo día y recogida gratis.",
     },
     contact: {
       title: "Contacto | Amorelia Luxury Floral Gifts Miami FL",
@@ -746,7 +746,7 @@ export const es = {
     },
     mothersDay: {
       title: "Flores para el Día de la Madre en Miami | Amorelia Luxury Floral Gifts",
-      description: "Ramos de flores para mamá, edición limitada hechos a mano en Miami desde $163. De 50 a 200 rosas. Entrega el mismo día en Miami, pide antes de las 3 PM.",
+      description: "Ramos de flores para mamá, edición limitada hechos a mano en Miami desde $163. De 50 a 300 rosas. Entrega el mismo día en Miami, pide antes de las 3 PM.",
     },
     bouquetBuilder: {
       title: "Crea tu Ramo Personalizado en Miami | Amorelia Luxury Floral Gifts",
@@ -803,7 +803,7 @@ export const es = {
     freePickup: "Recogida gratuita",
     freePickupDesc: "Recoge gratis en 7257 NW 12th St, Miami, FL 33126.",
     customBouquets: "Ramos personalizados",
-    customBouquetsDesc: "Diseña tu propio ramo con vista previa por IA. De 50 a 200 rosas, en cualquier color.",
+    customBouquetsDesc: "Diseña tu propio ramo con vista previa por IA. De 50 a 300 rosas, en cualquier color.",
     deliveryRatesTitle: "Tarifas de envío",
     rateClose: "0–5 millas",
     rateCloseDetail: "25 USD tarifa fija",

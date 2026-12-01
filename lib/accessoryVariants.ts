@@ -19,6 +19,10 @@ export const GLITTER_VARIANTS: Record<number, string> = {
   150: "48213595422938",
   175: "48213595455706",
   200: "48213595488474",
+  225: "69178945306842",
+  250: "69178945339610",
+  275: "69178945372378",
+  300: "69178945405146",
 };
 
 // Baby Breath Letters or Numbers — variant by character count (1-6),
