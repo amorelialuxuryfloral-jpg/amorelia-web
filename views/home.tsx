@@ -332,11 +332,11 @@ export default async function HomeView({ language }: { language: Language }) {
       <div className="relative mt-[-1px]">
         <div className="relative bg-primary py-9 md:py-11 overflow-hidden flex items-center">
           {christmas && <SnowLayer />}
-          <div className="relative z-10 flex whitespace-nowrap w-max will-change-transform animate-marquee motion-reduce:animate-none">
+          <div className="relative z-10 flex whitespace-nowrap w-max will-change-transform animate-marquee motion-reduce:animate-none" style={{ animationDuration: "50s" }}>
             {[...Array(2)].map((_, loop) => (
               <div key={loop} className="flex items-center gap-8 md:gap-12 px-4 md:px-6 shrink-0">
                 {tickerTexts.map((text, i) => (
-                  <span key={i} className="font-body text-base md:text-lg tracking-widest uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
+                  <span key={i} className="font-body text-lg md:text-xl tracking-widest uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
                     {text}
                     {christmas ? (
                       <ChristmasBow />
