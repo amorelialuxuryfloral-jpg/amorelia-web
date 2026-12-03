@@ -141,7 +141,7 @@ export const en = {
     babyShower: "Baby Shower Flowers Miami",
     anniversaryRoses: "Anniversary Roses Miami",
     deliveryTitle: "Same-Day Rose Delivery Throughout Miami",
-    deliverySubtitleLine1: "$30 flat rate for the first 10 miles. $1.60/mile from 10 to 90 miles.",
+    deliverySubtitleLine1: "Delivery from $25 across Miami — the exact price appears when you enter the address. Order before 3PM for same-day delivery.",
     deliverySubtitleLine2: "Free pickup at our Miami studio.",
     deliveryAddress: "📍 7257 NW 12th St, Miami, FL 33126",
      hoursLine1: "Monday – Friday: 8AM – 7PM",
@@ -205,9 +205,9 @@ export const en = {
     title: "Flower Delivery Areas, Times & Pricing in Miami",
     orderBefore: "Order before 3PM for same-day delivery today",
     homeDelivery: "Home Delivery",
-    flatRate: "0–10 miles: $30 flat rate",
-    perMile: "10–90 miles: $30 + $1.60 per additional mile",
-    example: "Example: 20-mile delivery = $30 + (10 × $1.60) = $46",
+    flatRate: "0–10 miles: $25 flat rate",
+    perMile: "10–90 miles: $25 + $1.50 per additional mile",
+    example: "Example: 20-mile delivery = $25 + (10 × $1.50) = $40",
     minPrep: "Minimum 2 hours preparation time",
     freePickup: "Free In-Store Pickup",
     ready: "Ready 2 hours after placing your order",
@@ -220,7 +220,7 @@ export const en = {
     title: "Flower Delivery Miami — Frequently Asked Questions",
     faqs: [
       { q: "Do you offer same-day flower delivery in Miami?", a: "Yes! We offer same-day delivery across Miami up to 90 miles. Order before 3PM and your bouquet will be delivered today. Minimum 2 hours preparation time." },
-      { q: "How much does flower delivery cost in Miami?", a: "$30 flat rate for the first 10 miles. $1.60 per mile from 10 to 90 miles. Free in-store pickup available at 7257 NW 12th St, Miami, FL 33126." },
+      { q: "How much does flower delivery cost in Miami?", a: "$25 flat rate for the first 10 miles. $1.50 per mile from 10 to 90 miles. Free in-store pickup available at 7257 NW 12th St, Miami, FL 33126." },
       { q: "Can I choose the size and finish of my bouquet?", a: "Yes. On every bouquet you choose the number of roses (from 50 to 300) and the finish (natural, painted or glitter), and you can add accessories like a note or butterflies at checkout." },
       { q: "What is the difference between glitter and natural bouquets?", a: "Natural bouquets use fresh roses in their original color. Glitter bouquets have a premium glitter coating applied to the petals for a glamorous, long-lasting effect." },
       { q: "What flowers are best for birthdays?", a: "For birthdays we recommend bright single-color bouquets like Fuchsia Glow, Golden Sunshine or Amber Radiance, or a vibrant mixed-color bouquet in the recipient's favorite tones." },
@@ -228,7 +228,7 @@ export const en = {
       { q: "What flowers are best for quinceañeras?", a: "Popular choices include Fuchsia Glow, Blush Petals and mixed-color bouquets like Rose Harmony, in tones that match the theme." },
       { q: "Can I order 100 roses in one bouquet?", a: "Absolutely! We offer bouquets from 50 to 300 roses, including 100, in a range of colors and finishes." },
       { q: "Do you deliver to Coral Gables, Doral, Hialeah, Kendall, Brickell?", a: "Yes! We deliver to all Miami neighborhoods and surrounding areas up to 90 miles, including Coral Gables, Doral, Hialeah, Kendall, Brickell, Wynwood, Miami Beach, and Aventura." },
-      { q: "Is there a minimum order for delivery?", a: "No minimum order for delivery. Any bouquet can be delivered. Delivery starts at $30 for the first 10 miles." },
+      { q: "Is there a minimum order for delivery?", a: "No minimum order for delivery. Any bouquet can be delivered. Delivery starts at $25 for the first 10 miles." },
     ],
   },
 
@@ -350,7 +350,7 @@ export const en = {
       },
       {
         q: "Shipping & Delivery",
-        a: "Home Delivery: $30 flat for the first 10 miles, then $1.60 per additional mile (up to 90 miles). Store Pickup: Free, ready 2 hours after your order is placed. Hours: Mon–Fri 8AM–7PM · Sat 8AM–5PM · Sun Closed (Miami time). Orders placed before 3:00 PM qualify for same-day delivery.",
+        a: "Home Delivery: $25 flat for the first 10 miles, then $1.50 per additional mile (up to 90 miles). Store Pickup: Free, ready 2 hours after your order is placed. Hours: Mon–Fri 8AM–7PM · Sat 8AM–5PM · Sun Closed (Miami time). Orders placed before 3:00 PM qualify for same-day delivery.",
       },
       {
         q: "Return & Refund Policy",
@@ -764,7 +764,7 @@ export const en = {
     },
     delivery: {
       title: "Flower Delivery Areas, Times & Pricing in Miami | Amorelia Luxury Floral Gifts",
-      description: "Where, when and how much: Miami delivery areas up to 90 miles, $30 flat rate for 0-10 miles, $1.60/mile after, 3PM same-day cutoff, free pickup and FedEx nationwide.",
+      description: "Where, when and how much: Miami delivery areas up to 90 miles, $25 flat rate for 0-10 miles, $1.50/mile after, 3PM same-day cutoff, free pickup and FedEx nationwide.",
     },
     faq: {
       title: "Frequently Asked Questions | Amorelia Luxury Floral Gifts Miami",

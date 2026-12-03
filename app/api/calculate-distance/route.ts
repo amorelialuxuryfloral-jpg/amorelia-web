@@ -6,11 +6,12 @@ export const dynamic = "force-dynamic";
 
 const MAX_MILES = 90;
 
-// Amorelia: first 10 miles $30, each extra mile $1.60.
+// Amorelia: first 10 miles $25, each extra mile $1.50 (2026-12-03; keep in
+// sync with lib/deliveryPricing.ts).
 function calculateCost(miles: number): number {
   if (miles <= 0) return 0;
-  if (miles <= 10) return 30;
-  return Math.round((30 + (miles - 10) * 1.6) * 100) / 100;
+  if (miles <= 10) return 25;
+  return Math.round((25 + (miles - 10) * 1.5) * 100) / 100;
 }
 
 interface StructuredAddress {

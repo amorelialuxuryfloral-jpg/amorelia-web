@@ -11,7 +11,7 @@ import { FOTO_DE_PORTADA, FOTO_DE_PORTADA_SRCSET } from "@/lib/constants";
 import { COLOR_COLLECTIONS, productsForColor, colorCollectionForProduct } from "@/lib/colorCollections";
 import { bouquetProducts } from "@/lib/catalogData";
 import { occasionsByTier } from "@/lib/occasionPagesData";
-import { landingPages } from "@/lib/landingPagesData";
+import { BARRIO_PAGES } from "@/lib/barrioPages";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import GoogleLogo from "@/components/GoogleLogo";
 import HappyCustomersLine from "@/components/HappyCustomersLine";
@@ -127,12 +127,11 @@ export default async function HomeView({ language }: { language: Language }) {
   // Barrio pages are EN-only canonicals → the href always points to the EN
   // page, but the CHIP LABEL follows the current language so the ES home isn't
   // peppered with English ("Flores en Brickell" vs "Flower Delivery in Brickell").
-  const neighborhoods = landingPages
-    .filter((p) => p.type === "neighborhood")
-    .map((p) => {
-      const name = p.h1.replace("Flower Delivery in ", "").replace(/,? Miami$/, "").trim();
-      return { href: `/${p.slug}`, label: isEs ? `Flores en ${name}` : `Flower Delivery in ${name}` };
-    });
+  // Barrio pages (lib/barrioPages.ts, restored 2026-12-03): real links.
+  const neighborhoods = BARRIO_PAGES.map((b) => ({
+    href: isEs ? `/es/${b.slugEs}` : `/${b.slug}`,
+    label: isEs ? `Flores en ${b.name}` : `Flower Delivery in ${b.name}`,
+  }));
 
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
@@ -430,16 +429,14 @@ export default async function HomeView({ language }: { language: Language }) {
             <p className="text-primary font-body text-sm font-semibold mt-3">{t("home.deliveryAddress")}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-10">
-            {/* Plain labels, not links: the barrio landing pages were removed
-                in the Amorelia rebuild (they 404'd). Restore <Link> once the
-                pages exist again. */}
             {neighborhoods.map((n) => (
-              <span
+              <Link
                 key={n.href}
-                className="px-4 py-2 rounded-full bg-muted text-muted-foreground font-body text-xs md:text-sm"
+                href={n.href}
+                className="px-4 py-2 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground font-body text-xs md:text-sm transition-all"
               >
                 {n.label}
-              </span>
+              </Link>
             ))}
           </div>
           <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-lg">

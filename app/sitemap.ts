@@ -3,6 +3,7 @@ import { BASE_URL } from "@/lib/seo";
 import { COLOR_COLLECTIONS } from "@/lib/colorCollections";
 import { bouquetProducts } from "@/lib/catalogData";
 import { BOUQUET_SLUGS, slugForHandle, slugEsForHandle, isZodiacBouquetHandle } from "@/lib/bouquetSlugs";
+import { BARRIO_PAGES } from "@/lib/barrioPages";
 
 export const revalidate = 3600;
 
@@ -45,6 +46,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((p) => p.shopifyHandle)
       .filter((h) => BOUQUET_SLUGS[h] && !isZodiacBouquetHandle(h))
       .map((h) => ({ en: `/bouquets/${slugForHandle(h)}`, es: `/bouquets/${slugEsForHandle(h)}` })),
+    // Páginas de barrio (entrega por zona, 2026-12-03).
+    ...BARRIO_PAGES.map((b) => ({ en: `/${b.slug}`, es: `/${b.slugEs}` })),
     // Informativas.
     { en: "/delivery" },
     { en: "/faq" },

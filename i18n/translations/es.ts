@@ -137,7 +137,7 @@ export const es = {
     babyShower: "Flores para Baby Shower en Miami",
     anniversaryRoses: "Rosas de Aniversario en Miami",
     deliveryTitle: "Entrega de Rosas el Mismo Día en Todo Miami",
-    deliverySubtitleLine1: "$30 tarifa fija para las primeras 10 millas. $1.60/milla de 10 a 90 millas.",
+    deliverySubtitleLine1: "Entrega desde $25 en todo Miami: el precio exacto aparece al escribir la dirección. Pide antes de las 3PM y llega el mismo día.",
     deliverySubtitleLine2: "Recogida gratis en nuestro estudio de Miami.",
     deliveryAddress: "📍 7257 NW 12th St, Miami, FL 33126",
     hoursLine1: "Lunes – Viernes: 8AM – 7PM",
@@ -197,9 +197,9 @@ export const es = {
     title: "Zonas, Horarios y Tarifas de Entrega de Flores en Miami",
     orderBefore: "Pide antes de las 3PM para envío hoy mismo",
     homeDelivery: "Envío a Domicilio",
-    flatRate: "0–10 millas: $30 tarifa fija",
-    perMile: "10–90 millas: $30 + $1.60 por milla adicional",
-    example: "Ejemplo: envío de 20 millas = $30 + (10 × $1.60) = $46",
+    flatRate: "0–10 millas: $25 tarifa fija",
+    perMile: "10–90 millas: $25 + $1.50 por milla adicional",
+    example: "Ejemplo: envío de 20 millas = $25 + (10 × $1.50) = $40",
     minPrep: "Tiempo mínimo de preparación: 2 horas",
     freePickup: "Recogida Gratis en Tienda",
     ready: "Listo 2 horas después de realizar tu pedido",
@@ -211,7 +211,7 @@ export const es = {
     title: "Envío de Flores en Miami — Preguntas Frecuentes",
     faqs: [
       { q: "¿Ofrecen envío el mismo día en Miami?", a: "¡Sí! Ofrecemos envío el mismo día en todo Miami hasta 90 millas. Pide antes de las 3PM y tu ramo será entregado hoy. Tiempo mínimo de preparación: 2 horas." },
-      { q: "¿Cuánto cuesta el envío de flores en Miami?", a: "$30 tarifa fija para las primeras 10 millas. $1.60 por milla de 10 a 90 millas. Recogida gratis disponible en 7257 NW 12th St, Miami, FL 33126." },
+      { q: "¿Cuánto cuesta el envío de flores en Miami?", a: "$25 tarifa fija para las primeras 10 millas. $1.50 por milla de 10 a 90 millas. Recogida gratis disponible en 7257 NW 12th St, Miami, FL 33126." },
       { q: "¿Puedo elegir el tamaño y el acabado de mi ramo?", a: "Sí. En cada ramo eliges el número de rosas (de 50 a 300) y el acabado (natural, pintado o glitter), y puedes añadir accesorios como una nota o mariposas al finalizar el pedido." },
       { q: "¿Cuál es la diferencia entre ramos con glitter y naturales?", a: "Los ramos naturales usan rosas frescas en su color original. Los ramos con glitter tienen un revestimiento premium de glitter aplicado a los pétalos para un efecto glamoroso y duradero." },
       { q: "¿Qué flores son mejores para cumpleaños?", a: "Para cumpleaños recomendamos ramos brillantes de un solo color como Fuchsia Glow, Golden Sunshine o Amber Radiance, o un vibrante ramo de varios colores en los tonos favoritos del destinatario." },
@@ -219,7 +219,7 @@ export const es = {
       { q: "¿Qué flores son mejores para quinceañeras?", a: "Las opciones populares incluyen Fuchsia Glow, Blush Petals y ramos de varios colores como Rose Harmony, en tonos que combinan con el tema." },
       { q: "¿Puedo pedir 100 rosas en un ramo?", a: "¡Absolutamente! Ofrecemos ramos de 50 a 300 rosas, incluido el de 100, en una variedad de colores y acabados." },
       { q: "¿Entregan a Coral Gables, Doral, Hialeah, Kendall, Brickell?", a: "¡Sí! Entregamos a todos los vecindarios de Miami y áreas circundantes hasta 90 millas, incluyendo Coral Gables, Doral, Hialeah, Kendall, Brickell, Wynwood, Miami Beach y Aventura." },
-      { q: "¿Hay un pedido mínimo para envío?", a: "No hay pedido mínimo para envío. Cualquier ramo puede ser enviado. El envío comienza en $30 para las primeras 10 millas." },
+      { q: "¿Hay un pedido mínimo para envío?", a: "No hay pedido mínimo para envío. Cualquier ramo puede ser enviado. El envío comienza en $25 para las primeras 10 millas." },
     ],
   },
 
@@ -338,7 +338,7 @@ export const es = {
       },
       {
         q: "Envío y entrega",
-        a: "Envío a domicilio: $30 fijo para las primeras 10 millas, luego $1.60 por cada milla adicional (hasta 90 millas). Recogida en tienda: Gratis, lista 2 horas después de realizar el pedido. Horario: Lun–Vie 8AM–7PM · Sáb 8AM–5PM · Dom Cerrado (hora de Miami). Los pedidos realizados antes de las 3:00 PM califican para entrega el mismo día.",
+        a: "Envío a domicilio: $25 fijo para las primeras 10 millas, luego $1.50 por cada milla adicional (hasta 90 millas). Recogida en tienda: Gratis, lista 2 horas después de realizar el pedido. Horario: Lun–Vie 8AM–7PM · Sáb 8AM–5PM · Dom Cerrado (hora de Miami). Los pedidos realizados antes de las 3:00 PM califican para entrega el mismo día.",
       },
       {
         q: "Política de devoluciones y reembolsos",
@@ -734,7 +734,7 @@ export const es = {
     },
     delivery: {
       title: "Zonas, Horarios y Tarifas — Flores a Domicilio en Miami | Amorelia Luxury Floral Gifts",
-      description: "Dónde, cuándo y cuánto: flores a domicilio en Miami hasta 90 millas, tarifa de $30 (0-10 millas) y $1.60/milla después, corte de las 3PM, recogida gratis y envío FedEx nacional.",
+      description: "Dónde, cuándo y cuánto: flores a domicilio en Miami hasta 90 millas, tarifa de $25 (0-10 millas) y $1.50/milla después, corte de las 3PM, recogida gratis y envío FedEx nacional.",
     },
     faq: {
       title: "Preguntas Frecuentes | Amorelia Luxury Floral Gifts Miami",

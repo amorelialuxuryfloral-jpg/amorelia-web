@@ -149,8 +149,8 @@ const nextConfig: NextConfig = {
       // pages stay; their directory lives on the home ("Neighborhoods" section).
       { source: "/flower-shop-miami", destination: "/", permanent: true },
       { source: "/es/floristeria-miami", destination: "/es", permanent: true },
-      { source: "/flower-delivery-wynwood", destination: "/", permanent: true },
-      { source: "/es/flower-delivery-wynwood", destination: "/es", permanent: true },
+      // /flower-delivery-wynwood is a live barrio page again (2026-12-03,
+      // lib/barrioPages.ts); its old 301 to the home was removed.
 
       // ── Legacy aliases carried over from the SPA router (301s) ──
       // Old builder URL.

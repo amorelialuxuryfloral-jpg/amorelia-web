@@ -1,12 +1,13 @@
 /**
  * Amorelia delivery cost based on miles.
- * 0-10 miles: $30 flat
- * 10-90 miles: $30 + $1.60 per mile over 10
+ * 0-10 miles: $25 flat
+ * 10-90 miles: $25 + $1.50 per mile over 10
+ * (Tariff approved by Diego, 2026-12-03; was $30 + $1.60.)
  */
 export function calculateDeliveryCost(miles: number): number {
   if (miles <= 0) return 0;
-  if (miles <= 10) return 30;
-  return Math.round((30 + (miles - 10) * 1.60) * 100) / 100;
+  if (miles <= 10) return 25;
+  return Math.round((25 + (miles - 10) * 1.5) * 100) / 100;
 }
 
 /**

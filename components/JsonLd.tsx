@@ -91,7 +91,7 @@ export const serviceSchema = () => ({
   name: "Same-Day Flower Delivery Miami",
   provider: { "@id": "https://amorelialuxuryfloral.com/#localbusiness" },
   areaServed: { "@type": "City", name: "Miami" },
-  description: "Same-day flower delivery across Miami up to 90 miles. Order before 3PM. $30 flat rate for 0-10 miles, $1.60/mile after.",
+  description: "Same-day flower delivery across Miami up to 90 miles. Order before 3PM. $25 flat rate for 0-10 miles, $1.50/mile after.",
   offers: { "@type": "Offer", price: "30.00", priceCurrency: "USD" },
 });
 
@@ -270,7 +270,7 @@ export const blogPostingSchema = (args: {
 
 export const homepageFaqs = [
   { question: "Do you offer same-day flower delivery in Miami?", answer: "Yes! We offer same-day delivery across Miami up to 90 miles. Order before 3PM and your bouquet will be delivered today. Minimum 2 hours preparation time." },
-  { question: "How much does flower delivery cost in Miami?", answer: "$30 flat rate for the first 10 miles. $1.60 per mile from 10 to 90 miles. Free in-store pickup available at 7257 NW 12th St, Miami, FL 33126." },
+  { question: "How much does flower delivery cost in Miami?", answer: "$25 flat rate for the first 10 miles. $1.50 per mile from 10 to 90 miles. Free in-store pickup available at 7257 NW 12th St, Miami, FL 33126." },
   { question: "Can I choose the size and finish of my bouquet?", answer: "Yes. On every bouquet you choose the number of roses (from 50 to 300), the finish (natural, painted or glitter) and can add accessories like a note or butterflies at checkout." },
   { question: "What is the difference between glitter and natural bouquets?", answer: "Natural bouquets use fresh roses in their original color. Glitter bouquets have a premium glitter coating applied to the petals for a glamorous, long-lasting effect." },
   { question: "What flowers are best for birthdays?", answer: "For birthdays we recommend bright single-color bouquets like Fuchsia Glow, Golden Sunshine or Amber Radiance, or a vibrant mixed-color bouquet in the recipient's favorite tones." },
