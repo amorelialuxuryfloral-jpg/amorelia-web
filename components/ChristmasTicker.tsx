@@ -18,7 +18,7 @@ export function isChristmasSeason(): boolean {
 export const ChristmasBow = () => (
   <svg
     viewBox="0 0 30 22"
-    className="w-8 h-6 md:w-10 md:h-7 shrink-0"
+    className="w-9 h-7 md:w-11 md:h-8 shrink-0"
     aria-hidden="true"
     focusable="false"
   >
