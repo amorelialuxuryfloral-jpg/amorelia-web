@@ -209,7 +209,8 @@ const FedExShippingOptions = ({
     onSelect(
       {
         miles,
-        cost: opt.amount,
+        // Diego (2026-12-03): no cents — round FedEx up to the next whole dollar.
+        cost: Math.ceil(opt.amount),
         address: fullAddress,
         structuredAddress: recipient,
       },
@@ -286,7 +287,7 @@ const FedExShippingOptions = ({
                   </div>
                 </div>
                 <p className="font-body text-base font-bold text-primary shrink-0">
-                  ${opt.amount.toFixed(2)}
+                  ${Math.ceil(opt.amount)}
                 </p>
               </button>
             );
