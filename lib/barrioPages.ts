@@ -37,6 +37,8 @@ export interface BarrioPage {
   colors: string[];
   /** Slugs (EN) of nearby barrio pages. */
   nearby: string[];
+  /** Room decoration is offered here (zones confirmed by Diego, CLAUDE.md). */
+  roomDecor?: boolean;
   en: BarrioCopy;
   es: BarrioCopy;
 }
@@ -45,6 +47,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Doral (5 mi) ─────────────────────────────
   {
     slug: "flower-delivery-doral",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-doral",
     name: "Doral",
     miles: 5,
@@ -59,7 +62,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Because we are so close, Doral is one of our fastest deliveries. And if you are nearby, you can pick it up yourself in minutes — store pickup is free.",
       bouquetsTitle: "Bouquets Doral loves",
       occasionsTitle: "Celebrations in Doral",
-      occasions: "Office birthdays, a surprise for a coworker, an anniversary at home or a big family celebration — Doral never runs out of reasons. Choose from 50 to 300 roses and add a handwritten note, butterflies or balloons.",
+      occasions: "Office birthdays, a surprise for a coworker, an anniversary at home or a big family celebration — Doral never runs out of reasons. Choose your size (up to 300 roses) and add a handwritten note, butterflies or balloons.",
       faqs: [
         { q: "Can you deliver flowers to an office in Doral?", a: "Yes. Many of our Doral orders go to offices and warehouses. Add the company name, the recipient and a phone number so reception can deliver it." },
         { q: "How much is flower delivery in Doral?", a: "From about {price}, depending on the exact address. Since our atelier is in the area, store pickup is also a quick, free option." },
@@ -68,16 +71,16 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Doral | Ramos de rosas el mismo día",
-      seoDescription: "Nuestro taller está a solo {miles} millas de Doral: tus rosas llegan frescas y rápido. Entrega el mismo día antes de las 3 PM desde aprox. {price}, o recogida gratis.",
+      seoDescription: "Nuestro estudio está a solo {miles} millas de Doral: tus rosas llegan frescas y rápido. Entrega el mismo día antes de las 3 PM desde aprox. {price}, o recogida gratis.",
       h1: "Ramos de rosas a domicilio en Doral",
-      intro: "Doral es prácticamente nuestro barrio: nuestro taller en la NW 12th St está a pocos minutos. Eso significa que tu ramo pasa menos tiempo en la carretera y llega más bonito, ya sea a una oficina cerca del aeropuerto, a una casa en una de las urbanizaciones cerradas de Doral o a una cena en Downtown Doral.",
+      intro: "Doral es prácticamente nuestro barrio: nuestro estudio en la NW 12th St está a pocos minutos. Eso significa que tu ramo pasa menos tiempo en la carretera y llega más bonito, ya sea a una oficina cerca del aeropuerto, a una casa en una de las urbanizaciones cerradas de Doral o a una cena en Downtown Doral.",
       deliveryNote: "Como estamos tan cerca, Doral es de nuestras entregas más rápidas. Y si estás por la zona, puedes recogerlo tú mismo en minutos: la recogida en tienda es gratis.",
       bouquetsTitle: "Los ramos favoritos en Doral",
       occasionsTitle: "Celebraciones en Doral",
-      occasions: "Cumpleaños en la oficina, una sorpresa para un compañero de trabajo, un aniversario en casa o una gran celebración familiar: en Doral nunca faltan motivos. Elige de 50 a 300 rosas y añade una nota escrita a mano, mariposas o globos.",
+      occasions: "Cumpleaños en la oficina, una sorpresa para un compañero de trabajo, un aniversario en casa o una gran celebración familiar: en Doral nunca faltan motivos. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano, mariposas o globos.",
       faqs: [
         { q: "¿Entregan flores en oficinas de Doral?", a: "Sí. Muchos de nuestros pedidos en Doral van a oficinas y almacenes. Indica el nombre de la empresa, el de la persona y un teléfono para que la recepción lo entregue." },
-        { q: "¿Cuánto cuesta la entrega de flores en Doral?", a: "Desde aprox. {price}, según la dirección exacta. Como nuestro taller está en la zona, la recogida en tienda también es una opción rápida y gratis." },
+        { q: "¿Cuánto cuesta la entrega de flores en Doral?", a: "Desde aprox. {price}, según la dirección exacta. Como nuestro estudio está en la zona, la recogida en tienda también es una opción rápida y gratis." },
         { q: "¿Qué tan rápido llegan las rosas en Doral?", a: "Pide antes de las 3 PM, de lunes a sábado, para recibirlas el mismo día. Cada ramo se prepara por encargo, así que cuenta con al menos 2 horas de preparación." },
       ],
     },
@@ -86,6 +89,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Hialeah (6 mi) ───────────────────────────
   {
     slug: "flower-delivery-hialeah",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-hialeah",
     name: "Hialeah",
     miles: 6,
@@ -100,7 +104,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Hialeah is one of the closest areas to our atelier, which keeps delivery quick and affordable.",
       bouquetsTitle: "Classic bouquets for Hialeah",
       occasionsTitle: "Reasons to send roses in Hialeah",
-      occasions: "Mother's Day, quinceañeras, birthdays with the whole family or a simple \"te quiero\": when the occasion is big, the bouquet should be too. Choose from 50 to 300 roses, natural or with glitter, and add a teddy bear or balloons.",
+      occasions: "Mother's Day, quinceañeras, birthdays with the whole family or a simple \"te quiero\": when the occasion is big, the bouquet should be too. Choose your size (up to 300 roses), natural or with glitter, and add a teddy bear or balloons.",
       faqs: [
         { q: "Do you deliver for quinceañeras in Hialeah?", a: "Yes. A large bouquet makes a beautiful gift for the quinceañera. Tell us the time of the celebration in the notes and order a day ahead for big sizes." },
         { q: "How much does flower delivery to Hialeah cost?", a: "From about {price}, depending on the exact address. You see the final price before paying, and store pickup is free." },
@@ -109,13 +113,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Hialeah | Ramos de rosas el mismo día",
-      seoDescription: "Ramos de rosas a domicilio en Hialeah, a solo {miles} millas de nuestro taller en Miami. Pide antes de las 3 PM y llega el mismo día; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Hialeah, a solo {miles} millas de nuestro estudio en Miami. Pide antes de las 3 PM y llega el mismo día; desde aprox. {price}.",
       h1: "Flores a domicilio en Hialeah",
-      intro: "En Hialeah las celebraciones son cosa de familia: desde la Palm Avenue hasta las calles alrededor del histórico Hialeah Park, la ciudad de los flamencos sabe festejar. Nuestro taller está justo al lado, así que podemos llevarle tus rosas a mamá, a tu pareja o a la quinceañera del año el mismo día.",
-      deliveryNote: "Hialeah es de las zonas más cercanas a nuestro taller, por eso la entrega es rápida y económica.",
+      intro: "En Hialeah las celebraciones son cosa de familia: desde la Palm Avenue hasta las calles alrededor del histórico Hialeah Park, la ciudad de los flamencos sabe festejar. Nuestro estudio está justo al lado, así que podemos llevarle tus rosas a mamá, a tu pareja o a la quinceañera del año el mismo día.",
+      deliveryNote: "Hialeah es de las zonas más cercanas a nuestro estudio, por eso la entrega es rápida y económica.",
       bouquetsTitle: "Ramos clásicos para Hialeah",
       occasionsTitle: "Motivos para regalar rosas en Hialeah",
-      occasions: "El Día de las Madres, los quince, un cumpleaños con toda la familia o un simple «te quiero»: cuando la ocasión es grande, el ramo también. Elige de 50 a 300 rosas, naturales o con brillo, y añade un oso de peluche o globos.",
+      occasions: "El Día de las Madres, los quince, un cumpleaños con toda la familia o un simple «te quiero»: cuando la ocasión es grande, el ramo también. Elige el tamaño (hasta 300 rosas), naturales o con brillo, y añade un oso de peluche o globos.",
       faqs: [
         { q: "¿Hacen ramos para quinceañeras en Hialeah?", a: "Sí. Un ramo grande es un regalo precioso para la quinceañera. Indica la hora de la fiesta en las notas y, para tamaños grandes, pide con un día de antelación." },
         { q: "¿Cuánto cuesta la entrega de flores en Hialeah?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar, y la recogida en tienda es gratis." },
@@ -127,6 +131,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Brickell (11 mi) ─────────────────────────
   {
     slug: "flower-delivery-brickell",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-brickell",
     name: "Brickell",
     miles: 11,
@@ -141,7 +146,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For residential towers and offices, add the building name, the unit or floor and a phone number so the front desk can receive it.",
       bouquetsTitle: "Bouquets our clients choose for Brickell",
       occasionsTitle: "For every occasion",
-      occasions: "Birthdays at the office, a congratulations on a new apartment, an anniversary dinner or a simple \"thinking of you\": choose from 50 to 300 roses, in natural, painted or glitter finishes, and add a handwritten note.",
+      occasions: "Birthdays at the office, a congratulations on a new apartment, an anniversary dinner or a simple \"thinking of you\": choose your size (up to 300 roses), in natural, painted or glitter finishes, and add a handwritten note.",
       faqs: [
         { q: "Can you deliver to an office or a residential tower in Brickell?", a: "Yes. Add the building name, the unit or floor and a phone number in the delivery notes so the bouquet reaches the right person." },
         { q: "How much is flower delivery to Brickell?", a: "From about {price}, depending on the exact address. You see the final price before paying." },
@@ -150,13 +155,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Brickell | Ramos de rosas el mismo día",
-      seoDescription: "Ramos de rosas a domicilio en Brickell el mismo día, desde nuestro taller en Miami a {miles} millas. Pide antes de las 3 PM; entrega desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Brickell el mismo día, desde nuestro estudio en Miami a {miles} millas. Pide antes de las 3 PM; entrega desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Brickell",
-      intro: "En Brickell todo va rápido, y un ramo de rosas frescas es de los pocos regalos que todavía hacen que alguien se detenga. Armamos cada ramo a mano y por encargo en nuestro taller de Miami, y lo entregamos en Brickell el mismo día: en una torre de Brickell Avenue, en un apartamento de Brickell Key o en una mesa de Mary Brickell Village.",
+      intro: "En Brickell todo va rápido, y un ramo de rosas frescas es de los pocos regalos que todavía hacen que alguien se detenga. Armamos cada ramo a mano y por encargo en nuestro estudio de Miami, y lo entregamos en Brickell el mismo día: en una torre de Brickell Avenue, en un apartamento de Brickell Key o en una mesa de Mary Brickell Village.",
       deliveryNote: "Para torres residenciales y oficinas, indica el nombre del edificio, el apartamento o piso y un teléfono para que la recepción lo reciba.",
       bouquetsTitle: "Ramos que más se eligen para Brickell",
       occasionsTitle: "Para cada ocasión",
-      occasions: "Un cumpleaños en la oficina, una felicitación por el apartamento nuevo, una cena de aniversario o un simple «pienso en ti»: elige de 50 a 300 rosas, con acabado natural, pintado o con brillo, y añade una nota escrita a mano.",
+      occasions: "Un cumpleaños en la oficina, una felicitación por el apartamento nuevo, una cena de aniversario o un simple «pienso en ti»: elige el tamaño (hasta 300 rosas), con acabado natural, pintado o con brillo, y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en oficinas y torres residenciales de Brickell?", a: "Sí. Escribe en las notas el nombre del edificio, el apartamento o piso y un teléfono para que el ramo llegue a la persona correcta." },
         { q: "¿Cuánto cuesta la entrega de flores en Brickell?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar." },
@@ -168,6 +173,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Miami Beach (14 mi) ──────────────────────
   {
     slug: "flower-delivery-miami-beach",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-miami-beach",
     name: "Miami Beach",
     miles: 14,
@@ -182,7 +188,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Sending roses to a hotel? Add the hotel name, the guest's full name as on the reservation and the room number if you have it.",
       bouquetsTitle: "Bouquets with a beach mood",
       occasionsTitle: "Celebrating on the Beach",
-      occasions: "Birthdays on vacation, honeymoons, anniversaries, a romantic surprise in a hotel room or a welcome for family visiting for the holidays. Choose from 50 to 300 roses and add balloons or a handwritten note.",
+      occasions: "Birthdays on vacation, honeymoons, anniversaries, a romantic surprise in a hotel room or a welcome for family visiting for the holidays. Choose your size (up to 300 roses) and add balloons or a handwritten note.",
       faqs: [
         { q: "Can you deliver roses to a hotel in Miami Beach?", a: "Yes. Include the hotel name, the guest's name as it appears on the reservation and a phone number; the front desk usually receives it for the guest." },
         { q: "How much is flower delivery to Miami Beach?", a: "From about {price}, depending on whether the address is in South Beach, Mid-Beach or North Beach. You see the exact price before paying." },
@@ -193,11 +199,11 @@ export const BARRIO_PAGES: BarrioPage[] = [
       seoTitle: "Flores a domicilio en Miami Beach | Rosas a hoteles y casas",
       seoDescription: "Ramos de rosas a domicilio en todo Miami Beach: South Beach, Mid-Beach y North Beach. El mismo día si pides antes de las 3 PM; desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Miami Beach",
-      intro: "Desde los hoteles Art Decó de Ocean Drive hasta las tiendas de Lincoln Road y las calles más tranquilas de Mid-Beach y North Beach, Miami Beach es donde la gente viene a celebrar. Cruzamos el puente con tu ramo armado a mano en nuestro taller de Miami, listo para una habitación de hotel, un condominio frente al mar o una casa de familia.",
+      intro: "Desde los hoteles Art Decó de Ocean Drive hasta las tiendas de Lincoln Road y las calles más tranquilas de Mid-Beach y North Beach, Miami Beach es donde la gente viene a celebrar. Cruzamos el puente con tu ramo armado a mano en nuestro estudio de Miami, listo para una habitación de hotel, un condominio frente al mar o una casa de familia.",
       deliveryNote: "¿Envías rosas a un hotel? Indica el nombre del hotel, el nombre completo del huésped tal como está en la reserva y el número de habitación si lo tienes.",
       bouquetsTitle: "Ramos con aire de playa",
       occasionsTitle: "Celebrar en la playa",
-      occasions: "Cumpleaños de vacaciones, lunas de miel, aniversarios, una sorpresa romántica en la habitación del hotel o la bienvenida a la familia que viene en las fiestas. Elige de 50 a 300 rosas y añade globos o una nota escrita a mano.",
+      occasions: "Cumpleaños de vacaciones, lunas de miel, aniversarios, una sorpresa romántica en la habitación del hotel o la bienvenida a la familia que viene en las fiestas. Elige el tamaño (hasta 300 rosas) y añade globos o una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan rosas en hoteles de Miami Beach?", a: "Sí. Indica el nombre del hotel, el del huésped tal como aparece en la reserva y un teléfono; normalmente la recepción lo recibe para el huésped." },
         { q: "¿Cuánto cuesta la entrega de flores en Miami Beach?", a: "Desde aprox. {price}, según si la dirección está en South Beach, Mid-Beach o North Beach. Ves el precio exacto antes de pagar." },
@@ -209,6 +215,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Coral Gables (7 mi) ──────────────────────
   {
     slug: "flower-delivery-coral-gables",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-coral-gables",
     name: "Coral Gables",
     miles: 7,
@@ -223,26 +230,26 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Coral Gables is close to our atelier, so delivery stays at our base rate for most addresses.",
       bouquetsTitle: "Refined bouquets for Coral Gables",
       occasionsTitle: "Moments in The City Beautiful",
-      occasions: "Graduations at the University of Miami, anniversaries, dinner on Miracle Mile, a new baby or a thank-you that deserves more than a card. Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "Graduations at the University of Miami, anniversaries, dinner on Miracle Mile, a new baby or a thank-you that deserves more than a card. Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Can you deliver to the University of Miami area?", a: "Yes. For a dorm or campus building, add the recipient's full name, the building and a phone number; for graduations, tell us the time in the notes." },
         { q: "How much is flower delivery in Coral Gables?", a: "From about {price} for most addresses. You see the exact price before paying." },
-        { q: "Which bouquet is best for a classic, elegant gift?", a: "White roses like Ivory Elegance, or red and white like Crimson & Ivory, are timeless choices. You can choose from 50 to 300 roses." },
+        { q: "Which bouquet is best for a classic, elegant gift?", a: "White roses like Ivory Elegance, or red and white like Crimson & Ivory, are timeless choices. You can choose your size (up to 300 roses)." },
       ],
     },
     es: {
       seoTitle: "Flores a domicilio en Coral Gables | Ramos de rosas elegantes",
-      seoDescription: "Ramos de rosas elegantes a domicilio en Coral Gables, a {miles} millas de nuestro taller. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
+      seoDescription: "Ramos de rosas elegantes a domicilio en Coral Gables, a {miles} millas de nuestro estudio. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
       h1: "Ramos de rosas elegantes en Coral Gables",
-      intro: "Coral Gables se construyó para ser bonita: casas de estilo mediterráneo, calles con banianos, el Biltmore y las tiendas de Miracle Mile. Aquí un ramo tiene que estar a la altura. Armamos a mano rosas de tallo largo en nuestro taller cercano y las entregamos en toda «The City Beautiful» el mismo día.",
-      deliveryNote: "Coral Gables está cerca de nuestro taller, así que en la mayoría de las direcciones la entrega se queda en la tarifa base.",
+      intro: "Coral Gables se construyó para ser bonita: casas de estilo mediterráneo, calles con banianos, el Biltmore y las tiendas de Miracle Mile. Aquí un ramo tiene que estar a la altura. Armamos a mano rosas de tallo largo en nuestro estudio cercano y las entregamos en toda «The City Beautiful» el mismo día.",
+      deliveryNote: "Coral Gables está cerca de nuestro estudio, así que en la mayoría de las direcciones la entrega se queda en la tarifa base.",
       bouquetsTitle: "Ramos refinados para Coral Gables",
       occasionsTitle: "Momentos en The City Beautiful",
-      occasions: "Graduaciones en la Universidad de Miami, aniversarios, una cena en Miracle Mile, un bebé que llega o un agradecimiento que merece más que una tarjeta. Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Graduaciones en la Universidad de Miami, aniversarios, una cena en Miracle Mile, un bebé que llega o un agradecimiento que merece más que una tarjeta. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en la zona de la Universidad de Miami?", a: "Sí. Para una residencia o un edificio del campus, indica el nombre completo, el edificio y un teléfono; para graduaciones, escribe la hora en las notas." },
         { q: "¿Cuánto cuesta la entrega de flores en Coral Gables?", a: "Desde aprox. {price} en la mayoría de las direcciones. Ves el precio exacto antes de pagar." },
-        { q: "¿Qué ramo es mejor para un regalo clásico y elegante?", a: "Las rosas blancas, como Ivory Elegance, o rojas y blancas, como Crimson & Ivory, nunca fallan. Puedes elegir de 50 a 300 rosas." },
+        { q: "¿Qué ramo es mejor para un regalo clásico y elegante?", a: "Las rosas blancas, como Ivory Elegance, o rojas y blancas, como Crimson & Ivory, nunca fallan. Puedes elegir el tamaño (hasta 300 rosas)." },
       ],
     },
   },
@@ -250,6 +257,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Kendall (12 mi) ──────────────────────────
   {
     slug: "flower-delivery-kendall",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-kendall",
     name: "Kendall",
     miles: 12,
@@ -264,7 +272,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Kendall is large, so the exact price depends on how far west the address is — you see it as soon as you enter it.",
       bouquetsTitle: "Family favorites in Kendall",
       occasionsTitle: "Why Kendall sends roses",
-      occasions: "Birthdays, Mother's Day, a graduation, a get-well wish or a \"sorry I missed dinner\". Choose from 50 to 300 roses and add a teddy bear for an extra hug.",
+      occasions: "Birthdays, Mother's Day, a graduation, a get-well wish or a \"sorry I missed dinner\". Choose your size (up to 300 roses) and add a teddy bear for an extra hug.",
       faqs: [
         { q: "Do you deliver to West Kendall?", a: "Yes, to all of Kendall, from Dadeland to West Kendall. Farther addresses cost a little more per mile; the exact price appears before you pay." },
         { q: "How much is flower delivery in Kendall?", a: "From about {price}, depending on the exact address." },
@@ -273,13 +281,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Kendall FL | Rosas el mismo día",
-      seoDescription: "Ramos de rosas a domicilio el mismo día en todo Kendall, a unas {miles} millas de nuestro taller en Miami. Pide antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio el mismo día en todo Kendall, a unas {miles} millas de nuestro estudio en Miami. Pide antes de las 3 PM; desde aprox. {price}.",
       h1: "Flores a domicilio el mismo día en Kendall",
-      intro: "Kendall es uno de los barrios familiares más grandes de Miami: va desde Dadeland hacia el oeste por Kendall Drive hasta calles residenciales tranquilas y comunidades de townhouses. Viva donde viva esa persona, armamos las rosas a mano en nuestro taller de Miami y las llevamos hasta su puerta el mismo día.",
+      intro: "Kendall es uno de los barrios familiares más grandes de Miami: va desde Dadeland hacia el oeste por Kendall Drive hasta calles residenciales tranquilas y comunidades de townhouses. Viva donde viva esa persona, armamos las rosas a mano en nuestro estudio de Miami y las llevamos hasta su puerta el mismo día.",
       deliveryNote: "Kendall es grande, así que el precio exacto depende de qué tan al oeste esté la dirección; lo ves en cuanto la escribes.",
       bouquetsTitle: "Los favoritos de las familias de Kendall",
       occasionsTitle: "Por qué se regalan rosas en Kendall",
-      occasions: "Cumpleaños, el Día de las Madres, una graduación, un deseo de pronta recuperación o un «perdón por faltar a la cena». Elige de 50 a 300 rosas y añade un oso de peluche para un abrazo extra.",
+      occasions: "Cumpleaños, el Día de las Madres, una graduación, un deseo de pronta recuperación o un «perdón por faltar a la cena». Elige el tamaño (hasta 300 rosas) y añade un oso de peluche para un abrazo extra.",
       faqs: [
         { q: "¿Entregan en West Kendall?", a: "Sí, en todo Kendall, desde Dadeland hasta West Kendall. Las direcciones más lejanas cuestan un poco más por milla; el precio exacto aparece antes de pagar." },
         { q: "¿Cuánto cuesta la entrega de flores en Kendall?", a: "Desde aprox. {price}, según la dirección exacta." },
@@ -291,6 +299,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Aventura (24 mi) ─────────────────────────
   {
     slug: "flower-delivery-aventura",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-aventura",
     name: "Aventura",
     miles: 24,
@@ -305,7 +314,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For condos, include the tower name, unit number and a phone number so the concierge can receive your bouquet.",
       bouquetsTitle: "Statement bouquets for Aventura",
       occasionsTitle: "Occasions in Aventura",
-      occasions: "Anniversaries, birthdays, a celebration dinner, a thank-you for a host or a romantic \"just because\". Choose from 50 to 300 roses, with natural, painted or glitter finishes.",
+      occasions: "Anniversaries, birthdays, a celebration dinner, a thank-you for a host or a romantic \"just because\". Choose your size (up to 300 roses), with natural, painted or glitter finishes.",
       faqs: [
         { q: "Do you deliver to condos and towers in Aventura?", a: "Yes. Add the building, unit and a contact number; if the recipient is out, the concierge can usually hold the bouquet." },
         { q: "How much is flower delivery to Aventura?", a: "From about {price}, depending on the exact address. You see the final price before paying." },
@@ -314,13 +323,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Aventura | Ramos de rosas de lujo",
-      seoDescription: "Ramos de rosas de lujo a domicilio en Aventura, a unas {miles} millas de nuestro taller. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
+      seoDescription: "Ramos de rosas de lujo a domicilio en Aventura, a unas {miles} millas de nuestro estudio. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
       h1: "Ramos de rosas de lujo en Aventura",
-      intro: "Aventura tiene buen gusto: las tiendas de Aventura Mall, las torres de Turnberry y los condominios elegantes a orillas del Intracoastal. Nuestros ramos armados a mano encajan perfecto: generosos, bien envueltos y entregados el mismo día desde nuestro taller de Miami.",
+      intro: "Aventura tiene buen gusto: las tiendas de Aventura Mall, las torres de Turnberry y los condominios elegantes a orillas del Intracoastal. Nuestros ramos armados a mano encajan perfecto: generosos, bien envueltos y entregados el mismo día desde nuestro estudio de Miami.",
       deliveryNote: "Para condominios, indica el nombre de la torre, el número de apartamento y un teléfono para que el conserje reciba tu ramo.",
       bouquetsTitle: "Ramos que impresionan en Aventura",
       occasionsTitle: "Ocasiones en Aventura",
-      occasions: "Aniversarios, cumpleaños, una cena de celebración, un agradecimiento para un anfitrión o un romántico «porque sí». Elige de 50 a 300 rosas, con acabado natural, pintado o con brillo.",
+      occasions: "Aniversarios, cumpleaños, una cena de celebración, un agradecimiento para un anfitrión o un romántico «porque sí». Elige el tamaño (hasta 300 rosas), con acabado natural, pintado o con brillo.",
       faqs: [
         { q: "¿Entregan en condominios y torres de Aventura?", a: "Sí. Indica el edificio, el apartamento y un teléfono; si la persona no está, normalmente el conserje guarda el ramo." },
         { q: "¿Cuánto cuesta la entrega de flores en Aventura?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar." },
@@ -332,6 +341,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Coconut Grove (9 mi) ─────────────────────
   {
     slug: "flower-delivery-coconut-grove",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-coconut-grove",
     name: "Coconut Grove",
     miles: 9,
@@ -343,10 +353,10 @@ export const BARRIO_PAGES: BarrioPage[] = [
       seoDescription: "Rose bouquets delivered in Coconut Grove, {miles} miles from our Miami atelier. Same-day before 3 PM; delivery from about {price}.",
       h1: "Flower Delivery in Coconut Grove",
       intro: "Coconut Grove is Miami's oldest neighborhood and still its greenest — banyan trees over the streets, sailboats at Dinner Key, the gardens of Vizcaya and the cafés around CocoWalk. Our bouquets bring a little of that warmth indoors, hand-tied in our atelier and delivered the same day.",
-      deliveryNote: "The Grove sits within our base delivery zone, so most addresses pay our standard rate.",
+      deliveryNote: "Coconut Grove sits within our base delivery zone, so most addresses pay our standard rate.",
       bouquetsTitle: "Warm, natural bouquets for the Grove",
       occasionsTitle: "Grove moments",
-      occasions: "A birthday brunch, a new home under the banyans, an anniversary by the bay or a thank-you for a great neighbor. Choose from 50 to 300 roses, wrapped in natural kraft or soft peach paper.",
+      occasions: "A birthday brunch, a new home under the banyans, an anniversary by the bay or a thank-you for a great neighbor. Choose your size (up to 300 roses), wrapped in natural kraft or soft peach paper.",
       faqs: [
         { q: "How much is flower delivery to Coconut Grove?", a: "From about {price} for most addresses, since the Grove is close to our atelier." },
         { q: "Do you deliver to homes on private or gated streets in the Grove?", a: "Yes. Add the gate code or any access instructions and a phone number in the delivery notes." },
@@ -355,15 +365,15 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Coconut Grove | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Coconut Grove, a {miles} millas de nuestro taller en Miami. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Coconut Grove, a {miles} millas de nuestro estudio en Miami. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
       h1: "Flores a domicilio en Coconut Grove",
-      intro: "Coconut Grove es el barrio más antiguo de Miami y sigue siendo el más verde: banianos sobre las calles, veleros en Dinner Key, los jardines de Vizcaya y los cafés alrededor de CocoWalk. Nuestros ramos llevan un poco de esa calidez a casa, armados a mano en nuestro taller y entregados el mismo día.",
-      deliveryNote: "The Grove está dentro de nuestra zona base, así que la mayoría de las direcciones pagan la tarifa estándar.",
+      intro: "Coconut Grove es el barrio más antiguo de Miami y sigue siendo el más verde: banianos sobre las calles, veleros en Dinner Key, los jardines de Vizcaya y los cafés alrededor de CocoWalk. Nuestros ramos llevan un poco de esa calidez a casa, armados a mano en nuestro estudio y entregados el mismo día.",
+      deliveryNote: "Coconut Grove está dentro de nuestra zona base, así que la mayoría de las direcciones pagan la tarifa estándar.",
       bouquetsTitle: "Ramos cálidos y naturales para el Grove",
       occasionsTitle: "Momentos en el Grove",
-      occasions: "Un brunch de cumpleaños, una casa nueva bajo los banianos, un aniversario junto a la bahía o un agradecimiento a un buen vecino. Elige de 50 a 300 rosas, en papel kraft natural o en melocotón suave.",
+      occasions: "Un brunch de cumpleaños, una casa nueva bajo los banianos, un aniversario junto a la bahía o un agradecimiento a un buen vecino. Elige el tamaño (hasta 300 rosas), en papel kraft natural o en melocotón suave.",
       faqs: [
-        { q: "¿Cuánto cuesta la entrega de flores en Coconut Grove?", a: "Desde aprox. {price} en la mayoría de las direcciones, porque el Grove está cerca de nuestro taller." },
+        { q: "¿Cuánto cuesta la entrega de flores en Coconut Grove?", a: "Desde aprox. {price} en la mayoría de las direcciones, porque el Grove está cerca de nuestro estudio." },
         { q: "¿Entregan en casas con reja o calles privadas del Grove?", a: "Sí. Escribe en las notas el código de la reja o cómo entrar, y un teléfono." },
         { q: "¿Qué ramo va con un estilo relajado y natural?", a: "Citrus Bloom, en papel kraft natural, o Sunkissed, en blanco y naranja, tienen esa calidez tan del Grove." },
       ],
@@ -373,6 +383,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── North Miami (17 mi) ──────────────────────
   {
     slug: "flower-delivery-north-miami",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-north-miami",
     name: "North Miami",
     miles: 17,
@@ -387,7 +398,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For the FIU Biscayne Bay campus or an office, include the building and a phone number so we can hand it over quickly.",
       bouquetsTitle: "Vibrant bouquets for North Miami",
       occasionsTitle: "Reasons to celebrate",
-      occasions: "Birthdays, graduations, a new job, Mother's Day or a romantic surprise. Choose from 50 to 300 roses in natural or glitter finishes and add a handwritten note.",
+      occasions: "Birthdays, graduations, a new job, Mother's Day or a romantic surprise. Choose your size (up to 300 roses) in natural or glitter finishes and add a handwritten note.",
       faqs: [
         { q: "Do you deliver to FIU's Biscayne Bay campus?", a: "Yes. Add the recipient's full name, the building and a phone number; for graduations, write the ceremony time in the notes." },
         { q: "How much is flower delivery to North Miami?", a: "From about {price}, depending on the exact address. You see the final price before paying." },
@@ -396,13 +407,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en North Miami | Rosas el mismo día",
-      seoDescription: "Ramos de rosas a domicilio en North Miami el mismo día, a unas {miles} millas de nuestro taller. Pide antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en North Miami el mismo día, a unas {miles} millas de nuestro estudio. Pide antes de las 3 PM; desde aprox. {price}.",
       h1: "Rosas a domicilio el mismo día en North Miami",
-      intro: "North Miami mezcla vida de barrio y cultura: el Museo de Arte Contemporáneo, el campus Biscayne Bay de FIU y los manglares del Oleta River State Park a pocos minutos. Vayan tus rosas a una casa, al campus o al trabajo, las armamos a mano en nuestro taller y las entregamos el mismo día.",
+      intro: "North Miami mezcla vida de barrio y cultura: el Museo de Arte Contemporáneo, el campus Biscayne Bay de FIU y los manglares del Oleta River State Park a pocos minutos. Vayan tus rosas a una casa, al campus o al trabajo, las armamos a mano en nuestro estudio y las entregamos el mismo día.",
       deliveryNote: "Para el campus Biscayne Bay de FIU o una oficina, indica el edificio y un teléfono para entregarlo rápido.",
       bouquetsTitle: "Ramos llenos de color para North Miami",
       occasionsTitle: "Motivos para celebrar",
-      occasions: "Cumpleaños, graduaciones, un trabajo nuevo, el Día de las Madres o una sorpresa romántica. Elige de 50 a 300 rosas, naturales o con brillo, y añade una nota escrita a mano.",
+      occasions: "Cumpleaños, graduaciones, un trabajo nuevo, el Día de las Madres o una sorpresa romántica. Elige el tamaño (hasta 300 rosas), naturales o con brillo, y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en el campus Biscayne Bay de FIU?", a: "Sí. Indica el nombre completo, el edificio y un teléfono; para graduaciones, escribe en las notas la hora de la ceremonia." },
         { q: "¿Cuánto cuesta la entrega de flores en North Miami?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar." },
@@ -414,6 +425,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Fort Lauderdale (35 mi) ──────────────────
   {
     slug: "flower-delivery-fort-lauderdale",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-fort-lauderdale",
     name: "Fort Lauderdale",
     miles: 35,
@@ -428,7 +440,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Fort Lauderdale is about {miles} miles from our atelier, so the earlier you order, the more room we have to deliver at the time you want.",
       bouquetsTitle: "Bouquets for life by the water",
       occasionsTitle: "Celebrations in Fort Lauderdale",
-      occasions: "Anniversaries, birthdays, a celebration on Las Olas, a new home by the canals or a surprise for someone far from family. Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "Anniversaries, birthdays, a celebration on Las Olas, a new home by the canals or a surprise for someone far from family. Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Do you really deliver from Miami to Fort Lauderdale?", a: "Yes. We deliver up to 90 miles from our Miami atelier, and Fort Lauderdale is well within that range." },
         { q: "How much is flower delivery to Fort Lauderdale?", a: "From about {price}, depending on the exact address. The calculator shows the final price before you pay." },
@@ -439,13 +451,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
       seoTitle: "Flores a domicilio en Fort Lauderdale | Ramos de rosas",
       seoDescription: "Ramos de rosas de lujo de Miami a Fort Lauderdale. Pide antes de las 3 PM para recibirlos el mismo día; desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Fort Lauderdale",
-      intro: "Fort Lauderdale vive junto al agua: barcos en sus canales, Las Olas Boulevard al atardecer y kilómetros de playa. Está a un buen trayecto de nuestro taller de Miami, pero nuestras rosas viajan bien: armadas a mano por encargo, envueltas con cuidado y entregadas en Fort Lauderdale el mismo día.",
-      deliveryNote: "Fort Lauderdale está a unas {miles} millas de nuestro taller, así que cuanto antes pidas, más margen tenemos para entregar a la hora que quieres.",
+      intro: "Fort Lauderdale vive junto al agua: barcos en sus canales, Las Olas Boulevard al atardecer y kilómetros de playa. Está a un buen trayecto de nuestro estudio de Miami, pero nuestras rosas viajan bien: armadas a mano por encargo, envueltas con cuidado y entregadas en Fort Lauderdale el mismo día.",
+      deliveryNote: "Fort Lauderdale está a unas {miles} millas de nuestro estudio, así que cuanto antes pidas, más margen tenemos para entregar a la hora que quieres.",
       bouquetsTitle: "Ramos para la vida junto al agua",
       occasionsTitle: "Celebraciones en Fort Lauderdale",
-      occasions: "Aniversarios, cumpleaños, una celebración en Las Olas, una casa nueva junto a los canales o una sorpresa para alguien lejos de su familia. Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Aniversarios, cumpleaños, una celebración en Las Olas, una casa nueva junto a los canales o una sorpresa para alguien lejos de su familia. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
-        { q: "¿De verdad entregan desde Miami en Fort Lauderdale?", a: "Sí. Entregamos hasta 90 millas desde nuestro taller de Miami, y Fort Lauderdale está dentro de ese rango." },
+        { q: "¿De verdad entregan desde Miami en Fort Lauderdale?", a: "Sí. Entregamos hasta 90 millas desde nuestro estudio de Miami, y Fort Lauderdale está dentro de ese rango." },
         { q: "¿Cuánto cuesta la entrega de flores en Fort Lauderdale?", a: "Desde aprox. {price}, según la dirección exacta. El calculador te muestra el precio final antes de pagar." },
         { q: "¿Cuándo debo pedir para Fort Lauderdale?", a: "Antes de las 3 PM, de lunes a sábado, para recibirlo el mismo día. Si necesitas una hora concreta o un ramo muy grande, mejor con un día de antelación." },
       ],
@@ -455,6 +467,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Hollywood (26 mi) ────────────────────────
   {
     slug: "flower-delivery-hollywood",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-hollywood",
     name: "Hollywood",
     miles: 26,
@@ -469,7 +482,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Delivering to a beach rental or a hotel on the Broadwalk? Add the property name, the guest's name and a phone number.",
       bouquetsTitle: "Sunny bouquets for Hollywood",
       occasionsTitle: "Hollywood celebrations",
-      occasions: "Birthdays at the beach, a family visit, an anniversary dinner on the Boulevard or a get-well wish. Choose from 50 to 300 roses and add balloons or a teddy bear.",
+      occasions: "Birthdays at the beach, a family visit, an anniversary dinner on the Boulevard or a get-well wish. Choose your size (up to 300 roses) and add balloons or a teddy bear.",
       faqs: [
         { q: "Can you deliver to a vacation rental in Hollywood Beach?", a: "Yes. Include the property name or address, the guest's name and a phone number so we can hand it over directly." },
         { q: "How much is flower delivery to Hollywood, FL?", a: "From about {price}, depending on the exact address. You see the final price before paying." },
@@ -478,13 +491,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Hollywood FL | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Hollywood, Florida, a unas {miles} millas de nuestro taller en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Hollywood, Florida, a unas {miles} millas de nuestro estudio en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
       h1: "Flores a domicilio en Hollywood, FL",
-      intro: "Hollywood, Florida tiene un encanto relajado: el Broadwalk junto a la playa, el ArtsPark de Young Circle y los restaurantes de Hollywood Boulevard. Nuestros ramos alegres, armados a mano, van con ese espíritu soleado, y los llevamos desde nuestro taller de Miami el mismo día.",
+      intro: "Hollywood, Florida tiene un encanto relajado: el Broadwalk junto a la playa, el ArtsPark de Young Circle y los restaurantes de Hollywood Boulevard. Nuestros ramos alegres, armados a mano, van con ese espíritu soleado, y los llevamos desde nuestro estudio de Miami el mismo día.",
       deliveryNote: "¿Lo envías a un alquiler de playa o a un hotel del Broadwalk? Indica el nombre del lugar, el del huésped y un teléfono.",
       bouquetsTitle: "Ramos soleados para Hollywood",
       occasionsTitle: "Celebraciones en Hollywood",
-      occasions: "Cumpleaños en la playa, una visita de familia, una cena de aniversario en el Boulevard o un deseo de pronta recuperación. Elige de 50 a 300 rosas y añade globos o un oso de peluche.",
+      occasions: "Cumpleaños en la playa, una visita de familia, una cena de aniversario en el Boulevard o un deseo de pronta recuperación. Elige el tamaño (hasta 300 rosas) y añade globos o un oso de peluche.",
       faqs: [
         { q: "¿Entregan en alquileres vacacionales de Hollywood Beach?", a: "Sí. Indica el nombre o la dirección del lugar, el nombre del huésped y un teléfono para entregarlo directamente." },
         { q: "¿Cuánto cuesta la entrega de flores en Hollywood, FL?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar." },
@@ -510,26 +523,26 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Many Hallandale addresses are condominiums: add the building, the unit and a phone number for the front desk.",
       bouquetsTitle: "Elegant bouquets for Hallandale",
       occasionsTitle: "Occasions in Hallandale Beach",
-      occasions: "Anniversaries, birthdays, a dinner out, a visit from the grandchildren or a simple \"I'm thinking of you\". Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "Anniversaries, birthdays, a dinner out, a visit from the grandchildren or a simple \"I'm thinking of you\". Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Do you deliver to oceanfront condos in Hallandale Beach?", a: "Yes. Include the building name, unit and a contact number so the front desk or concierge can receive it." },
         { q: "How much is flower delivery to Hallandale Beach?", a: "From about {price}, depending on the exact address." },
-        { q: "Can I order for someone who doesn't know it's coming?", a: "Yes, that's half the fun. Just give us a phone number we can call if nobody answers the door." },
+        { q: "Can I send it as a surprise?", a: "Yes. Add the recipient's phone number in the delivery notes so the delivery goes smoothly, and write your message for the card." },
       ],
     },
     es: {
       seoTitle: "Flores a domicilio en Hallandale Beach | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Hallandale Beach, a unas {miles} millas de nuestro taller en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Hallandale Beach, a unas {miles} millas de nuestro estudio en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Hallandale Beach",
-      intro: "Hallandale Beach está entre Aventura y Hollywood, con condominios frente al mar a un lado y Gulfstream Park al otro. Es un lugar de buena compañía y buenas celebraciones, y un ramo generoso de rosas frescas, armado a mano en nuestro taller de Miami, siempre es bienvenido.",
+      intro: "Hallandale Beach está entre Aventura y Hollywood, con condominios frente al mar a un lado y Gulfstream Park al otro. Es un lugar de buena compañía y buenas celebraciones, y un ramo generoso de rosas frescas, armado a mano en nuestro estudio de Miami, siempre es bienvenido.",
       deliveryNote: "Muchas direcciones de Hallandale son condominios: indica el edificio, el apartamento y un teléfono para la recepción.",
       bouquetsTitle: "Ramos elegantes para Hallandale",
       occasionsTitle: "Ocasiones en Hallandale Beach",
-      occasions: "Aniversarios, cumpleaños, una cena fuera, la visita de los nietos o un simple «pienso en ti». Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Aniversarios, cumpleaños, una cena fuera, la visita de los nietos o un simple «pienso en ti». Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en condominios frente al mar en Hallandale Beach?", a: "Sí. Indica el nombre del edificio, el apartamento y un teléfono para que la recepción o el conserje lo reciba." },
         { q: "¿Cuánto cuesta la entrega de flores en Hallandale Beach?", a: "Desde aprox. {price}, según la dirección exacta." },
-        { q: "¿Puedo enviarlo como sorpresa?", a: "Sí, es lo más bonito. Solo danos un teléfono al que llamar si nadie abre la puerta." },
+        { q: "¿Puedo enviarlo como sorpresa?", a: "Sí. Escribe en las notas el teléfono de la persona para que la entrega sea fácil, y tu mensaje para la tarjeta." },
       ],
     },
   },
@@ -537,6 +550,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Homestead (32 mi) ────────────────────────
   {
     slug: "flower-delivery-homestead",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-homestead",
     name: "Homestead",
     miles: 32,
@@ -551,7 +565,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For same-day delivery at this distance, the earlier you order, the better. Coming to Miami anyway? Pick it up for free at our atelier.",
       bouquetsTitle: "Bouquets with a country soul",
       occasionsTitle: "Family moments in South Dade",
-      occasions: "Quinceañeras, birthdays, Mother's Day at home or a thank-you for a neighbor: big families and big celebrations deserve big bouquets. Choose from 50 to 300 roses, add a teddy bear or balloons, and a handwritten note.",
+      occasions: "Quinceañeras, birthdays, Mother's Day at home or a thank-you for a neighbor: big families and big celebrations deserve big bouquets. Choose your size (up to 300 roses), add a teddy bear or balloons, and a handwritten note.",
       faqs: [
         { q: "Do you deliver to Homestead and the Redland?", a: "Yes, to homes in Homestead, Florida City and the Redland area. Add any gate code or directions in the delivery notes." },
         { q: "How much does flower delivery to Homestead cost?", a: "From about {price}, depending on the exact address. If you prefer, store pickup in Miami is free." },
@@ -560,13 +574,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Homestead FL | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Homestead y el Redland desde nuestro taller en Miami. Pide temprano para el mismo día; desde aprox. {price} o recogida gratis.",
+      seoDescription: "Ramos de rosas a domicilio en Homestead y el Redland desde nuestro estudio en Miami. Pide temprano para el mismo día; desde aprox. {price} o recogida gratis.",
       h1: "Ramos de rosas a domicilio en Homestead",
-      intro: "Homestead es donde Miami se abre al campo: puestos de frutas, viveros y los huertos del Redland, con los Everglades y el Parque Nacional Biscayne a pocos minutos. Es un trayecto largo desde la ciudad, por eso cuidamos que tus rosas lleguen tan frescas como cuando las armamos en nuestro taller de Miami.",
-      deliveryNote: "Para recibirlo el mismo día con esta distancia, cuanto antes pidas, mejor. ¿Vas a pasar por Miami? Recógelo gratis en nuestro taller.",
+      intro: "Homestead es donde Miami se abre al campo: puestos de frutas, viveros y los huertos del Redland, con los Everglades y el Parque Nacional Biscayne a pocos minutos. Es un trayecto largo desde la ciudad, por eso cuidamos que tus rosas lleguen tan frescas como cuando las armamos en nuestro estudio de Miami.",
+      deliveryNote: "Para recibirlo el mismo día con esta distancia, cuanto antes pidas, mejor. ¿Vas a pasar por Miami? Recógelo gratis en nuestro estudio.",
       bouquetsTitle: "Ramos con alma de campo",
       occasionsTitle: "Momentos en familia en el sur de Miami-Dade",
-      occasions: "Quinceañeras, cumpleaños, el Día de las Madres en casa o un agradecimiento a un vecino: las familias grandes y las fiestas grandes merecen ramos grandes. Elige de 50 a 300 rosas, añade un oso de peluche o globos y una nota escrita a mano.",
+      occasions: "Quinceañeras, cumpleaños, el Día de las Madres en casa o un agradecimiento a un vecino: las familias grandes y las fiestas grandes merecen ramos grandes. Elige el tamaño (hasta 300 rosas), añade un oso de peluche o globos y una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en Homestead y el Redland?", a: "Sí, en casas de Homestead, Florida City y la zona del Redland. Escribe en las notas el código de la reja o cómo llegar." },
         { q: "¿Cuánto cuesta la entrega de flores en Homestead?", a: "Desde aprox. {price}, según la dirección exacta. Si prefieres, la recogida en la tienda de Miami es gratis." },
@@ -578,6 +592,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Key Biscayne (18 mi) ─────────────────────
   {
     slug: "flower-delivery-key-biscayne",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-key-biscayne",
     name: "Key Biscayne",
     miles: 18,
@@ -592,7 +607,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For a condo, add the building name, unit and a phone number so the front desk can receive it.",
       bouquetsTitle: "Bouquets that suit the island",
       occasionsTitle: "Moments worth celebrating here",
-      occasions: "A birthday brunch after a morning at Crandon Park, an anniversary dinner watching the sunset over Biscayne Bay, or a welcome bouquet for family arriving for the holidays. Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "A birthday brunch after a morning at Crandon Park, an anniversary dinner watching the sunset over Biscayne Bay, or a welcome bouquet for family arriving for the holidays. Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Do you deliver to oceanfront condos on Key Biscayne?", a: "Yes. Include the building, unit and a contact number; if the recipient is out, the front desk or concierge can usually hold it." },
         { q: "How much does it cost to send roses to Key Biscayne?", a: "From about {price}, depending on the exact address. The final price appears before you pay." },
@@ -603,11 +618,11 @@ export const BARRIO_PAGES: BarrioPage[] = [
       seoTitle: "Flores a domicilio en Key Biscayne | Ramos de rosas",
       seoDescription: "Ramos de rosas frescas a domicilio en Key Biscayne, cruzando el Rickenbacker Causeway. Pide antes de las 3 PM y llega el mismo día; desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Key Biscayne",
-      intro: "Key Biscayne tiene su propio ritmo: una sola vía de entrada, mar por todos lados y un pueblo que parece lejos de la ciudad. Armamos tu ramo a mano en nuestro taller de Miami y lo llevamos por el Rickenbacker Causeway a casas y condominios frente al mar en todo el Village of Key Biscayne.",
+      intro: "Key Biscayne tiene su propio ritmo: una sola vía de entrada, mar por todos lados y un pueblo que parece lejos de la ciudad. Armamos tu ramo a mano en nuestro estudio de Miami y lo llevamos por el Rickenbacker Causeway a casas y condominios frente al mar en todo el Village of Key Biscayne.",
       deliveryNote: "Si es un condominio, escribe el nombre del edificio, el apartamento y un teléfono para que la recepción lo reciba.",
       bouquetsTitle: "Ramos que van con la isla",
       occasionsTitle: "Momentos que se celebran aquí",
-      occasions: "Un brunch de cumpleaños después de una mañana en Crandon Park, una cena de aniversario viendo el atardecer sobre la bahía de Biscayne o un ramo de bienvenida para la familia que llega en las fiestas. Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Un brunch de cumpleaños después de una mañana en Crandon Park, una cena de aniversario viendo el atardecer sobre la bahía de Biscayne o un ramo de bienvenida para la familia que llega en las fiestas. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en condominios frente al mar en Key Biscayne?", a: "Sí. Indica el edificio, el apartamento y un teléfono de contacto; si la persona no está, normalmente la recepción o el conserje lo recibe." },
         { q: "¿Cuánto cuesta enviar rosas a Key Biscayne?", a: "Desde aprox. {price}, según la dirección exacta. El precio final aparece antes de pagar." },
@@ -619,6 +634,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Pinecrest (11 mi) ────────────────────────
   {
     slug: "flower-delivery-pinecrest",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-pinecrest",
     name: "Pinecrest",
     miles: 11,
@@ -633,7 +649,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Many Pinecrest homes have gates or long driveways: add any gate code and a phone number so we can reach the door.",
       bouquetsTitle: "Garden-fresh bouquets for Pinecrest",
       occasionsTitle: "Pinecrest occasions",
-      occasions: "Birthdays, Mother's Day, a new baby, a dinner invitation, a teacher's thank-you or an anniversary at home. Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "Birthdays, Mother's Day, a new baby, a dinner invitation, a teacher's thank-you or an anniversary at home. Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Can you deliver to a gated home in Pinecrest?", a: "Yes. Write the gate code or access instructions and a phone number in the delivery notes." },
         { q: "How much is flower delivery to Pinecrest?", a: "From about {price}, depending on the exact address." },
@@ -642,13 +658,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Pinecrest FL | Ramos de rosas",
-      seoDescription: "Ramos de rosas armados a mano a domicilio en Pinecrest, a unas {miles} millas de nuestro taller en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas armados a mano a domicilio en Pinecrest, a unas {miles} millas de nuestro estudio en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
       h1: "Flores a domicilio en Pinecrest",
-      intro: "Pinecrest es calles arboladas, casas familiares grandes y los senderos tropicales de Pinecrest Gardens. Es de esos lugares donde todavía se llevan flores a un cumpleaños o a una cena, y nosotros lo hacemos fácil: ramos armados a mano en nuestro taller de Miami y entregados el mismo día.",
+      intro: "Pinecrest es calles arboladas, casas familiares grandes y los senderos tropicales de Pinecrest Gardens. Es de esos lugares donde todavía se llevan flores a un cumpleaños o a una cena, y nosotros lo hacemos fácil: ramos armados a mano en nuestro estudio de Miami y entregados el mismo día.",
       deliveryNote: "Muchas casas de Pinecrest tienen reja o una entrada larga: indica el código de la reja y un teléfono para llegar hasta la puerta.",
       bouquetsTitle: "Ramos frescos como un jardín para Pinecrest",
       occasionsTitle: "Ocasiones en Pinecrest",
-      occasions: "Cumpleaños, el Día de las Madres, un bebé que llega, una invitación a cenar, un agradecimiento a una maestra o un aniversario en casa. Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Cumpleaños, el Día de las Madres, un bebé que llega, una invitación a cenar, un agradecimiento a una maestra o un aniversario en casa. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en casas con reja en Pinecrest?", a: "Sí. Escribe en las notas el código de la reja o cómo entrar, y un teléfono." },
         { q: "¿Cuánto cuesta la entrega de flores en Pinecrest?", a: "Desde aprox. {price}, según la dirección exacta." },
@@ -660,6 +676,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Sunny Isles Beach (26 mi) ────────────────
   {
     slug: "flower-delivery-sunny-isles-beach",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-sunny-isles-beach",
     name: "Sunny Isles Beach",
     miles: 26,
@@ -674,7 +691,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Almost every address here is a tower: include the building, unit and a phone number for the concierge.",
       bouquetsTitle: "Bouquets with a view",
       occasionsTitle: "Celebrating by the ocean",
-      occasions: "Anniversaries, birthdays, a welcome for guests from abroad, a romantic surprise or a thank-you for a wonderful host. Choose from 50 to 300 roses in natural, painted or glitter finishes.",
+      occasions: "Anniversaries, birthdays, a welcome for guests from abroad, a romantic surprise or a thank-you for a wonderful host. Choose your size (up to 300 roses) in natural, painted or glitter finishes.",
       faqs: [
         { q: "Do you deliver to towers on Collins Avenue?", a: "Yes. Add the building name, unit and a contact number; the concierge or front desk usually receives the bouquet." },
         { q: "How much is flower delivery to Sunny Isles Beach?", a: "From about {price}, depending on the exact address." },
@@ -685,11 +702,11 @@ export const BARRIO_PAGES: BarrioPage[] = [
       seoTitle: "Flores a domicilio en Sunny Isles Beach | Rosas de lujo",
       seoDescription: "Ramos de rosas de lujo a domicilio en las torres frente al mar de Sunny Isles Beach. El mismo día antes de las 3 PM; entrega desde aprox. {price}.",
       h1: "Flores de lujo a domicilio en Sunny Isles Beach",
-      intro: "Sunny Isles Beach es un horizonte de torres de cristal sobre el mar a lo largo de Collins Avenue, con el muelle Newport Fishing Pier entrando en el Atlántico. Aquí las flores tienen que estar a la altura de la vista; por eso enviamos ramos generosos, armados a mano en nuestro taller de Miami, el mismo día.",
+      intro: "Sunny Isles Beach es un horizonte de torres de cristal sobre el mar a lo largo de Collins Avenue, con el muelle Newport Fishing Pier entrando en el Atlántico. Aquí las flores tienen que estar a la altura de la vista; por eso enviamos ramos generosos, armados a mano en nuestro estudio de Miami, el mismo día.",
       deliveryNote: "Casi todas las direcciones son torres: indica el edificio, el apartamento y un teléfono para el conserje.",
       bouquetsTitle: "Ramos con vista al mar",
       occasionsTitle: "Celebrar frente al océano",
-      occasions: "Aniversarios, cumpleaños, la bienvenida a visitas del extranjero, una sorpresa romántica o un agradecimiento a un gran anfitrión. Elige de 50 a 300 rosas, con acabado natural, pintado o con brillo.",
+      occasions: "Aniversarios, cumpleaños, la bienvenida a visitas del extranjero, una sorpresa romántica o un agradecimiento a un gran anfitrión. Elige el tamaño (hasta 300 rosas), con acabado natural, pintado o con brillo.",
       faqs: [
         { q: "¿Entregan en las torres de Collins Avenue?", a: "Sí. Indica el nombre del edificio, el apartamento y un teléfono; normalmente el conserje o la recepción recibe el ramo." },
         { q: "¿Cuánto cuesta la entrega de flores en Sunny Isles Beach?", a: "Desde aprox. {price}, según la dirección exacta." },
@@ -715,7 +732,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "Many Weston neighborhoods have guard gates: add the community name, any gate instructions and a phone number.",
       bouquetsTitle: "Bouquets Weston families love",
       occasionsTitle: "Celebrations in Weston",
-      occasions: "Birthdays, Mother's Day, quinceañeras, a graduation or a surprise for someone far from their family. Choose from 50 to 300 roses and add a teddy bear, balloons or a handwritten note.",
+      occasions: "Birthdays, Mother's Day, quinceañeras, a graduation or a surprise for someone far from their family. Choose your size (up to 300 roses) and add a teddy bear, balloons or a handwritten note.",
       faqs: [
         { q: "Can you deliver to gated communities in Weston?", a: "Yes. Add the community name, any gate or guard instructions and a phone number in the delivery notes." },
         { q: "How much is flower delivery to Weston?", a: "From about {price}, depending on the exact address. You see the final price before paying." },
@@ -724,13 +741,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Weston FL | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Weston, Florida, a unas {miles} millas de nuestro taller en Miami. Pide antes de las 3 PM y llega el mismo día; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Weston, Florida, a unas {miles} millas de nuestro estudio en Miami. Pide antes de las 3 PM y llega el mismo día; desde aprox. {price}.",
       h1: "Ramos de rosas a domicilio en Weston",
-      intro: "Weston es una ciudad planificada de lagos, parques y barrios tranquilos en el extremo oeste de Broward, hogar de muchas familias que llegaron de toda Latinoamérica. Armamos tus rosas a mano en nuestro taller de Miami y hacemos el viaje hasta Weston el mismo día, para que la celebración se sienta un poco más cerca de casa.",
+      intro: "Weston es una ciudad planificada de lagos, parques y barrios tranquilos en el extremo oeste de Broward, hogar de muchas familias que llegaron de toda Latinoamérica. Armamos tus rosas a mano en nuestro estudio de Miami y hacemos el viaje hasta Weston el mismo día, para que la celebración se sienta un poco más cerca de casa.",
       deliveryNote: "Muchas urbanizaciones de Weston tienen garita: indica el nombre de la comunidad, cómo entrar y un teléfono.",
       bouquetsTitle: "Los ramos favoritos de las familias de Weston",
       occasionsTitle: "Celebraciones en Weston",
-      occasions: "Cumpleaños, el Día de las Madres, los quince, una graduación o una sorpresa para alguien lejos de su familia. Elige de 50 a 300 rosas y añade un oso de peluche, globos o una nota escrita a mano.",
+      occasions: "Cumpleaños, el Día de las Madres, los quince, una graduación o una sorpresa para alguien lejos de su familia. Elige el tamaño (hasta 300 rosas) y añade un oso de peluche, globos o una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en urbanizaciones con garita en Weston?", a: "Sí. Escribe en las notas el nombre de la comunidad, las indicaciones para la garita y un teléfono." },
         { q: "¿Cuánto cuesta la entrega de flores en Weston?", a: "Desde aprox. {price}, según la dirección exacta. Ves el precio final antes de pagar." },
@@ -742,6 +759,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Downtown Miami (10 mi) ───────────────────
   {
     slug: "flower-delivery-downtown-miami",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-downtown-miami",
     name: "Downtown Miami",
     miles: 10,
@@ -756,26 +774,26 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "For office deliveries, add the company name, floor and the recipient's phone number so security can let us up or call them down.",
       bouquetsTitle: "Bouquets that brighten an office",
       occasionsTitle: "Downtown occasions",
-      occasions: "A birthday at work, a promotion, a client thank-you, a pre-show surprise at the Arsht Center or an anniversary dinner. Choose from 50 to 300 roses and add a handwritten note.",
+      occasions: "A birthday at work, a promotion, a client thank-you, a pre-show surprise at the Arsht Center or an anniversary dinner. Choose your size (up to 300 roses) and add a handwritten note.",
       faqs: [
         { q: "Can you deliver flowers to an office building downtown?", a: "Yes. Include the company name, floor or suite and a phone number; many buildings require the recipient to come down to the lobby." },
         { q: "How much is flower delivery in Downtown Miami?", a: "From about {price} for most addresses." },
-        { q: "Can I send flowers to a coworker as a surprise?", a: "Yes. Add their name and the company, and we'll keep it a surprise — we only call if we need help finding them." },
+        { q: "Can I send flowers to a coworker as a surprise?", a: "Yes. Add their name, the company, the floor and a phone number, and write your message for the card." },
       ],
     },
     es: {
       seoTitle: "Flores a domicilio en Downtown Miami | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en oficinas y condominios de Downtown Miami, a {miles} millas de nuestro taller. El mismo día antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en oficinas y condominios de Downtown Miami, a {miles} millas de nuestro estudio. El mismo día antes de las 3 PM; desde aprox. {price}.",
       h1: "Flores a domicilio en Downtown Miami",
-      intro: "Downtown Miami es oficinas, condominios y cultura en unas pocas cuadras muy activas: desde Bayfront Park hasta el Adrienne Arsht Center y las torres de Biscayne Boulevard. Armamos tus rosas a mano en nuestro taller y las entregamos en el centro el mismo día, en un escritorio, una recepción o una puerta.",
+      intro: "Downtown Miami es oficinas, condominios y cultura en unas pocas cuadras muy activas: desde Bayfront Park hasta el Adrienne Arsht Center y las torres de Biscayne Boulevard. Armamos tus rosas a mano en nuestro estudio y las entregamos en el centro el mismo día, en un escritorio, una recepción o una puerta.",
       deliveryNote: "Para entregas en oficinas, indica el nombre de la empresa, el piso y el teléfono de la persona para que seguridad nos deje subir o la llame.",
       bouquetsTitle: "Ramos que alegran una oficina",
       occasionsTitle: "Ocasiones en el centro",
-      occasions: "Un cumpleaños en el trabajo, un ascenso, un agradecimiento a un cliente, una sorpresa antes de una función en el Arsht Center o una cena de aniversario. Elige de 50 a 300 rosas y añade una nota escrita a mano.",
+      occasions: "Un cumpleaños en el trabajo, un ascenso, un agradecimiento a un cliente, una sorpresa antes de una función en el Arsht Center o una cena de aniversario. Elige el tamaño (hasta 300 rosas) y añade una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan flores en edificios de oficinas del centro?", a: "Sí. Indica el nombre de la empresa, el piso u oficina y un teléfono; en muchos edificios la persona tiene que bajar al lobby." },
         { q: "¿Cuánto cuesta la entrega de flores en Downtown Miami?", a: "Desde aprox. {price} en la mayoría de las direcciones." },
-        { q: "¿Puedo enviar flores sorpresa a un compañero de trabajo?", a: "Sí. Indica su nombre y la empresa, y lo mantenemos en sorpresa: solo llamamos si necesitamos ayuda para encontrarlo." },
+        { q: "¿Puedo enviar flores sorpresa a un compañero de trabajo?", a: "Sí. Indica su nombre, la empresa, el piso y un teléfono, y escribe tu mensaje para la tarjeta." },
       ],
     },
   },
@@ -783,6 +801,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
   // ───────────────────────────── Wynwood (11 mi) ──────────────────────────
   {
     slug: "flower-delivery-wynwood",
+    roomDecor: true,
     slugEs: "flores-a-domicilio-wynwood",
     name: "Wynwood",
     miles: 11,
@@ -797,7 +816,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "We deliver to lofts, studios and restaurant tables — add the business name and a phone number.",
       bouquetsTitle: "Bouquets with an artist's eye",
       occasionsTitle: "When Wynwood celebrates",
-      occasions: "A gallery opening, a first date at a new restaurant, a birthday at the studio or a congratulations for a friend's show — and every December, when Miami Art Week fills the streets. Choose from 50 to 300 roses in natural, painted or glitter finishes.",
+      occasions: "A gallery opening, a first date at a new restaurant, a birthday at the studio or a congratulations for a friend's show — and every December, when Miami Art Week fills the streets. Choose your size (up to 300 roses) in natural, painted or glitter finishes.",
       faqs: [
         { q: "Can you deliver to a gallery, studio or restaurant in Wynwood?", a: "Yes. Add the business name, the recipient's name and a phone number so it is handed to the right person." },
         { q: "Do you have unusual colors for a creative gift?", a: "Yes — blue, green and black-wrapped designs are hand-painted to order, and you can choose glitter on most bouquets." },
@@ -806,13 +825,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Wynwood Miami | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Wynwood el mismo día, a {miles} millas de nuestro taller. Rosas pintadas en azul y verde y papel negro; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Wynwood el mismo día, a {miles} millas de nuestro estudio. Rosas pintadas en azul y verde y papel negro; desde aprox. {price}.",
       h1: "Flores a domicilio en Wynwood",
       intro: "Wynwood es la galería al aire libre de Miami: murales en cada pared, estudios, cafés y algunos de los restaurantes más comentados de la ciudad. Un barrio así pide flores con personalidad; por eso, además de nuestros rojos clásicos, pintamos rosas a mano en azul y verde y las envolvemos en negro, para un ramo que no desentona junto a un mural.",
       deliveryNote: "Entregamos en lofts, estudios y mesas de restaurante: indica el nombre del negocio y un teléfono.",
       bouquetsTitle: "Ramos con ojo de artista",
       occasionsTitle: "Cuando Wynwood celebra",
-      occasions: "La inauguración de una exposición, una primera cita en un restaurante nuevo, un cumpleaños en el estudio o una felicitación por la muestra de un amigo; y cada diciembre, cuando la Miami Art Week llena las calles. Elige de 50 a 300 rosas, con acabado natural, pintado o con brillo.",
+      occasions: "La inauguración de una exposición, una primera cita en un restaurante nuevo, un cumpleaños en el estudio o una felicitación por la muestra de un amigo; y cada diciembre, cuando la Miami Art Week llena las calles. Elige el tamaño (hasta 300 rosas), con acabado natural, pintado o con brillo.",
       faqs: [
         { q: "¿Entregan en galerías, estudios o restaurantes de Wynwood?", a: "Sí. Escribe el nombre del negocio, el de la persona y un teléfono para que se lo entreguen a quien corresponde." },
         { q: "¿Tienen colores poco comunes para un regalo creativo?", a: "Sí: los diseños azules, verdes y en papel negro se pintan a mano por encargo, y la mayoría de los ramos se pueden pedir con brillo." },
@@ -838,7 +857,7 @@ export const BARRIO_PAGES: BarrioPage[] = [
       deliveryNote: "If the address is in a gated community, add the community name, gate instructions and a phone number.",
       bouquetsTitle: "Bouquets for every family in Pembroke Pines",
       occasionsTitle: "Family celebrations",
-      occasions: "Birthdays, Mother's Day, Valentine's Day, graduations or a get-well wish. Choose from 50 to 300 roses and add a teddy bear, balloons or a handwritten note.",
+      occasions: "Birthdays, Mother's Day, Valentine's Day, graduations or a get-well wish. Choose your size (up to 300 roses) and add a teddy bear, balloons or a handwritten note.",
       faqs: [
         { q: "Do you deliver to all of Pembroke Pines?", a: "Yes, east to west. The calculator shows the exact price for each address before you pay." },
         { q: "How much is flower delivery to Pembroke Pines?", a: "From about {price}, depending on the exact address." },
@@ -847,13 +866,13 @@ export const BARRIO_PAGES: BarrioPage[] = [
     },
     es: {
       seoTitle: "Flores a domicilio en Pembroke Pines | Ramos de rosas",
-      seoDescription: "Ramos de rosas a domicilio en Pembroke Pines, a unas {miles} millas de nuestro taller en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
+      seoDescription: "Ramos de rosas a domicilio en Pembroke Pines, a unas {miles} millas de nuestro estudio en Miami. El mismo día antes de las 3 PM; desde aprox. {price}.",
       h1: "Flores a domicilio en Pembroke Pines",
-      intro: "Pembroke Pines es una de las ciudades residenciales más grandes de Broward: barrios familiares, lagos, escuelas y tardes de fin de semana en el C.B. Smith Park. Cuando hay un cumpleaños o un gran día en la familia, armamos las rosas a mano en nuestro taller de Miami y las llevamos a Pembroke Pines el mismo día.",
+      intro: "Pembroke Pines es una de las ciudades residenciales más grandes de Broward: barrios familiares, lagos, escuelas y tardes de fin de semana en el C.B. Smith Park. Cuando hay un cumpleaños o un gran día en la familia, armamos las rosas a mano en nuestro estudio de Miami y las llevamos a Pembroke Pines el mismo día.",
       deliveryNote: "Si la dirección está en una urbanización cerrada, indica el nombre de la comunidad, cómo entrar y un teléfono.",
       bouquetsTitle: "Ramos para cada familia de Pembroke Pines",
       occasionsTitle: "Celebraciones en familia",
-      occasions: "Cumpleaños, el Día de las Madres, San Valentín, graduaciones o un deseo de pronta recuperación. Elige de 50 a 300 rosas y añade un oso de peluche, globos o una nota escrita a mano.",
+      occasions: "Cumpleaños, el Día de las Madres, San Valentín, graduaciones o un deseo de pronta recuperación. Elige el tamaño (hasta 300 rosas) y añade un oso de peluche, globos o una nota escrita a mano.",
       faqs: [
         { q: "¿Entregan en todo Pembroke Pines?", a: "Sí, de este a oeste. El calculador te muestra el precio exacto para cada dirección antes de pagar." },
         { q: "¿Cuánto cuesta la entrega de flores en Pembroke Pines?", a: "Desde aprox. {price}, según la dirección exacta." },

@@ -424,7 +424,7 @@ export default async function HomeView({ language }: { language: Language }) {
         <div className="container mx-auto px-6">
           <div className="text-left md:text-center mb-8">
             <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-4">
-              {isEs ? "Envío de Flores en los Barrios de Miami" : "Flower Delivery in Miami Neighborhoods"}
+              {isEs ? "Envío de Flores en Miami y Broward" : "Flower Delivery Across Miami and Broward"}
             </h2>
             <p className="text-primary font-body text-sm font-semibold mt-3">{t("home.deliveryAddress")}</p>
           </div>

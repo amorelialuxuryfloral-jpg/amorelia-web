@@ -19,7 +19,8 @@ import type { Language } from "@/i18n";
  * emitted as FAQPage JSON-LD.
  */
 
-const WHATSAPP_URL = "https://wa.me/17864948647";
+const whatsappUrl = (text: string) => `https://wa.me/17864948647?text=${encodeURIComponent(text)}`;
+const SLOGAN = "El arte de dar y recibir con amor";
 
 const fill = (text: string, page: BarrioPage) =>
   text
@@ -59,11 +60,17 @@ const L = {
     viewBouquets: "View bouquets",
     whatsapp: "Message us on WhatsApp",
     from: "From",
+    roomTitle: (name: string) => `Room decoration in ${name}`,
+    roomText: (name: string) =>
+      `Besides bouquets, we decorate rooms for any occasion — anniversaries, birthdays, proposals or a romantic surprise — in hotels, homes and apartments in ${name}. Tell us your idea on WhatsApp and we will plan it with you.`,
+    roomCta: "Ask about room decoration",
+    waBouquet: (name: string) => `Hi! I'd like a rose bouquet delivered in ${name}.`,
+    waRoom: (name: string) => `Hi! I'd like information about room decoration in ${name}.`,
   },
   es: {
     home: "Inicio",
     priceLabel: "Entrega desde",
-    milesLabel: (m: number) => `A ${m} millas de nuestro taller`,
+    milesLabel: (m: number) => `A ${m} millas de nuestro estudio`,
     cutoff: "Pide antes de las 3 PM",
     cutoffDetail: "El mismo día, lun–sáb",
     pickup: "Recogida gratis",
@@ -78,6 +85,12 @@ const L = {
     viewBouquets: "Ver ramos",
     whatsapp: "Escríbenos por WhatsApp",
     from: "Desde",
+    roomTitle: (name: string) => `Decoración de habitaciones en ${name}`,
+    roomText: (name: string) =>
+      `Además de ramos, decoramos habitaciones para cualquier ocasión (aniversarios, cumpleaños, pedidas de mano o una sorpresa romántica) en hoteles, casas y apartamentos de ${name}. Cuéntanos tu idea por WhatsApp y la preparamos contigo.`,
+    roomCta: "Pregunta por la decoración",
+    waBouquet: (name: string) => `Hola, quiero un ramo de rosas a domicilio en ${name}.`,
+    waRoom: (name: string) => `Hola, quiero información sobre decoración de habitaciones en ${name}.`,
   },
 };
 
@@ -251,6 +264,22 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
               </div>
             </section>
 
+            {/* Room decoration (only where Diego offers it) */}
+            {page.roomDecor && (
+              <section className="mb-12 bg-primary/5 rounded-lg p-6">
+                <h2 className="font-display text-2xl font-semibold text-foreground mb-3">{t.roomTitle(page.name)}</h2>
+                <p className="font-body text-base text-foreground/80 leading-relaxed mb-4">{t.roomText(page.name)}</p>
+                <a
+                  href={whatsappUrl(t.waRoom(page.name))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-body text-sm text-primary hover:underline"
+                >
+                  {t.roomCta} <MessageCircle className="w-4 h-4" />
+                </a>
+              </section>
+            )}
+
             {/* Nearby */}
             {nearby.length > 0 && (
               <section className="mb-12">
@@ -279,7 +308,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
                 {t.viewBouquets} <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl(t.waBouquet(page.name))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-primary text-primary px-8 py-4 font-body text-sm tracking-widest uppercase hover:bg-primary/5 transition-colors rounded-lg"
@@ -287,6 +316,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
                 {t.whatsapp} <MessageCircle className="w-4 h-4" />
               </a>
             </div>
+            <p className="font-subtitle-script text-primary/80 text-2xl md:text-3xl text-center mt-12">{SLOGAN}</p>
           </div>
         </div>
       </div>
