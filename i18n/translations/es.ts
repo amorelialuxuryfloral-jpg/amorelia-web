@@ -473,7 +473,7 @@ export const es = {
     unbeatablePrices: "Rosas premium de larga duración",
     handcrafted: "Ramos artesanales, montados a mano por encargo",
     sameDayDelivery: "Entrega el mismo día en todo Miami",
-    rosesPerBouquet: "De 50 a 300 rosas en cada diseño",
+    rosesPerBouquet: "De 50 a 300 rosas",
     finishOptions: "Acabado natural, pintado o glitter",
   },
 

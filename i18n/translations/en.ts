@@ -489,7 +489,7 @@ export const en = {
     unbeatablePrices: "Premium, long-lasting roses",
     handcrafted: "Artisan bouquets, hand-tied to order",
     sameDayDelivery: "Same-day delivery across Miami",
-    rosesPerBouquet: "50 to 300 roses in every design",
+    rosesPerBouquet: "From 50 to 300 roses",
     finishOptions: "Natural, painted or glitter finishes",
   },
 

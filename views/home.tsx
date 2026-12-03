@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Heart, Sparkles, Star, Store, Truck, Flower2, Plane } from "lucide-react";
 import JsonLd, { localBusinessSchema, serviceSchema, websiteSchema, faqSchema, homepageFaqs } from "@/components/JsonLd";
 import DynamicClusters from "@/components/DynamicClusters";
-import { WaveTop, WaveBottom } from "@/components/WaveDivider";
+import { ChristmasBow, SnowLayer, isChristmasSeason } from "@/components/ChristmasTicker";
 import { getTranslator, localizePath, type Language } from "@/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { FOTO_DE_PORTADA, FOTO_DE_PORTADA_SRCSET } from "@/lib/constants";
@@ -54,6 +54,7 @@ export default async function HomeView({ language }: { language: Language }) {
   const { t } = getTranslator(language);
   const isEs = language === "es";
   const l = (path: string) => localizePath(path, language);
+  const christmas = isChristmasSeason();
 
   const tickerTexts = [
     t("ticker.bestQuality"),
@@ -325,24 +326,29 @@ export default async function HomeView({ language }: { language: Language }) {
         </div>
       </section>
 
-      {/* Ticker (CSS-only marquee) */}
+      {/* Ticker (CSS-only marquee). 03-dic-2026 (Diego): taller band, larger
+          text, no moving wave dividers; Dec 1 – Jan 6 it shows red bows and
+          snow instead of stars (components/ChristmasTicker.tsx). */}
       <div className="relative mt-[-1px]">
-        <WaveTop />
-        <div className="bg-primary py-4 overflow-hidden">
-          <div className="flex whitespace-nowrap w-max will-change-transform animate-marquee motion-reduce:animate-none">
+        <div className="relative bg-primary py-9 md:py-11 overflow-hidden flex items-center">
+          {christmas && <SnowLayer />}
+          <div className="relative z-10 flex whitespace-nowrap w-max will-change-transform animate-marquee motion-reduce:animate-none">
             {[...Array(2)].map((_, loop) => (
               <div key={loop} className="flex items-center gap-8 md:gap-12 px-4 md:px-6 shrink-0">
                 {tickerTexts.map((text, i) => (
-                  <span key={i} className="font-body text-xs md:text-sm tracking-widest uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
+                  <span key={i} className="font-body text-sm md:text-base tracking-widest uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
                     {text}
-                    <Star className="w-3 h-3 fill-primary-foreground text-primary-foreground shrink-0" />
+                    {christmas ? (
+                      <ChristmasBow />
+                    ) : (
+                      <Star className="w-3.5 h-3.5 md:w-4 md:h-4 fill-primary-foreground text-primary-foreground shrink-0" />
+                    )}
                   </span>
                 ))}
               </div>
             ))}
           </div>
         </div>
-        <WaveBottom />
       </div>
 
 

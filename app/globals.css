@@ -171,3 +171,41 @@ html {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Christmas snow inside the home-page ticker band (components/ChristmasTicker.tsx).
+   Transforms only; hidden for users who prefer reduced motion. */
+.amorelia-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.amorelia-snow-fall {
+  position: absolute;
+  top: 0;
+  animation-name: amorelia-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.amorelia-snow-flake {
+  display: block;
+  border-radius: 9999px;
+  background: #fff;
+  animation-name: amorelia-snow-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes amorelia-snow-fall {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(160px); }
+}
+@keyframes amorelia-snow-sway {
+  from { transform: translateX(calc(var(--sway) * -1)); }
+  to { transform: translateX(var(--sway)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amorelia-snow { display: none; }
+}
