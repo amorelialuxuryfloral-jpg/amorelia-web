@@ -281,7 +281,7 @@ export default async function HomeView({ language }: { language: Language }) {
             {/* The /collections/same-day-delivery page was removed in the
                 Amorelia rebuild → point to the live delivery page. */}
             <Link href={l("/delivery")}
-              className="flex w-full md:inline-flex md:w-auto items-center justify-center gap-2 bg-primary text-primary-foreground px-6 md:px-10 py-4 font-body text-base tracking-widest uppercase hover:bg-primary/90 transition-colors rounded-lg">
+              className="amorelia-neon flex w-full md:inline-flex md:w-auto items-center justify-center gap-2 bg-primary text-primary-foreground px-6 md:px-10 py-4 font-body text-base tracking-widest uppercase hover:bg-primary/90 transition-colors rounded-lg">
               {t("nav.sameDayDelivery")} <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
