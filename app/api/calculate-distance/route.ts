@@ -11,7 +11,8 @@ const MAX_MILES = 90;
 function calculateCost(miles: number): number {
   if (miles <= 0) return 0;
   if (miles <= 10) return 25;
-  return Math.round((25 + (miles - 10) * 1.5) * 100) / 100;
+  // No cents (Diego, 2026-12-03): round UP to the next whole dollar.
+  return Math.ceil(25 + (miles - 10) * 1.5);
 }
 
 interface StructuredAddress {
