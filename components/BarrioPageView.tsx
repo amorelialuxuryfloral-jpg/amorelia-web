@@ -52,6 +52,7 @@ const L = {
     priceLine: (miles: number, price: string) =>
       `We are about ${miles} miles away, so delivery starts at around ${price}. The exact price appears as soon as you enter the address.`,
     hours: "Mon–Fri 8 AM–7 PM · Sat 8 AM–5 PM · Sun closed · Every bouquet needs at least 2 hours of preparation.",
+    notHome: "If the recipient isn't home, our driver calls you to arrange the delivery — so please include your phone number when you order.",
     deliveryTitle: (name: string) => `Delivery to ${name}: price and timing`,
     seeDelivery: "See delivery details",
     browseColor: "Or browse by color:",
@@ -77,6 +78,7 @@ const L = {
     priceLine: (miles: number, price: string) =>
       `Estamos a unas ${miles} millas, así que la entrega cuesta desde aprox. ${price}. El precio exacto aparece en cuanto escribes la dirección.`,
     hours: "Lun–vie 8 AM–7 PM · Sáb 8 AM–5 PM · Dom cerrado · Cada ramo necesita al menos 2 horas de preparación.",
+    notHome: "Si la persona no está en casa, el repartidor te llama para coordinar la entrega; por eso, deja tu teléfono al hacer el pedido.",
     deliveryTitle: (name: string) => `Entrega en ${name}: precio y horario`,
     seeDelivery: "Ver detalles de entrega",
     browseColor: "O busca por color:",
@@ -193,6 +195,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
               <h2 className="font-display text-2xl font-semibold text-foreground mb-3">{t.deliveryTitle(page.name)}</h2>
               <p className="font-body text-base text-foreground/80 leading-relaxed mb-2">{t.priceLine(page.miles, price)}</p>
               <p className="font-body text-base text-foreground/80 leading-relaxed mb-2">{fill(copy.deliveryNote, page)}</p>
+              <p className="font-body text-base text-foreground/80 leading-relaxed mb-2">{t.notHome}</p>
               <p className="font-body text-sm text-muted-foreground mb-2">{t.hours}</p>
               <Link href={l("/delivery")} className="font-body text-sm text-primary hover:underline">
                 {t.seeDelivery} →
