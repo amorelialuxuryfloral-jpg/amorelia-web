@@ -311,7 +311,7 @@ export const es = {
     babyBreathPlaceholder: "Ej.: 18, MAMÁ, AMOR...",
     babyBreathCharacters: "caracteres",
     youMightAlsoLove: "También te puede gustar",
-    storePickupAlert: "Has elegido Recogida en tienda — En el pago, la dirección de recogida (nuestra tienda) ya estará rellenada. Por favor, NO modifiques la dirección. Solo completa los campos vacíos (nombre, apellido, teléfono y email) y finaliza tu pedido. ¡Disfruta tu compra!",
+    storePickupAlert: "Has elegido Recogida en tienda — En el pago verás marcada la opción «Retiro» con la dirección de nuestro estudio. Solo completa tus datos y, en «Dirección de facturación», escribe la dirección de tu tarjeta. ¡Disfruta tu compra!",
   },
 
   // Bloque de confianza del producto (badges + FAQ)

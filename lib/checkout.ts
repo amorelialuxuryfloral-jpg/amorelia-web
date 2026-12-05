@@ -267,16 +267,11 @@ export async function performApiCheckout(options: ApiCheckoutOptions): Promise<s
 
   // 5) Buyer identity (shipping address)
   let deliveryAddress: ShippingAddress | undefined;
-  if (options.deliveryMethod === "pickup") {
-    // Store Pickup → pre-fill with the store's address so Shopify can compute
-    // estimated taxes based on store location (otherwise taxes show as $0).
-    deliveryAddress = {
-      address1: "7257 Northwest 12th Street",
-      city: "Miami",
-      province: "FL",
-      zip: "33126",
-      country: "US",
-    };
+  const isPickup = options.deliveryMethod === "pickup" && !options.fedex;
+  if (isPickup) {
+    // Store Pickup → no shipping address. The cart preselects Shopify's
+    // "Retiro" tab instead (see createShopifyCartFull), so the customer only
+    // enters their OWN billing address and taxes come from the pickup location.
   } else if (options.deliveryMethod === "delivery" && options.deliveryAddress) {
     const itemStructured = items.find((i) => i.structuredAddress)?.structuredAddress;
     const source = options.structuredAddress || itemStructured;
@@ -338,6 +333,7 @@ export async function performApiCheckout(options: ApiCheckoutOptions): Promise<s
     lines: finalLines,
     note: options.note,
     deliveryAddress,
+    pickup: isPickup,
     attributes,
   });
 

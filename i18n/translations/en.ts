@@ -323,7 +323,7 @@ export const en = {
     babyBreathPlaceholder: "e.g. 18, MOM, LOVE...",
     babyBreathCharacters: "characters",
     youMightAlsoLove: "You might also love",
-    storePickupAlert: "Store Pickup selected — At checkout, the pickup address (our store) will already be filled in. Please DO NOT change the address. Just fill in the empty fields (first name, last name, phone, and email) and complete your order. Enjoy your purchase!",
+    storePickupAlert: "Store Pickup selected — At checkout, the \"Pick up\" option will already be selected with our studio address. Just fill in your details and, under \"Billing address\", enter your card's address. Enjoy your purchase!",
   },
 
   // Product trust block (badges + FAQ)

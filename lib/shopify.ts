@@ -44,6 +44,12 @@ export interface StorefrontRequestOptions {
    * on the server. Defaults to 300s. Pass 0 to always fetch fresh.
    */
   revalidate?: number | false;
+  /**
+   * Storefront API version for this single call. Defaults to SHOPIFY_API_VERSION.
+   * Used by the Store Pickup cart, which needs `buyerIdentity.preferences`
+   * (not available in 2024-01).
+   */
+  apiVersion?: string;
 }
 
 export async function storefrontApiRequest(
@@ -76,7 +82,10 @@ export async function storefrontApiRequest(
     fetchOptions.cache = "no-store";
   }
 
-  const response = await fetch(SHOPIFY_STOREFRONT_URL, fetchOptions);
+  const endpoint = options.apiVersion
+    ? `https://${SHOPIFY_STOREFRONT_DOMAIN}/api/${options.apiVersion}/graphql.json`
+    : SHOPIFY_STOREFRONT_URL;
+  const response = await fetch(endpoint, fetchOptions);
 
   clearTimeout(timeoutId);
 
@@ -354,6 +363,8 @@ export async function createShopifyCartFull(input: {
   lines: CartFullLine[];
   note?: string;
   deliveryAddress?: ShippingAddress;
+  /** Store Pickup: open Shopify checkout on the "Retiro" (pickup) tab. */
+  pickup?: boolean;
   attributes?: Array<{ key: string; value: string }>;
 }): Promise<{ cartId: string; checkoutUrl: string } | null> {
   if (input.lines.length === 0) {
@@ -376,7 +387,15 @@ export async function createShopifyCartFull(input: {
     cartInput.attributes = input.attributes;
   }
 
-  if (input.deliveryAddress && input.deliveryAddress.address1) {
+  if (input.pickup) {
+    // Store Pickup: preselect Shopify's "Retiro" tab. Do NOT prefill the store
+    // address as a shipping address: checkout copied it into the billing address
+    // and banks declined the card (zip mismatch) — seen in abandoned checkouts
+    // of Oct 2026. Taxes are computed from the pickup location.
+    cartInput.buyerIdentity = {
+      preferences: { delivery: { deliveryMethod: ["PICK_UP"] } },
+    };
+  } else if (input.deliveryAddress && input.deliveryAddress.address1) {
     cartInput.buyerIdentity = {
       deliveryAddressPreferences: [
         {
@@ -392,7 +411,11 @@ export async function createShopifyCartFull(input: {
     };
   }
 
-  const data = await storefrontApiRequest(CART_CREATE_MUTATION, { input: cartInput });
+  const data = await storefrontApiRequest(
+    CART_CREATE_MUTATION,
+    { input: cartInput },
+    input.pickup ? { apiVersion: "2025-01" } : {},
+  );
 
   const userErrors = data?.data?.cartCreate?.userErrors || [];
   if (userErrors.length > 0) {
