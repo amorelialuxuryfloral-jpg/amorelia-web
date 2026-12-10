@@ -106,7 +106,7 @@ const trackingLoaderScript = `
     if (loaded) return;
     loaded = true;
     evts.forEach(function(evt){ window.removeEventListener(evt, loadLibs, opts); });
-    /* inject('https://connect.facebook.net/en_US/fbevents.js'); */
+    inject('https://connect.facebook.net/en_US/fbevents.js');
     inject('https://www.googletagmanager.com/gtag/js?id=G-GQM2WTYN9N');
     /* inject('https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX'); */
     /* inject('https://static.klaviyo.com/onsite/js/PENDING/klaviyo.js'); */

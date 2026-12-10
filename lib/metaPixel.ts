@@ -12,9 +12,11 @@
  *  - ALL tracking is silently disabled outside the production domain
  *    (amorelialuxuryfloral.com / www.amorelialuxuryfloral.com) to keep preview/dev data clean.
  *
- * Pixel ID: PENDIENTE (Amorelia aún no tiene pixel de Meta)
+ * Pixel ID: 2135900124007868 («Amorelia Luxury Floral»).
+ * Conversions API (servidor): APAGADA hasta que exista la función meta-capi
+ * en Supabase (no está en este repositorio). Solo se envía el píxel del navegador.
  */
-export const META_PIXEL_ID = ""; // Amorelia: pendiente crear pixel de Meta
+export const META_PIXEL_ID = "2135900124007868"; // Píxel «Amorelia Luxury Floral» (portafolio de AMORELIA), conectado el 09-dic-2026
 
 import { sendMetaCapiEvent } from "@/lib/metaCapi";
 import { isProductionDomain } from "@/lib/isProductionDomain";
@@ -24,14 +26,10 @@ type Fbq = (...args: any[]) => void;
 // Events mirrored to the Conversions API (server-side) with the SAME event_id
 // so Meta deduplicates browser + server. PageView is included so server-event
 // coverage matches the browser pixel (Meta's dedup target ≥75%).
-const CAPI_MIRRORED_EVENTS = new Set([
-  "PageView",
-  "ViewContent",
-  "AddToCart",
-  "InitiateCheckout",
-  "Lead",
-  "Search",
-]);
+// AMORELIA: apagado (la función meta-capi no existe todavía). Para encenderlo,
+// volver a poner dentro del Set: "PageView", "ViewContent", "AddToCart",
+// "InitiateCheckout", "Lead", "Search".
+const CAPI_MIRRORED_EVENTS = new Set<string>([]);
 
 const ADD_TO_CART_STORAGE_KEY = "amorelia-meta-addtocart-eventids";
 
