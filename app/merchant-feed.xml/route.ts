@@ -40,6 +40,28 @@ const fallbackPrice = (p: BouquetProduct): number =>
         p.pricingTier === "mix3red" || (p.color.includes(",") && p.pricingTier === "standard") ? 75 : 50,
       );
 
+// Lists sizes like the hand-written text: "50, 75, 100, and 200 roses".
+const sizesSentence = (sizes: number[]): string =>
+  sizes.length === 1
+    ? `${sizes[0]} roses`
+    : `${sizes.slice(0, -1).join(", ")}, and ${sizes[sizes.length - 1]} roses`;
+
+// The descriptions in catalogData were written by hand and their "Sizes:" and
+// "From $X." lines went stale when prices/sizes changed in Shopify. For the
+// feed, rebuild those two lines from the LIVE Shopify data (same price as
+// <g:price>), so they can never disagree again. If Shopify has no size data,
+// the Sizes line is dropped rather than shown wrong.
+const liveDescription = (raw: string, sizes: number[], price: number): string =>
+  raw
+    .split("\n")
+    .map((line) => {
+      if (/^\s*Sizes:/i.test(line)) return sizes.length ? `Sizes: ${sizesSentence(sizes)}.` : null;
+      if (/^\s*From \$/i.test(line)) return `From $${Math.round(price)}.`;
+      return line;
+    })
+    .filter((l): l is string => l !== null)
+    .join("\n");
+
 export async function GET() {
   const summaries = await fetchCatalogSummaries();
 
@@ -55,7 +77,7 @@ export async function GET() {
       `  <item>
     <g:id>${xmlEscape(p.shopifyHandle)}</g:id>
     <title>${xmlEscape(p.name)}</title>
-    <description>${xmlEscape(cleanDesc(p.description))}</description>
+    <description>${xmlEscape(cleanDesc(liveDescription(p.description, s?.roseSizes ?? [], price)))}</description>
     <link>${xmlEscape(link)}</link>
     <g:image_link>${xmlEscape(image)}</g:image_link>
     <g:availability>in_stock</g:availability>

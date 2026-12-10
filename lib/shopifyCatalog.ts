@@ -17,6 +17,7 @@ const CATALOG_QUERY = `
           handle
           title
           priceRange { minVariantPrice { amount currencyCode } }
+          options(first: 3) { name values }
           images(first: 6) { edges { node { url } } }
         }
       }
@@ -28,11 +29,23 @@ export interface CatalogSummary {
   handle: string;
   title: string;
   minPrice: number;
+  /** Rose counts sold in Shopify (option "Roses": "50 Roses" → 50), sorted. Empty if none. */
+  roseSizes: number[];
   /** Up to 6 image URLs (SPA hover-swap rule: image 6 if 6+, else last). */
   images: string[];
 }
 
 export type CatalogSummaryMap = Map<string, CatalogSummary>;
+
+/** Reads the "Roses" option values ("50 Roses", "75 Roses"…) as sorted numbers. */
+function roseSizesFrom(options: { name?: string; values?: string[] }[] | undefined): number[] {
+  const opt = (options ?? []).find((o) => /^roses?$/i.test((o?.name ?? "").trim()));
+  if (!opt?.values) return [];
+  return opt.values
+    .map((v) => parseInt(String(v).replace(/[^0-9]/g, ""), 10))
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .sort((a, b) => a - b);
+}
 
 export async function fetchCatalogSummaries(): Promise<CatalogSummaryMap> {
   const map: CatalogSummaryMap = new Map();
@@ -49,6 +62,7 @@ export async function fetchCatalogSummaries(): Promise<CatalogSummaryMap> {
           handle: n.handle,
           title: n.title,
           minPrice: parseFloat(n.priceRange?.minVariantPrice?.amount ?? "0") || 0,
+          roseSizes: roseSizesFrom(n.options),
           images: (n.images?.edges ?? [])
             .map((e: { node?: { url?: string } }) => e?.node?.url)
             .filter(Boolean),
