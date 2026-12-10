@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import CartDrawer from "@/components/CartDrawer";
 import MobileOrbitalNav from "@/components/MobileOrbitalNav";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import RouteTracker from "@/components/RouteTracker";
 import { fontClassNames } from "@/lib/fonts";
 import type { Language } from "@/i18n";
@@ -182,6 +183,8 @@ export default function RootDocument({
         <Footer language={language} />
         {/* Mobile floating bottom nav (SPA parity — Romuald M12·01). */}
         <MobileOrbitalNav language={language} />
+        {/* Floating WhatsApp button (option B, approved by Diego 09-dic-2026). */}
+        <WhatsAppButton language={language} />
         <CookieBanner language={language} />
         <CartDrawer language={language} />
         <Toaster position="bottom-right" />
