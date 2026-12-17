@@ -52,19 +52,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:red": {
     en: {
       intro:
-        "Looking for red roses in Miami, delivered fresh today? Our red roses bouquets — from a single stem to a classic dozen red roses — are hand-arranged and ready for same-day delivery across the city.",
+        "Red roses delivery in Miami, hand-tied in our atelier and on their way the same day when you order before 3 PM.",
       sections: [
         {
-          h2: "Red roses bouquet, hand-arranged in Miami",
-          body: "Every red roses bouquet is built to order with premium long-stem red roses flowers, foliage and signature wrapping. Whether you want a compact red rose flower bouquet for a desk surprise or a tall arrangement for a dinner table, we shape it the same morning it ships.",
+          h2: "The color that never needs translating",
+          body: "Red roses say what words sometimes can't: I love you, forgive me, marry me. Scarlet Devotion is pure red; Crimson & Ivory and Midnight Amour pair it with ivory or fuchsia.",
         },
         {
-          h2: "Roses for anniversaries, birthdays and last-minute gifts",
-          body: 'A dozen red roses is still the most-requested anniversary gift in Miami — and the easiest "red roses near me" answer when the date sneaks up on you. Order before 3 PM and we deliver the same day across Miami-Dade.',
-        },
-        {
-          h2: "How many roses? From a dozen red roses to two dozen roses and 100 red roses",
-          body: "The size makes the message. A dozen red roses (or a full red roses dozen) is the classic anniversary and Valentine's choice; step up to two dozen roses when you want more impact; and for a milestone — an engagement, a big anniversary, a grand gesture — a 100 red roses bouquet with 50 red roses and 100 long stem roses options turns heads. Every quantity is available with long stem red roses, hand-arranged the morning it ships.",
+          h2: "Every gesture has its size",
+          body: "You choose the size, up to 300 roses: every stem is cut and arranged the day you order, then wrapped by hand in Miami.",
         },
       ],
       closing: "Prefer a softer palette? Try our {{0}}, browse the full {{1}} catalog or explore every variety of {{2}}.",
@@ -73,30 +69,19 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
         { anchor: "rose bouquet", to: "/bouquets" },
         { anchor: "roses", to: "/bouquets" },
       ],
-      altVariant: "Dozen red roses bouquet — Amorelia Luxury Floral Gifts Miami",
+      altVariant: "Red roses bouquet — Amorelia Luxury Floral Gifts Miami",
     },
     es: {
       intro:
-        "¿Buscas un ramo de rosas rojas en Miami para hoy? Nuestras rosas rojas naturales se preparan a mano y se entregan el mismo día.",
+        "Rosas rojas a domicilio en Miami, armadas a mano en nuestro estudio y en camino el mismo día si pides antes de las 3 p. m.",
       sections: [
         {
-          h2: "Ramo de rosas rojas, hecho a mano en Miami",
-          body: "Cada ramo de rosas rojas se monta a pedido con rosas rojas naturales de tallo largo, verdes complementarios y papelería propia. Desde una docena clásica hasta ramos de rosas rojas elegantes de gran formato, mantenemos el corte fresco del día.",
+          h2: "El color que no necesita traducción",
+          body: "Las rosas rojas dicen lo que a veces no sale en palabras: te amo, perdóname, ¿te casas conmigo? Scarlet Devotion es rojo puro; Crimson & Ivory y Midnight Amour lo acompañan con marfil o fucsia.",
         },
         {
-          h2: "Arreglo de rosas rojas para aniversario y fechas especiales",
-          body: "Un arreglo de rosas rojas sigue siendo el regalo de aniversario más pedido en Miami, y también funciona como detalle de última hora. Para combinaciones románticas en dos tonos, también preparamos el ramo de rosas blancas y rojas con la misma rapidez.",
-        },
-        {
-          // Cola larga de cantidad — keywords ES VERIFICADAS del Keyword Planner
-          // (geo 2840 lang 1003, mercado hispano de US/Miami; "ramo de rosas rojas"
-          // también confirmado en geo 2724 ES). Volúmenes reales: "ramo de rosas
-          // rojas" 2.400 · "ramo de 100 rosas" 1.000 · "ramo de 50 rosas" 1.000 ·
-          // "rosas rojas naturales" 480 · "docena de rosas" 170 · "ramo de 12 rosas"
-          // 320 · "ramo de 100 rosas rojas" 70 · "ramo de 50 rosas rojas" 70 ·
-          // "ramo de rosas rojas naturales" 90 · "100 rosas rojas" 40.
-          h2: "Ramo de rosas rojas: desde una docena de rosas hasta 100 rosas rojas",
-          body: "Elige el tamaño según el mensaje. Un ramo de 12 rosas o una docena de rosas es el clásico de aniversario y San Valentín; para un gran gesto —una pedida, un aniversario grande— un ramo de 50 rosas o un ramo de 100 rosas impacta de verdad, y el ramo de 100 rosas rojas es nuestro más pedido en ese formato. Todos se montan con rosas rojas naturales de tallo largo el mismo día del envío en Miami.",
+          h2: "Cada gesto tiene su tamaño",
+          body: "Tú eliges el tamaño, hasta 300 rosas: cada tallo se corta y se arma el día de tu pedido, y se envuelve a mano en Miami.",
         },
       ],
       closing: "Si prefieres un tono más suave, mira nuestras {{0}}, todo el {{1}} disponible o el catálogo completo de {{2}}.",
@@ -112,15 +97,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:white": {
     en: {
       intro:
-        "White roses for a wedding, a sympathy gift or a fresh white roses bouquet for someone special — arranged by hand in Miami and delivered the same day.",
+        "White roses delivery in Miami for moments that call for calm and grace, same day before 3 PM.",
       sections: [
         {
-          h2: "White roses bouquet for weddings and ceremonies",
-          body: "White roses for wedding tables, bridal parties and church arrangements are our most consistent request. Every white rose flower we use is sorted for tightness, height and color uniformity so a bouquet with white roses photographs cleanly under any lighting.",
+          h2: "Quiet, never plain",
+          body: "White is the color of weddings, baptisms and new beginnings, and of the words we choose carefully. Ivory Elegance is all white; Eternal Grace softens it with light pink.",
         },
         {
-          h2: "White rose flower bouquet for sympathy and elegance",
-          body: 'When you need white roses near me with very little notice — a memorial, a hospital visit, a last-minute thank-you — our white rose flower bouquet ships the same day with discreet wrapping.',
+          h2: "For celebrations and for comfort",
+          body: "A white roses bouquet also says \"I'm with you\" when someone is grieving. Every bouquet is hand-wrapped in Miami and can carry your message on a handwritten card.",
         },
       ],
       closing: "Pair them with a soft {{0}} blend, explore the full {{1}} or browse all our {{2}}.",
@@ -133,15 +118,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas blancas para una boda, un duelo o un detalle especial — preparadas a mano en Miami y entregadas el mismo día.",
+        "Rosas blancas a domicilio en Miami para los momentos que piden calma y elegancia, el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas blancas naturales para bodas y ceremonias",
-          body: "Nuestras rosas blancas naturales se seleccionan por uniformidad de color y apertura, ideales para mesas de boda, decoración religiosa y ramos de novia. Solicitamos siempre flores blancas naturales del mismo lote para que el resultado salga impecable en foto.",
+          h2: "Serenas, nunca simples",
+          body: "El blanco es el color de las bodas, los bautizos y los nuevos comienzos, y de las palabras que se eligen con cuidado. Ivory Elegance es todo blanco; Eternal Grace lo suaviza con rosa claro.",
         },
         {
-          h2: "Combinaciones bicolor: ramo de rosas rosadas y blancas o ramo de rosas blancas y rojas",
-          body: "Cuando buscas algo menos clásico, el ramo de rosas rosadas y blancas aporta dulzura y el ramo de rosas blancas y rojas refuerza el mensaje romántico. Ambos se montan a mano el mismo día del envío.",
+          h2: "Para celebrar y para acompañar",
+          body: "Un ramo de rosas blancas también dice «estoy contigo» cuando alguien está de duelo. Cada ramo se envuelve a mano en Miami y puede llevar tu mensaje en una tarjeta escrita a mano.",
         },
       ],
       closing: "Para un tono más intenso prueba con {{0}}, mira todo nuestro {{1}} o el catálogo completo de {{2}}.",
@@ -157,15 +142,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:pink": {
     en: {
       intro:
-        "From soft light pink roses to bold hot pink roses, our pink roses bouquets are hand-arranged in Miami for same-day delivery.",
+        "Pink roses delivery in Miami, from blush to fuchsia, hand-tied and delivered the same day before 3 PM.",
       sections: [
         {
-          h2: "Pink roses bouquet — soft, classic and modern tones",
-          body: "We work with several pink varieties so every pink roses bouquet has its own personality: light pink roses for a delicate, romantic feel and hot pink roses when you want the arrangement to pop. The same pink rose flower bouquet ships same-day in Miami.",
+          h2: "Every shade has its own mood",
+          body: "Soft pink feels tender, hot pink feels like a party. Blush Petals stays gentle and coral; Fuchsia Glow goes bold; Rosé Affair sets both against black paper.",
         },
         {
-          h2: "Flowers pink roses for birthdays, mothers and just-because",
-          body: 'Pink is the most-versatile color in the shop. When someone searches "pink roses near me" they\'re usually looking for an everyday gift — birthdays, anniversaries, get-wells — and a flower bouquet pink roses arrangement always lands.',
+          h2: "The easiest yes",
+          body: "Birthdays, new moms, a thank-you or a first date: a pink roses bouquet fits almost any reason, and you choose the size, up to 300 roses. We trim every stem and hand-tie the bouquet the same day you order.",
         },
       ],
       closing: "If you want something bolder check our {{0}}, browse every {{1}} or our full collection of {{2}}.",
@@ -178,15 +163,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas rosadas naturales para regalar dulzura — preparadas a mano en Miami con entrega el mismo día.",
+        "Rosas rosadas a domicilio en Miami, del rosa suave al fucsia, armadas a mano y entregadas el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosa rosada en varios tonos",
-          body: "Trabajamos con varios cultivos de rosa rosada para cubrir desde el palo rosa más suave hasta tonos fucsia. Todas nuestras rosas rosadas naturales se cortan el día del envío.",
+          h2: "Cada tono tiene su ánimo",
+          body: "El rosa suave es ternura; el fucsia, fiesta. Blush Petals es dulce y coral; Fuchsia Glow es intenso; Rosé Affair pone los dos sobre papel negro.",
         },
         {
-          h2: "Combinaciones: ramo de rosas rosadas y blancas o ramo de rosas rojas y rosadas",
-          body: "Para regalos con doble lectura el ramo de rosas rosadas y blancas aporta delicadeza, mientras que el ramo de rosas rojas y rosadas suma intensidad. Cualquiera de los dos se monta a mano por la mañana y sale el mismo día.",
+          h2: "El regalo que siempre acierta",
+          body: "Cumpleaños, una mamá recién estrenada, un gracias o una primera cita: un ramo de rosas rosadas encaja en casi todo, y tú eliges el tamaño, hasta 300 rosas. Recortamos cada tallo y lo armamos a mano el mismo día de tu pedido.",
         },
       ],
       closing: "También puedes ver nuestras {{0}}, todo el {{1}} disponible o el catálogo completo de {{2}}.",
@@ -202,15 +187,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:yellow": {
     en: {
       intro:
-        "Yellow roses say friendship and joy — perfect for a birthday. Our yellow roses bouquets are arranged fresh in Miami and delivered the same day.",
+        "Yellow roses delivery in Miami, sunshine you can hold: order before 3 PM and they arrive today.",
       sections: [
         {
-          h2: "Yellow roses bouquet for birthdays",
-          body: "Yellow roses for birthday gifts are our top friendship pick — bright, warm and easy to deliver before lunch. Every bouquet with yellow roses uses long-stem cultivars selected the same morning.",
+          h2: "Joy, friendship, good news",
+          body: "Yellow is the color of \"congratulations\" and \"get well soon.\" Golden Sunshine is all yellow; Sunlit Meadow mixes it with white, and Sunburst Duo with orange.",
         },
         {
-          h2: "Mixes with yellow roses near me: red and yellow roses, pink and yellow roses",
-          body: "If a single tone feels too plain, red and yellow roses add contrast and pink and yellow roses keep things soft. Both options are arranged on demand and ship same-day across Miami.",
+          h2: "A gift that brightens a room",
+          body: "For a promotion, a graduation or a friend who needs a smile, you choose the size, up to 300 yellow roses, wrapped by hand in our Miami atelier.",
         },
       ],
       closing: "Looking for warmer tones? Try {{0}}, browse the full {{1}} or our complete {{2}} catalog.",
@@ -223,15 +208,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas amarillas, color de amistad y alegría — perfectas para un cumpleaños. Preparadas en Miami con entrega el mismo día.",
+        "Rosas amarillas a domicilio en Miami, sol en un ramo: pídelas antes de las 3 p. m. y llegan hoy mismo.",
       sections: [
         {
-          h2: "Ramo de rosas amarillas para cumpleaños",
-          body: "El ramo de rosas amarillas es nuestro regalo de amistad más pedido: alegre, luminoso y fácil de entregar antes de mediodía. Usamos rosas amarillas naturales de tallo largo del mismo lote para garantizar uniformidad.",
+          h2: "Alegría, amistad, buenas noticias",
+          body: "El amarillo es el color de «felicidades» y de «que te mejores». Golden Sunshine es todo amarillo; Sunlit Meadow lo mezcla con blanco y Sunburst Duo con naranja.",
         },
         {
-          h2: "Variantes: ramo de flores amarillas y ramo flores amarillas mixto",
-          body: "Si quieres ir más allá del cultivo único, el ramo de flores amarillas combina rosas con margaritas o crisantemos, y el ramo flores amarillas mixto añade follaje contrastante.",
+          h2: "Un regalo que ilumina",
+          body: "Para un ascenso, una graduación o una amiga que necesita una sonrisa, tú eliges el tamaño, hasta 300 rosas amarillas, envueltas a mano en nuestro estudio de Miami.",
         },
       ],
       closing: "Para tonos más cálidos prueba {{0}}, mira todo el {{1}} o el catálogo completo de {{2}}.",
@@ -247,15 +232,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:black": {
     en: {
       intro:
-        "Dramatic and bold, our black roses bouquets — including striking black and red roses — are arranged in Miami with same-day delivery.",
+        "Black roses delivery in Miami for gifts that want to be unforgettable, delivered the same day before 3 PM.",
       sections: [
         {
-          h2: "Black rose bouquet — bold and unmistakable",
-          body: "Our black rose bouquet uses deep-burgundy cultivars tinted to a true black finish — the closest thing to real black roses you'll see in Miami. Every black rose flower bouquet is checked stem-by-stem before it ships.",
+          h2: "How we make them",
+          body: "Black roses don't grow in nature: we dye them through the stem, so the color rises into every petal. Onyx Rose is all black; Monochrome pairs it with white and Rosé Noir with pink.",
         },
         {
-          h2: "Black and red roses for statement gifts",
-          body: 'When you search "black roses near me" you usually need it fast. We keep stock ready for same-day black roses delivery, and black and red roses combinations are arranged in under an hour.',
+          h2: "Elegant, a little daring",
+          body: "For someone with a bold style, a gothic touch or a dramatic surprise. Made by hand in Miami; for big sizes, order a day ahead.",
         },
       ],
       closing: "If you want another rare tone, see our {{0}}, the full {{1}} or our complete catalog of {{2}}.",
@@ -268,15 +253,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas negras, intensas y elegantes — un regalo que no pasa desapercibido. Preparadas en Miami con entrega el mismo día.",
+        "Rosas negras a domicilio en Miami para regalos que quieren ser inolvidables, entregadas el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Ramo de rosas negras",
-          body: "Nuestro ramo de rosas negras usa cultivos burdeos teñidos hasta un negro real. Cada vara es revisada de forma individual antes del envío.",
+          h2: "Cómo las hacemos",
+          body: "Las rosas negras no existen en la naturaleza: las teñimos por el tallo, y el color sube hasta cada pétalo. Onyx Rose es todo negro; Monochrome lo combina con blanco y Rosé Noir con rosado.",
         },
         {
-          h2: "Rosas negras naturales y combinaciones con flores negras naturales",
-          body: "Cuando hace falta un detalle muy serio, las rosas negras naturales se combinan con flores negras naturales o follaje oscuro para reforzar el efecto dramático.",
+          h2: "Elegantes y un poco atrevidas",
+          body: "Para alguien de estilo audaz, un toque gótico o una sorpresa con drama. Hecho a mano en Miami; los tamaños grandes conviene pedirlos con un día de anticipación.",
         },
       ],
       closing: "Para otro tono raro mira {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
@@ -285,22 +270,22 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
         { anchor: "ramo de rosas", to: "/es/bouquets" },
         { anchor: "rosas", to: "/es/bouquets" },
       ],
-      altVariant: "Ramo de rosas negras naturales — Miami",
+      altVariant: "Ramo de rosas negras teñidas por el tallo — Miami",
     },
   },
 
   "color:blue": {
     en: {
       intro:
-        "Rare and unforgettable, our blue roses bouquets stand out for any occasion — arranged fresh in Miami with same-day delivery.",
+        "Blue roses delivery in Miami, the rose that nature never made, delivered the same day before 3 PM.",
       sections: [
         {
-          h2: "Blue roses bouquet — the rarest gift in the shop",
-          body: "Our blue roses bouquet starts with white roses dyed with food-grade pigment, the same technique used for the closest version to real blue roses on the market. Each blue rose flower bouquet is wrapped to protect the petals during delivery.",
+          h2: "Dyed through the stem",
+          body: "We give our roses their blue by letting the color travel up the stem into each petal. Sapphire Dream is deep blue; Azure Tide mixes blue with white.",
         },
         {
-          h2: 'The blue rose flower as a "blue roses near me" answer in Miami',
-          body: "When somebody searches for the blue rose flower in Miami they're usually looking for something unique — a proposal, a graduation or a milestone birthday. We keep stock ready for same-day delivery.",
+          h2: "For the extraordinary",
+          body: "Blue stands for the unexpected, a perfect fit for a boyfriend, a gender reveal or someone who has everything. Our florists finish each blue roses bouquet by hand in Miami.",
         },
       ],
       closing: "Want something equally distinctive? Try {{0}}, browse the full {{1}} or all our {{2}}.",
@@ -313,15 +298,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas azules, raras y memorables — incluido el ramo de rosas azules para hombres. Preparadas en Miami con entrega el mismo día.",
+        "Rosas azules a domicilio en Miami, la rosa que la naturaleza nunca hizo, entregadas el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Ramo de rosas azules",
-          body: "El ramo de rosas azules se prepara tiñendo rosas blancas con pigmento alimentario, lo más cercano a unas rosas azules naturales que vas a encontrar en Miami. Cada vara va envuelta para proteger el pétalo.",
+          h2: "Teñidas por el tallo",
+          body: "Les damos el azul dejando que el color suba por el tallo hasta cada pétalo. Sapphire Dream es azul intenso; Azure Tide mezcla azul y blanco.",
         },
         {
-          h2: "Ramos de rosas azules para hombres y ramo de flores azules",
-          body: "Los ramos de rosas azules para hombres se piden mucho como detalle de cumpleaños o aniversario en pareja, y el ramo de flores azules añade flor de temporada al diseño.",
+          h2: "Para lo extraordinario",
+          body: "El azul es lo inesperado: perfecto para un novio, una revelación de género o alguien que ya lo tiene todo. Nuestras floristas terminan cada ramo de rosas azules a mano en Miami.",
         },
       ],
       closing: "Si quieres otro tono raro mira {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
@@ -337,15 +322,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:purple": {
     en: {
       intro:
-        "Elegant and unique, our purple roses bouquets bring a touch of royalty to any gift — hand-arranged in Miami, delivered same day.",
+        "Purple roses delivery in Miami, from soft lilac to deep violet, ready the same day before 3 PM.",
       sections: [
         {
-          h2: "Purple roses bouquet for special occasions",
-          body: "Each purple roses bouquet — also requested as bouquet purple roses — pairs deep lilac and lavender cultivars with neutral foliage. A bunch of purple roses works for graduations, retirements and any milestone where you want something less obvious than red.",
+          h2: "A color with presence",
+          body: "Purple has always meant admiration and a touch of royalty. Violet Majesty is all purple; Pastel Reverie blends it with white and pink, and Regal Romance with red and white.",
         },
         {
-          h2: "Bicolor: black and purple roses",
-          body: "When the occasion is dramatic, the black and purple roses combination uses our tinted black cultivars next to deep-purple stems for an instantly recognizable look.",
+          h2: "When you want to say \"you're special.\"",
+          body: "For an admired mother, a graduate or a love that feels like a fairy tale, there's a purple roses bouquet, hand-tied in Miami, ready to say it for you.",
         },
       ],
       closing: "Prefer something with more warmth? See our {{0}}, the full {{1}} or every variety of {{2}}.",
@@ -358,15 +343,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas moradas (y rosas lilas) para un detalle único y elegante — preparadas en Miami con entrega el mismo día.",
+        "Rosas moradas a domicilio en Miami, del lila suave al violeta intenso, listas el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas moradas naturales",
-          body: "Trabajamos con rosas moradas naturales de tonos lilas y violetas para que el ramo conserve la profundidad de color. También usamos rosas lilas como tono intermedio.",
+          h2: "Un color con presencia",
+          body: "El morado siempre ha significado admiración y un toque de realeza. Violet Majesty es todo morado; Pastel Reverie lo mezcla con blanco y rosado, y Regal Romance con rojo y blanco.",
         },
         {
-          h2: "Ramo de flores moradas",
-          body: "El ramo de flores moradas combina rosa morada con limonium, lisianthus o eucalipto para reforzar la paleta sin perder elegancia.",
+          h2: "Para decir «eres especial»",
+          body: "Para una madre admirada, un graduado o un amor de cuento, hay un ramo de rosas moradas, armado a mano en Miami, listo para decirlo por ti.",
         },
       ],
       closing: "Si quieres un tono más cálido mira {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
@@ -375,22 +360,22 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
         { anchor: "ramo de rosas", to: "/es/bouquets" },
         { anchor: "rosas", to: "/es/bouquets" },
       ],
-      altVariant: "Ramo de rosas moradas naturales — Miami",
+      altVariant: "Ramo de rosas moradas — Miami",
     },
   },
 
   "color:orange": {
     en: {
       intro:
-        "Warm and full of energy, our orange roses bouquets — and vibrant yellow-orange roses blends — are arranged fresh in Miami for same-day delivery.",
+        "Orange roses delivery in Miami, warm as a Florida sunset, arriving the same day when you order by 3 PM.",
       sections: [
         {
-          h2: "Orange roses bouquet for warm occasions",
-          body: "An orange roses bouquet feels seasonal year-round in Miami — perfect for autumn-themed gifts, work celebrations and warm-toned weddings. Every bouquet orange roses arrangement uses long-stem cultivars cut the same day.",
+          h2: "Energy and enthusiasm",
+          body: "Orange celebrates new projects, achievements and the people who light up a room. Amber Radiance is pure orange; Sunkissed pairs it with white and Autumn Glow with white and purple.",
         },
         {
-          h2: "Yellow orange roses and orange and yellow roses combinations",
-          body: "Mixes with yellow orange roses are our most-photographed: the orange and yellow roses palette has a sunset effect that works for birthdays, retirements and welcome bouquets.",
+          h2: "A different kind of thank you",
+          body: "For a colleague, a new job or a friend who deserves a cheer, send orange roses, each stem cut and hand-arranged in our Miami atelier on the day of your order.",
         },
       ],
       closing: "Want pure brightness instead? See our {{0}}, the full {{1}} or all our {{2}}.",
@@ -403,15 +388,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas naranjas (anaranjadas), color de energía y entusiasmo — preparadas en Miami con entrega el mismo día.",
+        "Rosas naranjas a domicilio en Miami, cálidas como un atardecer en Florida, que llegan el mismo día cuando pides antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas anaranjadas para regalos cálidos",
-          body: "Las rosas anaranjadas funcionan todo el año en Miami: cumpleaños, agradecimientos y bodas con paleta cálida. Cada ramo se monta a mano el mismo día del envío.",
+          h2: "Energía y entusiasmo",
+          body: "El naranja celebra proyectos nuevos, logros y a las personas que iluminan un lugar. Amber Radiance es naranja puro; Sunkissed lo combina con blanco y Autumn Glow con blanco y morado.",
         },
         {
-          h2: "Mezclas con flores naranjas",
-          body: "Cuando se busca un efecto puesta-de-sol, combinamos rosas naranjas con flores naranjas complementarias (gerberas, lirios) para suavizar la transición de tono.",
+          h2: "Un gracias diferente",
+          body: "Para un compañero, un trabajo nuevo o una amiga que merece un aplauso, envía rosas naranjas: cortamos y armamos a mano cada tallo en nuestro estudio de Miami el día de tu pedido.",
         },
       ],
       closing: "Si prefieres un tono más raro mira {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
@@ -428,11 +413,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "color:green": {
     en: {
       intro:
-        "Green roses are a rare symbol of renewal and good fortune — our green roses arrangements are prepared fresh in Miami with same-day delivery.",
+        "Green roses delivery in Miami, a rare and fresh choice, with same-day delivery for orders placed before 3 PM.",
       sections: [
         {
-          h2: "Green roses arrangements in Miami",
-          body: "Green roses are an unusual gift — perfect for new beginnings, graduations or anyone who already has the classics. We prepare each arrangement on the day of delivery.",
+          h2: "A green that starts in the stem",
+          body: "We add it from below, and the color slowly climbs until it fills each petal. Emerald Whisper is our green bouquet.",
+        },
+        {
+          h2: "For new beginnings",
+          body: "Green speaks of growth, hope and luck: a new home, a new business or a fresh start. A green roses bouquet that feels as new as the moment, wrapped by hand in Miami.",
         },
       ],
       closing: "Browse other unusual tones with our {{0}}, the full {{1}} or every variety of {{2}}.",
@@ -445,11 +434,15 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
     },
     es: {
       intro:
-        "Rosas verdes, símbolo raro de renovación y buena suerte — preparadas en Miami con entrega el mismo día.",
+        "Rosas verdes a domicilio en Miami, una elección poco común y fresca, con entrega hoy mismo si pides antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas verdes naturales",
-          body: "Las rosas verdes naturales son una elección poco común, ideal para nuevos comienzos o cuando se busca algo distinto. Cada arreglo se monta el día del envío.",
+          h2: "Un verde que nace del tallo",
+          body: "Se lo damos desde abajo: el color sube poco a poco hasta llenar cada pétalo. Emerald Whisper es nuestro ramo verde.",
+        },
+        {
+          h2: "Para los nuevos comienzos",
+          body: "El verde habla de crecimiento, esperanza y suerte: una casa nueva, un negocio nuevo o un nuevo inicio. Un ramo de rosas verdes tan nuevo como el momento, envuelto a mano en Miami.",
         },
       ],
       closing: "Para otros tonos poco comunes mira {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
