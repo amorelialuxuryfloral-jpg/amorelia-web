@@ -14,7 +14,7 @@ import type { Language } from "@/i18n";
  *    the page (logo, brand, status, welcome bubble, hours). Only "Iniciar chat"
  *    leaves for WhatsApp, with the message already written. Never opens alone.
  *  - On a bouquet page the bubble and the WhatsApp message name that bouquet.
- *  - Hours (Miami time): Mon–Fri 8:00–19:30, Sat 8:00–17:00, Sun closed.
+ *  - Hours (Miami time): Mon–Fri 8:00–19:00, Sat 8:00–17:00, Sun closed.
  *    Status line never promises an instant reply.
  *  - Sits above the mobile bottom nav and, on bouquet pages, above the sticky
  *    "Order now" bar. Hours are computed after mount (no SSR mismatch).
@@ -39,7 +39,7 @@ const whatsappStatus = (now: Date): Status => {
   const minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
   const OPEN = 8 * 60;
   if (["Mon", "Tue", "Wed", "Thu", "Fri"].includes(day)) {
-    return minutes >= OPEN && minutes < 19 * 60 + 30 ? "open" : "later-today";
+    return minutes >= OPEN && minutes < 19 * 60 ? "open" : "later-today";
   }
   if (day === "Sat") {
     if (minutes < OPEN) return "later-today";
@@ -58,7 +58,7 @@ const texts = {
     statusMonday: "Fuera de horario · te respondemos el lunes desde las 8 a. m.",
     bubbleGeneral: "Hola, ¿en qué ramo estás pensando? Escríbenos y te ayudamos a elegir el regalo perfecto.",
     bubbleBouquet: (n: string) => `Hola, ¿te gusta ${n}? Escríbenos y te ayudamos a elegir el tamaño y la entrega.`,
-    hours: "Atención: lunes a viernes 8 a. m.–7:30 p. m. · sábado 8 a. m.–5 p. m.",
+    hours: "Atención: lunes a viernes 8 a. m.–7 p. m. · sábado 8 a. m.–5 p. m.",
     start: "Iniciar chat",
     foot: "Se abrirá WhatsApp con tu mensaje listo",
     close: "Cerrar",
@@ -74,7 +74,7 @@ const texts = {
     statusMonday: "Closed now · we'll reply on Monday from 8 AM",
     bubbleGeneral: "Hi! Which bouquet are you thinking of? Message us and we'll help you choose the perfect gift.",
     bubbleBouquet: (n: string) => `Hi! Do you like ${n}? Message us and we'll help you choose the size and delivery.`,
-    hours: "Hours: Mon–Fri 8 AM–7:30 PM · Sat 8 AM–5 PM",
+    hours: "Hours: Mon–Fri 8 AM–7 PM · Sat 8 AM–5 PM",
     start: "Start chat",
     foot: "WhatsApp will open with your message ready",
     close: "Close",
