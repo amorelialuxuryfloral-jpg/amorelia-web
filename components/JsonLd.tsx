@@ -135,7 +135,14 @@ export const faqSchema = (faqs: { question: string; answer: string }[]) => ({
   })),
 });
 
-export const productSchema = (name: string, description: string, price: number, image?: string, nameSuffix = " Miami") => ({
+export interface ProductSchemaExtras {
+  /** Canonical URL of the product page. */
+  url?: string;
+  /** Real variant prices (USD). When they differ, an AggregateOffer with the range is emitted. */
+  prices?: number[];
+}
+
+export const productSchema = (name: string, description: string, price: number, image?: string, nameSuffix = " Miami", extras: ProductSchemaExtras = {}) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   // `nameSuffix` lets each page align the schema name with its visible H1
@@ -146,7 +153,21 @@ export const productSchema = (name: string, description: string, price: number, 
   ...(image ? { image } : {}),
   // Only emit a (valid) Offer when there is a real price (> 0). Google rejects
   // an Offer with price 0 / missing, which would re-trigger the same critical.
-  ...(price > 0
+  ...(extras.url ? { url: extras.url } : {}),
+  // 17-dic-2026: con varios tamaños reales se publica el rango (AggregateOffer) en vez de un solo precio.
+  ...(extras.prices && extras.prices.length > 1 && Math.max(...extras.prices) > Math.min(...extras.prices)
+    ? {
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "USD",
+          lowPrice: Math.min(...extras.prices).toFixed(2),
+          highPrice: Math.max(...extras.prices).toFixed(2),
+          offerCount: extras.prices.length,
+          availability: "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: "Amorelia Luxury Floral Gifts" },
+        },
+      }
+    : price > 0
     ? {
         offers: {
           "@type": "Offer",

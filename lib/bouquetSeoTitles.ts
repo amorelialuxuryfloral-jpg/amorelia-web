@@ -1,0 +1,41 @@
+/**
+ * Títulos para Google de cada ramo (17-dic-2026), escritos con
+ * web_amorelia/METODO_TEXTOS_WEB.md y aprobados por Diego junto con sus textos. 
+ * Mandan sobre la fórmula automática de lib/seo.ts. Autumn Glow aún no tiene (espera su foto).
+ */
+export const BOUQUET_SEO_TITLES: Record<string, { en: string; es: string }> = {
+  "crimson-and-ivory": { en: "Red and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rojas y Blancas en Miami | Entrega el Mismo Día" },
+  "noir-romance": { en: "Red Roses in Black Paper | Miami Same-Day Delivery", es: "Ramo de Rosas en Papel Negro en Miami | Entrega el Mismo Día" },
+  "velvet-ardor": { en: "Red and Pink Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rojas y Rosadas en Miami | Entrega el Mismo Día" },
+  "midnight-amour": { en: "Red and Hot Pink Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rojas y Fucsia en Miami | Entrega el Mismo Día" },
+  "scarlet-devotion": { en: "100 Red Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de 100 Rosas Rojas en Miami | Entrega el Mismo Día" },
+  "blush-petals": { en: "Pink Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rosadas en Miami | Entrega el Mismo Día" },
+  "eternal-grace": { en: "Pink and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rosadas y Blancas en Miami | Entrega el Mismo Día" },
+  "aurora-blush": { en: "Hot Pink and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Fucsia y Blancas en Miami | Entrega el Mismo Día" },
+  "ros-affair": { en: "Pink Roses in Black Paper | Miami Same-Day Delivery", es: "Rosas Rosadas en Papel Negro en Miami | Entrega el Mismo Día" },
+  "ivory-elegance": { en: "White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Blancas en Miami | Entrega el Mismo Día" },
+  "sapphire-dream": { en: "Blue Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Azules en Miami | Entrega el Mismo Día" },
+  "amber-radiance": { en: "Orange Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Naranjas en Miami | Entrega el Mismo Día" },
+  "emerald-whisper": { en: "Green Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Verdes en Miami | Entrega el Mismo Día" },
+  "onyx-rose": { en: "Black Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Negras en Miami | Entrega el Mismo Día" },
+  "azure-tide": { en: "Blue and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Azules y Blancas en Miami | Entrega el Mismo Día" },
+  "sunlit-meadow": { en: "Yellow and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Amarillas y Blancas en Miami | Entrega el Mismo Día" },
+  "ros-noir": { en: "Pink and Black Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rosadas y Negras en Miami | Entrega el Mismo Día" },
+  "sunburst-duo": { en: "Yellow and Orange Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Amarillas y Naranjas en Miami | Entrega el Mismo Día" },
+  "monochrome": { en: "Black and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Blancas y Negras en Miami | Entrega el Mismo Día" },
+  "spring-whisper": { en: "Spring Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas de Primavera en Miami | Entrega el Mismo Día" },
+  "rose-harmony": { en: "Red, Pink and White Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rojas, Rosadas y Blancas en Miami | Entrega el Mismo Día" },
+  "amore-trio": { en: "Anniversary Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas para Aniversario en Miami | Entrega el Mismo Día" },
+  "regal-romance": { en: "Red, White and Purple Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Rojas, Blancas y Moradas en Miami | Entrega el Mismo Día" },
+  "imperial-trio": { en: "White, Yellow and Black Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Blancas, Amarillas y Negras en Miami | Entrega el Mismo Día" },
+  "bold-contrast": { en: "Hot Pink, White and Black Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Fucsia, Blancas y Negras en Miami | Entrega el Mismo Día" },
+  "fire-and-gold": { en: "Yellow, Red and Purple Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Amarillas, Rojas y Moradas en Miami | Entrega el Mismo Día" },
+  "fuchsia-glow": { en: "Hot Pink Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Fucsia en Miami | Entrega el Mismo Día" },
+  "golden-sunshine": { en: "Yellow Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Amarillas en Miami | Entrega el Mismo Día" },
+  "violet-majesty": { en: "Purple Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Moradas en Miami | Entrega el Mismo Día" },
+  "timeless-romance": { en: "Romantic Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Románticas en Miami | Entrega el Mismo Día" },
+  "golden-ardor": { en: "Yellow and Red Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Amarillas y Rojas en Miami | Entrega el Mismo Día" },
+  "citrus-bloom": { en: "White, Yellow and Orange Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Blancas, Amarillas y Naranjas en Miami | Entrega el Mismo Día" },
+  "sunkissed": { en: "White and Orange Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Blancas y Naranjas en Miami | Entrega el Mismo Día" },
+  "pastel-reverie": { en: "Pastel Roses Bouquet Miami | Same-Day Delivery", es: "Ramo de Rosas Pastel en Miami | Entrega el Mismo Día" },
+};

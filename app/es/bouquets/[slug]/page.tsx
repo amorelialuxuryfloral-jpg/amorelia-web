@@ -19,6 +19,7 @@ import {
 } from "@/lib/bouquetSlugs";
 import { COLOR_COLLECTIONS, collectionFromSegment } from "@/lib/colorCollections";
 import { seoData } from "@/lib/seoData";
+import { BOUQUET_SEO_TITLES } from "@/lib/bouquetSeoTitles";
 import { fetchProductPageData, type ProductPageData } from "@/lib/shopifyProduct";
 import { fetchCatalogSummaries } from "@/lib/shopifyCatalog";
 import { buildMetadata, productSeoTitle } from "@/lib/seo";
@@ -114,7 +115,11 @@ function productSeoPiecesEs(product: BouquetProduct, data: ProductPageData | nul
   // FÓRMULA DE TITLE — Romuald: "[keyword] Miami – Entrega el Mismo Día |
   // Amorelia Luxury Floral Gifts" con el plan B de recorte (lib/seo.ts). La fórmula manda
   // sobre los titles antiguos de metafields/seoData.
-  const resolvedSeoTitle = keywordH1Raw
+  // 17-dic-2026 (Diego): título para Google escrito a mano por ramo; si no hay, la fórmula de antes.
+  const approved = BOUQUET_SEO_TITLES[handle];
+  const resolvedSeoTitle = approved
+    ? approved.es
+    : keywordH1Raw
     ? productSeoTitle(keywordH1Raw, "es")
     : `${product.name} Miami | Amorelia Luxury Floral Gifts`;
   const resolvedSeoDescription =
@@ -125,8 +130,10 @@ function productSeoPiecesEs(product: BouquetProduct, data: ProductPageData | nul
   // la keyword transaccional. El nombre comercial ("Total Passion") vive AQUÍ
   // en el lead — fuera del H1/title (Romuald: 0 volumen de marca).
   // Solo hechos validados: taller de Miami, mismo día antes de las 3PM.
+  // 17-dic-2026: los ramos con texto aprobado ya abren con su escena y su palabra clave; no se les antepone
+  // la frase automática (repetida en todos y con «taller»).
   const resolvedDescription =
-    keywordH1Raw && !rawDescription.trim().toLowerCase().startsWith(keywordH1Raw.toLowerCase())
+    !approved && keywordH1Raw && !rawDescription.trim().toLowerCase().startsWith(keywordH1Raw.toLowerCase())
       ? `${keywordH1Raw} — nuestro diseño "${product.name}" — montado a mano por encargo en nuestro taller de Miami, con entrega el mismo día si pides antes de las 3PM.\n${rawDescription}`
       : rawDescription;
 
@@ -222,7 +229,10 @@ export default async function BouquetSlugPageEs({ params }: { params: Promise<{ 
       <JsonLd
         data={[
           // Product schema ALWAYS with offers (real price + availability + USD) — SPEC §2.3.
-          productSchema(pieces.productKeywordEs, pieces.resolvedSeoDescription, schemaPrice, primaryImage, " en Miami"),
+          productSchema(BOUQUET_SEO_TITLES[res.product.shopifyHandle] ? res.product.name : pieces.productKeywordEs, pieces.resolvedSeoDescription, schemaPrice, primaryImage, " en Miami", {
+            url: `https://amorelialuxuryfloral.com/es/bouquets/${seoSlugEs}`,
+            prices: (data?.variants ?? []).map((v) => parseFloat(v.price?.amount ?? "")).filter((n) => !isNaN(n) && n > 0),
+          }),
           breadcrumbSchema([
             { name: "Inicio", url: "https://amorelialuxuryfloral.com/es" },
             { name: "Ramos", url: "https://amorelialuxuryfloral.com/es/bouquets" },

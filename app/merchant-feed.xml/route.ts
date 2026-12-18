@@ -60,6 +60,8 @@ const liveDescription = (raw: string, sizes: number[], price: number): string =>
       return line;
     })
     .filter((l): l is string => l !== null)
+    // 17-dic-2026: los textos ya no traen «From $X» escrito; se agrega siempre desde el precio real.
+    .concat(/(^|\n)\s*From \$/i.test(raw) || !(price > 0) ? [] : [`From $${Math.round(price)}.`])
     .join("\n");
 
 export async function GET() {
