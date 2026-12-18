@@ -270,6 +270,7 @@ export default async function HomeView({ language }: { language: Language }) {
       {/* H2 #1 — Same-Day Delivery (highest volume: 90.5k) */}
       <section className="py-16 md:py-20 bg-background">
         <div className="container mx-auto px-6 text-left md:text-center">
+          <p className="font-subtitle-script text-gold text-3xl md:text-4xl leading-none mb-1">{isEs ? "Hoy mismo, hecho a mano" : "Today, made by hand"}</p>
           <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-4">{t("home.deliveryTitle")}</h2>
           <p className="text-muted-foreground font-body max-w-lg md:mx-auto">
             {t("footer.sameDayDelivery")}
@@ -292,7 +293,8 @@ export default async function HomeView({ language }: { language: Language }) {
       <section className="py-4 pb-16 md:pb-20 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
-            <h2 className="font-title-retro text-4xl md:text-5xl text-primary capitalize">{t("clusters.byColor")}</h2>
+            <p className="font-subtitle-script text-gold text-3xl md:text-4xl leading-none mb-1">{isEs ? "Cada color dice algo distinto" : "Every color says something different"}</p>
+          <h2 className="font-title-retro text-4xl md:text-5xl text-primary capitalize">{t("clusters.byColor")}</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
             {colorCards.map((card) => (
@@ -356,7 +358,8 @@ export default async function HomeView({ language }: { language: Language }) {
       <section className="py-16 md:py-20 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
-            <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-4">{t("home.whyUs.title")}</h2>
+            <p className="font-subtitle-script text-gold text-3xl md:text-4xl leading-none mb-1">{isEs ? "El arte de dar y recibir con amor" : "The art of giving and receiving with love"}</p>
+          <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-4">{t("home.whyUs.title")}</h2>
             <p className="text-muted-foreground font-body max-w-lg mx-auto">{t("home.whyUs.subtitle")}</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto">
@@ -383,7 +386,8 @@ export default async function HomeView({ language }: { language: Language }) {
       <section id="reviews" className="scroll-mt-28 lg:scroll-mt-40 py-16 md:py-20 bg-cream/40">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
-            <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-3">
+            <p className="font-subtitle-script text-gold text-3xl md:text-4xl leading-none mb-1">{isEs ? "Palabras que nos llenan de orgullo" : "Words that make us proud"}</p>
+          <h2 className="font-title-retro text-4xl md:text-5xl text-primary mb-3">
               {isEs ? "Lo Que Dicen Nuestros Clientes" : "What Our Clients Say"}
             </h2>
             <p className="font-body text-sm text-muted-foreground flex items-center justify-center gap-2 flex-wrap">

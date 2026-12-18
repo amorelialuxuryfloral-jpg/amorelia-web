@@ -23,7 +23,7 @@
     --secondary-foreground: 60 33% 97%;
 
     --muted: 104 12% 95%;
-    --muted-foreground: 104 12% 34%;
+    --muted-foreground: 104 22% 22%; /* PRUEBA 3: antes 104 12% 34% (gris claro) */
 
     --accent: 104 18% 32%;
     --accent-foreground: 60 33% 97%;
