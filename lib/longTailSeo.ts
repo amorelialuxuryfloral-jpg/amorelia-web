@@ -459,45 +459,45 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   bouquets: {
     en: {
       intro:
-        "Fresh flower bouquets in Miami, delivered the same day — from a classic rose bouquet to a colorful mixed flower bouquet, hand-arranged for any occasion.",
+        "Rose bouquet delivery in Miami: luxury bouquets hand-tied in our atelier and delivered the same day when you order before 3 PM.",
       sections: [
         {
-          h2: "Rose bouquet and bouquet with roses for every occasion",
-          body: 'Most of our orders are still a rose bouquet — anniversaries, apologies, birthdays — but a bouquet with roses can be customized for almost anything: a single tone, a duo or a full bouquet of flowers red roses.',
+          h2: "Roses are our signature",
+          body: "Every design in this collection is built around premium imported roses, in one color, two or three. You choose the size, up to 300 roses, and we arrange it by hand the day you order. We deliver up to 90 miles from our atelier, with the delivery cost calculated from the address. Prefer to pick it up? Pickup at our atelier is free.",
         },
         {
-          h2: "Flower bouquet near me, delivered the same day",
-          body: 'When you search "flower bouquet near me" in Miami you usually need it within hours. Our cutoff is 3 PM and we ship same-day across Miami-Dade, including a mixed flower bouquet built on the spot if you want extra color.',
+          h2: "Looking for other flowers?",
+          body: "We also design custom bouquets that pair roses with sunflowers, lilies, tulips, gerberas, ranunculus, carnations, daisies, alstroemerias and baby's breath. They aren't in the online shop yet: message us on WhatsApp and we'll confirm availability and design it with you.",
         },
       ],
-      closing: "Pick a {{0}} for full color, a classic {{1}} or browse every variety of {{2}}.",
+      closing: "Start with our {{0}}, explore the {{1}} or see the full {{2}} collection.",
       links: [
-        { anchor: "mixed flower bouquet", to: "/bouquets/mixed-color" },
-        { anchor: "rose bouquet", to: "/bouquets/red-roses" },
-        { anchor: "roses", to: "/bouquets" },
+        { anchor: "red roses", to: "/bouquets/red-roses" },
+        { anchor: "pink roses", to: "/bouquets/pink-roses" },
+        { anchor: "rose bouquets Miami", to: "/bouquets" },
       ],
-      altVariant: "Mixed flower bouquet for same-day Miami delivery",
+      altVariant: "Rose bouquets for same-day Miami delivery",
     },
     es: {
       intro:
-        "Ramos de flores en Miami con entrega el mismo día — desde un ramo de rosas clásico hasta ramos para cumpleaños o novia, hechos a mano.",
+        "Ramos de rosas a domicilio en Miami: ramos de lujo armados a mano en nuestro estudio y entregados el mismo día si pides antes de las 3 p. m.",
       sections: [
         {
-          h2: "Ramo de rosas y ramos para ocasiones",
-          body: "El ramo de rosas sigue siendo el regalo más pedido para aniversarios y cumpleaños. También preparamos ramos de flores para cumpleaños con paletas alegres y ramos de flores para novia con tallos largos y follaje seleccionado.",
+          h2: "Las rosas son nuestra firma",
+          body: "Cada diseño de esta colección nace de rosas importadas prémium, en un color, dos o tres. Tú eliges el tamaño, hasta 300 rosas, y lo armamos a mano el día de tu pedido. Entregamos hasta 90 millas de nuestro estudio, y el costo de la entrega se calcula según la dirección. ¿Prefieres recogerlo? La recogida en nuestro estudio es gratis.",
         },
         {
-          h2: "Mezclas: ramo de rosas buchon y combinaciones de temporada",
-          body: "Si quieres algo más vistoso, el ramo de rosas buchon (buchón) usa rosa abierta de gran formato — un imán visual para fotos y momentos especiales.",
+          h2: "¿Buscas otras flores?",
+          body: "También diseñamos ramos personalizados que combinan rosas con girasoles, lirios, tulipanes, gérberas, ranúnculos, claveles, margaritas, astromelias y baby's breath. Aún no están en la tienda en línea: escríbenos por WhatsApp, te confirmamos disponibilidad y lo diseñamos contigo.",
         },
       ],
-      closing: "Empieza por un {{0}}, un {{1}} clásico o explora todas nuestras {{2}}.",
+      closing: "Empieza por nuestras {{0}}, mira las {{1}} o todo el catálogo de {{2}}.",
       links: [
-        { anchor: "ramo de rosas con girasoles", to: "/es/bouquets/rosas-amarillas" },
-        { anchor: "ramo de rosas", to: "/es/bouquets/rosas-rojas" },
-        { anchor: "rosas", to: "/es/bouquets" },
+        { anchor: "rosas rojas", to: "/es/bouquets/rosas-rojas" },
+        { anchor: "rosas rosadas", to: "/es/bouquets/rosas-rosadas" },
+        { anchor: "ramos de rosas en Miami", to: "/es/bouquets" },
       ],
-      altVariant: "Ramo de flores mixto — Miami",
+      altVariant: "Ramos de rosas a domicilio — Miami",
     },
   },
 
@@ -505,43 +505,45 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "single-color": {
     en: {
       intro:
-        "Single-color roses make a clean, classic statement — a single rose, a dozen red roses or a full bunch in one color, delivered same day in Miami.",
+        "Single color rose bouquets for those who love a clear, confident statement, hand-wrapped in Miami and delivered the same day before 3 PM.",
       sections: [
         {
-          h2: "Single rose, a dozen or a full bunch",
-          body: 'A single rose is the most discreet gift in the shop; a dozen red roses is the classic anniversary order; and a full bunch of purple roses is the option when you want one bold color.',
+          h2: "One color, all the intensity",
+          body: "When every rose shares the same shade, the bouquet speaks with one voice: pure red in Scarlet Devotion, all white in Ivory Elegance, soft coral pink in Blush Petals or golden yellow in Golden Sunshine.",
         },
         {
-          h2: 'Why "single roses near me" almost always means Miami same-day',
-          body: "When customers search for single roses near me they expect a delivery slot today, not next week. Order before 3 PM and we cut, arrange and dispatch the same morning.",
+          h2: "Classic or unexpected",
+          body: "Choose a timeless tone or something rarer, like the black of Onyx Rose or the deep blue of Sapphire Dream, both dyed through the stem. You choose the size, up to 300 roses.",
         },
       ],
-      closing: "Want more colors at once? Mix with our {{0}}, send a classic {{1}}, see the full {{2}} or every variety of {{3}}.",
+      closing: "Prefer more than one tone? See our {{0}}, the {{1}} or every {{2}}.",
       links: [
-        { anchor: "single roses near me", to: "/bouquets/mixed-color" },
-        { anchor: "red roses bouquet", to: "/bouquets/red-roses" },
+        { anchor: "two-tone roses bouquets", to: "/bouquets/bicolor" },
+        { anchor: "mixed color roses", to: "/bouquets/mixed-color" },
         { anchor: "rose bouquet", to: "/bouquets" },
-        { anchor: "roses", to: "/bouquets" },
       ],
-      altVariant: "Single rose and dozen red roses — Miami same-day",
+      altVariant: "Single color rose bouquet — Miami same-day",
     },
     es: {
-      // DATOS LIMITADOS — copy genérico, sin keywords inventadas.
       intro:
-        "Rosas naturales en un solo color — clásicas, limpias y perfectas para regalos elegantes. Preparadas en Miami con entrega el mismo día.",
+        "Ramos de rosas de un solo color para quien ama un mensaje claro y seguro, envueltos a mano en Miami y entregados el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas naturales en un solo tono",
-          body: "Cuando el regalo tiene que ir al grano, una sola variedad de rosas naturales en color uniforme es la opción más segura. Cada tallo se selecciona el mismo día del envío.",
+          h2: "Un color, toda la intensidad",
+          body: "Cuando todas las rosas comparten el mismo tono, el ramo habla con una sola voz: rojo puro en Scarlet Devotion, todo blanco en Ivory Elegance, rosa coral suave en Blush Petals o amarillo dorado en Golden Sunshine.",
+        },
+        {
+          h2: "Clásico o inesperado",
+          body: "Elige un tono de siempre o algo más raro, como el negro de Onyx Rose o el azul profundo de Sapphire Dream, ambos teñidos por el tallo. Tú eliges el tamaño, hasta 300 rosas.",
         },
       ],
-      closing: "Para combinar tonos mira nuestras {{0}}, todo el {{1}} o el catálogo completo de {{2}}.",
+      closing: "¿Prefieres más de un tono? Mira nuestros {{0}}, las {{1}} o todos los {{2}}.",
       links: [
-        { anchor: "rosas naturales", to: "/es/bouquets/rosas-rojas" },
-        { anchor: "ramo de rosas", to: "/es/bouquets" },
-        { anchor: "rosas", to: "/es/bouquets" },
+        { anchor: "ramos de rosas de dos colores", to: "/es/bouquets/bicolor" },
+        { anchor: "rosas de colores", to: "/es/bouquets/mixed-color" },
+        { anchor: "ramos de rosas", to: "/es/bouquets" },
       ],
-      altVariant: "Rosas naturales un solo color — Miami",
+      altVariant: "Ramo de rosas de un solo color — Miami",
     },
   },
 
@@ -549,41 +551,45 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   "mixed-color": {
     en: {
       intro:
-        "Can't decide on one color? A mixed bouquet of colorful flowers brings together the best of the season — hand-arranged in Miami, delivered same day.",
+        "Mixed color roses bouquets in Miami, from two shades to many more, hand-tied and delivered the same day when you order before 3 PM.",
       sections: [
         {
-          h2: "Mixed flower bouquet, built on the spot",
-          body: "Every mixed flower bouquet is composed by hand — we don't pre-pack mixes. The result is a mixed bouquet of flowers with current-week varieties at peak freshness.",
+          h2: "When one color isn't enough",
+          body: "Our mixes blend roses like a painter blends a palette: white, pink and purple (Pastel Reverie), red, white and purple (Regal Romance) or yellow, red and purple (Fire & Gold). You choose the size, up to 300 roses (three-color designs start at 75).",
         },
         {
-          h2: "Colorful flowers, year-round in Miami",
-          body: "Miami's climate lets us source colorful flowers throughout the year, so a mixed bouquet looks just as good in February as it does in July.",
+          h2: "As many colors as you like",
+          body: "Our shop designs use two or three shades, but we can go much further: we add one shade for every 25 roses, so a 300-rose bouquet can bring together up to 12 colors. Want sunflowers, gerberas or other flowers too? Message us on WhatsApp and we'll design it with you and confirm the price.",
         },
       ],
-      closing: "Looking for a starting point? Try our {{0}}, the full {{1}} or every variety of {{2}}.",
+      closing: "Looking for something simpler? Try a {{0}}, our {{1}} or all our {{2}}.",
       links: [
-        { anchor: "mixed bouquet", to: "/bouquets/pink-roses" },
-        { anchor: "flower bouquet", to: "/bouquets" },
-        { anchor: "roses", to: "/bouquets" },
+        { anchor: "single color rose bouquet", to: "/bouquets/single-color" },
+        { anchor: "two-tone roses bouquets", to: "/bouquets/bicolor" },
+        { anchor: "rose bouquets", to: "/bouquets" },
       ],
-      altVariant: "Mixed bouquet of colorful flowers — Miami",
+      altVariant: "Mixed color roses bouquet — Miami",
     },
     es: {
-      // DATOS LIMITADOS — apoyado con sinónimos seguros, sin inventar keywords.
       intro:
-        "Un ramo de flores de colores reúne lo mejor de la temporada — hecho a mano en Miami con entrega el mismo día.",
+        "Ramos de rosas de colores en Miami, de dos tonos a muchos más, armados a mano y entregados el mismo día si pides antes de las 3 p. m.",
       sections: [
         {
-          h2: "Ramo de flores de colores",
-          body: "Cada ramo de flores de colores se monta a mano, sin mezclas pre-empaquetadas, usando las flores de colores que mejor están esa misma semana en el mercado.",
+          h2: "Cuando un color no basta",
+          body: "Nuestras mezclas combinan rosas como un pintor combina su paleta: blanco, rosado y morado (Pastel Reverie), rojo, blanco y morado (Regal Romance) o amarillo, rojo y morado (Fire & Gold). Tú eliges el tamaño, hasta 300 rosas (los de tres colores empiezan en 75).",
+        },
+        {
+          h2: "Tantos colores como quieras",
+          body: "Los diseños de la tienda llevan dos o tres tonos, pero podemos ir mucho más allá: sumamos un tono por cada 25 rosas, así que un ramo de 300 puede reunir hasta 12 colores. ¿Quieres también girasoles, gérberas u otras flores? Escríbenos por WhatsApp, lo diseñamos contigo y te confirmamos el precio.",
         },
       ],
-      closing: "Para empezar mira nuestro {{0}} o el catálogo completo de {{1}}.",
+      closing: "¿Buscas algo más sencillo? Prueba un {{0}}, nuestros {{1}} o todos los {{2}}.",
       links: [
-        { anchor: "ramo de flores de colores", to: "/es/bouquets" },
-        { anchor: "rosas", to: "/es/bouquets" },
+        { anchor: "ramo de un solo color", to: "/es/bouquets/single-color" },
+        { anchor: "ramos de dos colores", to: "/es/bouquets/bicolor" },
+        { anchor: "ramos de rosas", to: "/es/bouquets" },
       ],
-      altVariant: "Ramo de flores de colores — Miami",
+      altVariant: "Ramo de rosas de colores — Miami",
     },
   },
 
@@ -684,44 +690,43 @@ export const LONG_TAIL_SEO: Record<string, LongTailEntry> = {
   bicolor: {
     en: {
       intro:
-        "Two-tone bicolor roses make a bold, eye-catching gift — our bicolor rose bouquets blend two colors in one arrangement, hand-arranged in Miami for same-day delivery.",
+        "Two-tone roses bouquets, two colors that complete each other, hand-wrapped in Miami and delivered the same day before 3 PM.",
       sections: [
         {
-          h2: "Bicolor roses — two-tone roses bouquet, built by hand",
-          body: "Every bicolor rose bouquet pairs two complementary cultivars in the same arrangement — a two-tone roses bouquet that reads cleaner in photos and on camera than a generic mixed bunch. We compose every bicolor on the morning of the delivery.",
+          h2: "Two colors, one story",
+          body: "A two color roses bouquet lets each shade say something different: red and white in Crimson & Ivory, red and hot pink in Midnight Amour, yellow and red in Golden Ardor, or black and white in Monochrome.",
         },
         {
-          h2: "Red and white roses bouquet and other two color roses combinations",
-          body: "The classic red and white roses bouquet is our most-requested two color roses combo for anniversaries and romantic dinners. We also build bicolor pairings with pink, yellow and purple cultivars when the brief is less traditional.",
+          h2: "Contrast or harmony, you decide",
+          body: "Pair opposites for drama or close tones for softness, like the light pink and white of Eternal Grace. You choose the size; each stem is cut and arranged the day you order.",
         },
       ],
-      closing: "Prefer a single tone? Try our {{0}}, our classic {{1}}, browse the full {{2}} or every variety of {{3}}.",
+      closing: "Want just one tone? See our {{0}}, the {{1}} or every {{2}}.",
       links: [
-        { anchor: "red and white roses", to: "/bouquets/white-roses" },
         { anchor: "red roses bouquet", to: "/bouquets/red-roses" },
+        { anchor: "single color rose bouquets", to: "/bouquets/single-color" },
         { anchor: "rose bouquet", to: "/bouquets" },
-        { anchor: "roses", to: "/bouquets" },
       ],
       altVariant: "Bicolor red and white roses bouquet — Miami",
     },
     es: {
       intro:
-        "Las rosas bicolor combinan dos colores en un mismo ramo — un regalo que llama la atención, hecho a mano en Miami con entrega el mismo día.",
+        "Ramos de rosas de dos colores, dos tonos que se completan, envueltos a mano en Miami y entregados el mismo día antes de las 3 p. m.",
       sections: [
         {
-          h2: "Rosas bicolor — ramo de rosas de dos colores",
-          body: "Cada ramo de rosas de dos colores se monta a mano con cultivos complementarios para que el contraste se lea limpio en foto y en mano. Preparamos las rosas bicolor el mismo día del envío.",
+          h2: "Dos colores, una historia",
+          body: "Un ramo de rosas bicolor deja que cada tono diga algo distinto: rojo y blanco en Crimson & Ivory, rojo y fucsia en Midnight Amour, amarillo y rojo en Golden Ardor, o negro y blanco en Monochrome.",
         },
         {
-          h2: "Ramo de rosas blancas y rojas y otras combinaciones bicolor",
-          body: "El ramo de rosas blancas y rojas sigue siendo la combinación bicolor más pedida para aniversarios. También combinamos rosa con amarillo, blanco con morado y otras parejas según la ocasión.",
+          h2: "Contraste o armonía, tú decides",
+          body: "Junta opuestos para dar drama o tonos cercanos para dar suavidad, como el rosa claro y blanco de Eternal Grace. Tú eliges el tamaño; cada tallo se corta y se arma el día de tu pedido.",
         },
       ],
-      closing: "Si prefieres un solo tono prueba nuestras {{0}}, mira todo el {{1}} o el catálogo completo de {{2}}.",
+      closing: "¿Quieres un solo tono? Mira nuestro {{0}}, los {{1}} o todos los {{2}}.",
       links: [
-        { anchor: "rosas rojas", to: "/es/bouquets/rosas-rojas" },
-        { anchor: "ramo de rosas", to: "/es/bouquets" },
-        { anchor: "rosas", to: "/es/bouquets" },
+        { anchor: "ramo de rosas rojas", to: "/es/bouquets/rosas-rojas" },
+        { anchor: "ramos de un solo color", to: "/es/bouquets/single-color" },
+        { anchor: "ramos de rosas", to: "/es/bouquets" },
       ],
       altVariant: "Ramo de rosas bicolor — Miami",
     },
