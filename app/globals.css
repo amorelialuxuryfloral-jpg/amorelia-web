@@ -238,3 +238,7 @@ html {
 .font-title-retro { font-weight: 700; }
 /* Raleway trae números «antiguos» (bajitos); para precios y tamaños se usan números parejos. */
 body { font-variant-numeric: lining-nums; }
+/* Prueba 2: texto pequeño más grueso (Raleway medio). */
+body { font-weight: 500; }
+.font-light { font-weight: 400; }
+.font-normal { font-weight: 500; }
