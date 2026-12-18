@@ -468,7 +468,7 @@ export default async function HomeView({ language }: { language: Language }) {
             {/* GBP listing embed (spec §2.7 — the business's own map, not a generic locator) */}
             <LazyMapEmbed
               src="https://www.google.com/maps?q=7257+NW+12th+St,+Miami,+FL+33126&output=embed"
-              className="block h-[360px] w-full rounded-lg align-top md:h-[520px] border-0"
+              className="block h-[320px] w-full rounded-lg align-top md:h-[520px] border-0"
               title={isEs ? "Ubicación de Amorelia Luxury Floral Gifts Miami" : "Amorelia Luxury Floral Gifts Miami Location"}
               placeholderLabel={isEs ? "Mapa" : "Map"}
               allowFullScreen
