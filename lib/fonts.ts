@@ -4,7 +4,7 @@
  * tailwind.config.ts (font-display / font-body / font-title-retro /
  * font-subtitle-script). Shared by BOTH root layouts (EN + /es).
  */
-import { Playfair_Display, Lato, Righteous, Great_Vibes } from "next/font/google";
+import { Playfair_Display, Raleway, Allura } from "next/font/google";
 
 export const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -14,21 +14,16 @@ export const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const lato = Lato({
+// Prueba «Editorial cálida» (Diego, 17-dic-2026): Raleway para textos.
+export const lato = Raleway({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-lato",
   display: "swap",
 });
 
-export const righteous = Righteous({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-righteous",
-  display: "swap",
-});
-
-export const greatVibes = Great_Vibes({
+// Allura reemplaza a Great Vibes como cursiva.
+export const greatVibes = Allura({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-great-vibes",
@@ -36,4 +31,4 @@ export const greatVibes = Great_Vibes({
 });
 
 export const fontClassNames = () =>
-  `${playfair.variable} ${lato.variable} ${righteous.variable} ${greatVibes.variable}`;
+  `${playfair.variable} ${lato.variable} ${greatVibes.variable}`;

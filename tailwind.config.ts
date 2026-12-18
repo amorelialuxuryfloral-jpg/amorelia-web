@@ -29,7 +29,7 @@ export default {
       fontFamily: {
         display: ["var(--font-playfair)", "Georgia", "serif"],
         body: ["var(--font-lato)", "system-ui", "sans-serif"],
-        "title-retro": ["var(--font-righteous)", "cursive"],
+        "title-retro": ["var(--font-playfair)", "Georgia", "serif"],
         "subtitle-script": ["var(--font-great-vibes)", "cursive"],
       },
       colors: {

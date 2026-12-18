@@ -233,3 +233,8 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .amorelia-neon { animation: none; }
 }
+
+/* Prueba «Editorial cálida»: los títulos que usaban Righteous ahora son Playfair Display en negrita. */
+.font-title-retro { font-weight: 700; }
+/* Raleway trae números «antiguos» (bajitos); para precios y tamaños se usan números parejos. */
+body { font-variant-numeric: lining-nums; }
