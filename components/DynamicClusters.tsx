@@ -51,7 +51,7 @@ const DynamicClusters = ({ language = "en", excludeId, limit = 8, showColors = t
               <Link
                 key={p.id}
                 href={localizePath(p.to, language)}
-                className="px-4 md:px-5 py-2.5 rounded-full bg-muted text-foreground hover:bg-accent hover:text-accent-foreground font-body text-base transition-all"
+                className="px-5 md:px-6 py-3 rounded-full text-base md:text-lg bg-[#F3E7C9] text-primary font-body font-semibold border border-gold/50 hover:bg-gold hover:text-white transition-all"
               >
                 {p.name}
               </Link>
@@ -70,7 +70,7 @@ const DynamicClusters = ({ language = "en", excludeId, limit = 8, showColors = t
               <Link
                 key={c.color}
                 href={colorTo(c.slug, c.slugEs)}
-                className="px-4 md:px-5 py-2.5 rounded-full bg-muted text-foreground hover:bg-accent hover:text-accent-foreground font-body text-base transition-all"
+                className="px-5 md:px-6 py-3 rounded-full text-base md:text-lg bg-[#F3E7C9] text-primary font-body font-semibold border border-gold/50 hover:bg-gold hover:text-white transition-all"
               >
                 {t(c.ns)}{" "}
                 <span className="text-muted-foreground">({c.count})</span>

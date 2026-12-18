@@ -25,13 +25,8 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
 
   return (
     <div className="relative mt-[-1px]">
-      <div className="absolute -top-[50px] left-0 w-full h-[55px] z-10 overflow-hidden pointer-events-none">
-        <svg className="h-full animate-wave" style={{ width: "200%", minWidth: "3840px" }} viewBox="0 0 2880 60" preserveAspectRatio="none">
-          <path d="M0,60 C360,20 720,50 1080,30 C1440,10 1800,50 2160,25 C2520,5 2880,40 2880,40 L2880,60 Z" fill="hsl(var(--primary))" opacity="0.3" />
-          <path d="M0,60 C480,35 960,55 1440,40 C1920,25 2400,50 2880,35 L2880,60 Z" fill="hsl(var(--primary))" opacity="0.55" />
-          <path d="M0,60 C320,48 640,56 960,50 C1280,44 1600,54 1920,48 C2240,42 2560,52 2880,46 L2880,60 Z" fill="hsl(var(--primary))" opacity="0.8" />
-        </svg>
-      </div>
+      {/* 17-dic-2026 (Diego): sin la ola animada que hacía sombras al bajar; borde limpio con línea dorada fina. */}
+      <div className="h-px w-full bg-gold/70" aria-hidden="true" />
       <footer className="relative bg-primary pt-12 pb-8 overflow-hidden">
         <JsonLd data={organizationSchema()} />
         <div className="container mx-auto px-6 relative z-20">
@@ -43,9 +38,9 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
               <p className="flex items-start gap-2"><MapPin className="w-5 h-5 md:w-4 md:h-4 mt-0.5 shrink-0" /> 7257 NW 12th St, Miami, FL 33126</p>
               <p className="flex items-center gap-2">
                 <Navigation className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
-                <a href={GBP_CID_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline underline-offset-2 hover:text-primary transition-colors">{t("footer.getDirections")}</a>
+                <a href={GBP_CID_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline underline-offset-2 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t("footer.getDirections")}</a>
               </p>
-              <p className="flex items-center gap-2"><Phone className="w-5 h-5 md:w-4 md:h-4 shrink-0" /> <a href="tel:+17864948647" className="inline-block py-2 hover:text-primary transition-colors">+1 786-494-8647</a></p>
+              <p className="flex items-center gap-2"><Phone className="w-5 h-5 md:w-4 md:h-4 shrink-0" /> <a href="tel:+17864948647" className="inline-block py-2 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">+1 786-494-8647</a></p>
               <div className="flex items-start gap-2"><Clock className="w-5 h-5 md:w-4 md:h-4 mt-0.5 shrink-0" />
                 <ul className="space-y-0.5">
                   <li>{t("footer.hoursLine1")}</li>
@@ -69,7 +64,7 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
                 { to: l("/faq"), label: t("nav.faq") },
                 { to: l("/sitemap"), label: t("nav.sitemap") },
               ].map(link => (
-                <Link key={link.to} href={link.to} className="inline-block py-1 hover:text-primary transition-colors">{link.label}</Link>
+                <Link key={link.to} href={link.to} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{link.label}</Link>
               ))}
             </div>
           </div>
@@ -78,11 +73,11 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
           <div>
             <p className="font-body text-base md:text-sm tracking-widest uppercase text-primary-foreground mb-4">{isEs ? "Comprar" : "Shop"}</p>
             <div className="flex flex-col gap-2 font-body text-base md:text-sm text-primary-foreground">
-              <Link href={l("/bouquets")} className="inline-block py-1 hover:text-primary transition-colors">{t("nav.allColors")}</Link>
-              <Link href={l("/bouquets/single-color")} className="inline-block py-1 hover:text-primary transition-colors">{t("nav.singleColor")}</Link>
-              <Link href={l("/bouquets/mixed-color")} className="inline-block py-1 hover:text-primary transition-colors">{t("nav.mixedBouquets")}</Link>
+              <Link href={l("/bouquets")} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t("nav.allColors")}</Link>
+              <Link href={l("/bouquets/single-color")} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t("nav.singleColor")}</Link>
+              <Link href={l("/bouquets/mixed-color")} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t("nav.mixedBouquets")}</Link>
               {shopColors.map((c) => (
-                <Link key={c.color} href={colorLink(c.slug, c.slugEs)} className="inline-block py-1 hover:text-primary transition-colors">{t(`nav.${c.color}Roses`)}</Link>
+                <Link key={c.color} href={colorLink(c.slug, c.slugEs)} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t(`nav.${c.color}Roses`)}</Link>
               ))}
             </div>
           </div>
@@ -98,14 +93,14 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
                 { to: l("/shipping-policy"), label: t("footer.shippingPolicy") },
                 { to: l("/cookie-policy"), label: t("footer.cookiePolicy") },
               ].map(link => (
-                <Link key={link.to} href={link.to} className="inline-block py-1 hover:text-primary transition-colors">{link.label}</Link>
+                <Link key={link.to} href={link.to} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{link.label}</Link>
               ))}
               <CookiePreferencesButton label={t("footer.cookiePreferences")} />
             </div>
             <p className="font-body text-base md:text-sm tracking-widest uppercase text-primary-foreground mb-3">{t("footer.followUs")}</p>
             <div className="flex flex-col gap-2 font-body text-base md:text-sm text-primary-foreground mb-6">
-              <a href="https://www.instagram.com/amorelialuxury" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-primary transition-colors">Instagram</a>
-              <a href="https://www.facebook.com/share/19G6f7g6c5/" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-primary transition-colors">Facebook</a>
+              <a href="https://www.instagram.com/amorelialuxury" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">Instagram</a>
+              <a href="https://www.facebook.com/share/19G6f7g6c5/" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">Facebook</a>
             </div>
             <PaymentIcons size={20} />
           </div>

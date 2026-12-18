@@ -43,6 +43,11 @@ const COLLECTION_PATHS: Record<BouquetFilter, string> = {
 };
 
 /** Hex por color de rosa para las bolitas del filtro "Colors" (visual). */
+const SWATCH_LABEL: Record<"es" | "en", Record<string, string>> = {
+  es: { red: "Rojas", white: "Blancas", pink: "Rosadas", yellow: "Amarillas", black: "Negras", blue: "Azules", purple: "Moradas", orange: "Naranjas", green: "Verdes" },
+  en: { red: "Red", white: "White", pink: "Pink", yellow: "Yellow", black: "Black", blue: "Blue", purple: "Purple", orange: "Orange", green: "Green" },
+};
+
 const COLOR_SWATCH: Record<string, string> = {
   red: "#b81d24",
   white: "#ffffff",
@@ -260,7 +265,10 @@ const BouquetCollectionView = async ({
                   propaga el max-content de los chips (≈426px) al viewport de
                   layout y toda la página queda deslizable hacia los lados
                   (verificado empíricamente con Chromium emulando iPhone). */}
-              <div className="relative flex flex-nowrap overflow-x-auto gap-3 py-2.5 -mx-6 px-6 items-center md:mx-0 md:px-0 md:py-0 md:flex-wrap md:justify-center md:overflow-visible">
+              {/* 17-dic-2026 (Diego): bolitas con la foto real de cada color de rosa, más grandes y con su nombre.
+                  En celular se deslizan: el borde derecho se difumina con una flecha para avisar que hay más. */}
+              <div className="relative">
+              <div className="relative flex flex-nowrap overflow-x-auto gap-4 py-2.5 -mx-6 px-6 items-start md:mx-0 md:px-0 md:py-0 md:gap-6 md:flex-wrap md:justify-center md:overflow-visible">
                 {COLOR_COLLECTIONS.map((c) => {
                   const active = colorColl?.color === c.color;
                   return (
@@ -269,18 +277,20 @@ const BouquetCollectionView = async ({
                       href={colorLinkTo(c.color)}
                       title={t(`nav.${c.color}Roses`)}
                       aria-label={t(`nav.${c.color}Roses`)}
-                      className={`flex-shrink-0 rounded-full transition-transform ${
-                        active
-                          ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110"
-                          : "ring-1 ring-foreground/15 hover:scale-110"
-                      }`}
-                      style={{
-                        width: "2.25rem",
-                        height: "2.25rem",
-                        background: `radial-gradient(circle at 34% 28%, rgba(255,255,255,0.42), rgba(255,255,255,0) 55%), ${COLOR_SWATCH[c.color] ?? "#999999"}`,
-                      }}
+                      className="group flex-shrink-0 flex flex-col items-center gap-1.5 w-[64px] md:w-[78px]"
                     >
-                      <span className="sr-only">{t(`nav.${c.color}Roses`)}</span>
+                      <img
+                        src={`/colores/rosa-${c.color}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        width={80}
+                        height={80}
+                        loading="lazy"
+                        className={`w-14 h-14 md:w-[72px] md:h-[72px] rounded-full object-cover border-2 border-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] transition-transform ${
+                          active ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-110" : "ring-1 ring-gold/60 group-hover:scale-110"
+                        }`}
+                      />
+                      <span className="font-body text-xs md:text-[13px] font-semibold text-primary">{SWATCH_LABEL[language === "es" ? "es" : "en"][c.color]}</span>
                     </Link>
                   );
                 })}
@@ -296,6 +306,11 @@ const BouquetCollectionView = async ({
                   {t("nav.bicolorBouquets")}
                 </Link>
               </div>
+              <div className="md:hidden pointer-events-none absolute right-[-1.5rem] top-0 h-[84px] w-16 bg-gradient-to-l from-background via-background/85 to-transparent flex items-center justify-end pr-2" aria-hidden="true">
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary text-gold text-base leading-none">›</span>
+              </div>
+              </div>
+              <p className="md:hidden font-body text-xs text-muted-foreground mt-1">{language === "es" ? "Desliza para ver los 9 colores →" : "Swipe to see all 9 colors →"}</p>
             </div>
 
             {/* Collections block — filter label, NOT a document heading (SPEC §0f).

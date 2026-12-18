@@ -242,3 +242,10 @@ body { font-variant-numeric: lining-nums; }
 body { font-weight: 500; }
 .font-light { font-weight: 400; }
 .font-normal { font-weight: 500; }
+
+/* 17-dic-2026: títulos repartidos parejo entre líneas (no deja una palabra sola abajo). */
+h1, h2, h3 { text-wrap: balance; }
+/* Banda del inicio en celular: 6 frases, 3 s cada una (18 s el ciclo). */
+.amorelia-ticker-fade { opacity: 0; animation: amoreliaTickerFade 18s infinite; }
+@keyframes amoreliaTickerFade { 0% {opacity:0; transform:translateY(6px)} 3% {opacity:1; transform:none} 14% {opacity:1} 16.6% {opacity:0} 100% {opacity:0} }
+@media (prefers-reduced-motion: reduce) { .amorelia-ticker-fade { animation: none; } .amorelia-ticker-fade:first-child { opacity: 1; } }

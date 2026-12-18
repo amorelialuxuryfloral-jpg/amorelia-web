@@ -314,14 +314,25 @@ export default async function HomeView({ language }: { language: Language }) {
                 </div>
                 <h3 className="font-display text-lg font-semibold text-foreground text-center uppercase tracking-wide">
                   {card.label}
-                  <span className="ml-1.5 font-body text-xs text-muted-foreground normal-case tracking-normal">({card.count})</span>
+                  <span className="ml-1.5 font-body text-xs text-muted-foreground normal-case tracking-normal whitespace-nowrap inline-block">({card.count})</span>
                 </h3>
               </Link>
             ))}
-            <Link href={l("/bouquets")} className="group flex items-center justify-center rounded-lg border border-border aspect-square mb-4 hover:border-primary transition-colors">
-              <span className="font-body text-xs tracking-widest uppercase text-muted-foreground group-hover:text-primary transition-colors inline-flex items-center gap-2">
-                {t("nav.allColors")} <ArrowRight className="w-3.5 h-3.5" />
-              </span>
+            <Link href={l("/bouquets")} className="group block">
+              {/* 17-dic-2026 (Diego): antes un cuadro en blanco; ahora tarjeta con 4 fotos reales y texto centrado. */}
+              <div className="relative overflow-hidden mb-4 aspect-square grid grid-cols-2 grid-rows-2">
+                {colorCards.slice(0, 4).map((c) => (
+                  <img key={c.color} src={c.image} alt="" aria-hidden="true" loading="lazy" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                ))}
+                <div className="absolute inset-0 bg-primary/55 group-hover:bg-primary/65 transition-colors flex flex-col items-center justify-center text-center px-3">
+                  <span className="font-title-retro text-white text-xl md:text-2xl leading-tight">{isEs ? "Ver todos los colores" : "See all colors"}</span>
+                  <span className="mt-3 inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold text-gold"><ArrowRight className="w-4 h-4" /></span>
+                </div>
+              </div>
+              <h3 className="font-display text-lg font-semibold text-foreground text-center uppercase tracking-wide">
+                {t("nav.allColors")}
+                <span className="ml-1.5 font-body text-xs text-muted-foreground normal-case tracking-normal whitespace-nowrap inline-block">({bouquetProducts.length})</span>
+              </h3>
             </Link>
           </div>
         </div>
@@ -333,11 +344,19 @@ export default async function HomeView({ language }: { language: Language }) {
       <div className="relative mt-[-1px]">
         <div className="relative bg-primary py-9 md:py-11 overflow-hidden flex items-center">
           {christmas && <SnowLayer />}
-          <div className="relative z-10 flex whitespace-nowrap w-max will-change-transform animate-marquee motion-reduce:animate-none" style={{ animationDuration: "50s" }}>
+          {/* 17-dic-2026 (Diego): en iPhone la tira larga se cortaba; en celular va una frase a la vez con cambio suave. */}
+          <div className="relative z-10 md:hidden w-full h-14 flex items-center justify-center">
+            {tickerTexts.map((text, i) => (
+              <span key={i} className="amorelia-ticker-fade absolute inset-x-4 text-center font-body font-semibold text-[15px] leading-snug tracking-[0.14em] uppercase text-primary-foreground" style={{ animationDelay: `${i * 3}s` }}>
+                {text}
+              </span>
+            ))}
+          </div>
+          <div className="relative z-10 hidden md:flex whitespace-nowrap w-max animate-marquee motion-reduce:animate-none" style={{ animationDuration: "50s" }}>
             {[...Array(2)].map((_, loop) => (
               <div key={loop} className="flex items-center gap-8 md:gap-12 px-4 md:px-6 shrink-0">
                 {tickerTexts.map((text, i) => (
-                  <span key={i} className="font-body text-lg md:text-xl tracking-widest uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
+                  <span key={i} className="font-body font-semibold text-xl lg:text-2xl tracking-[0.18em] uppercase text-primary-foreground flex items-center gap-8 md:gap-12 shrink-0">
                     {text}
                     {christmas ? (
                       <ChristmasBow />
@@ -355,7 +374,7 @@ export default async function HomeView({ language }: { language: Language }) {
 
 
       {/* H2 #6 — Why Amorelia Luxury Floral Gifts */}
-      <section className="py-16 md:py-20 bg-background">
+      <section className="pt-24 md:pt-28 pb-16 md:pb-20 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
             <p className="font-subtitle-script text-gold text-[2.6rem] md:text-[3.6rem] leading-none mb-2">{isEs ? "El arte de dar y recibir con amor" : "The art of giving and receiving with love"}</p>
@@ -370,8 +389,10 @@ export default async function HomeView({ language }: { language: Language }) {
               { Icon: Heart, title: t("home.whyUs.value4Title"), desc: t("home.whyUs.value4Desc") },
             ].map(({ Icon, title, desc }) => (
               <div key={title} className="flex flex-col items-center text-center px-2 md:px-4">
-                <Icon className="h-8 w-8 md:h-10 md:w-10 text-primary mb-3 md:mb-4" strokeWidth={1.5} />
-                <h3 className="font-display text-sm md:text-lg font-semibold text-foreground uppercase tracking-wide mb-2">{title}</h3>
+                <span className="flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#FAF6EC] border border-gold/60 mb-4">
+                  <Icon className="h-6 w-6 md:h-7 md:w-7 text-gold" strokeWidth={1.5} />
+                </span>
+                <h3 className="font-body text-[11px] md:text-sm font-semibold text-primary uppercase tracking-[0.18em] leading-snug mb-3">{title}</h3>
                 <p className="text-muted-foreground font-body text-xs md:text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -432,22 +453,22 @@ export default async function HomeView({ language }: { language: Language }) {
             </h2>
             <p className="text-primary font-body text-sm font-semibold mt-3">{t("home.deliveryAddress")}</p>
           </div>
-          <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-10">
+          <div className="grid grid-cols-2 gap-2.5 md:flex md:flex-wrap md:justify-center md:gap-3 max-w-5xl mx-auto mb-10">
             {neighborhoods.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="px-4 py-2 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground font-body text-xs md:text-sm transition-all"
+                className="flex items-center justify-center text-center leading-tight min-h-[52px] md:min-h-0 px-3 md:px-5 py-2.5 md:py-3 rounded-full text-[13px] md:text-base bg-[#F3E7C9] text-primary font-body font-semibold border border-gold/50 hover:bg-gold hover:text-white transition-all"
               >
                 {n.label}
               </Link>
             ))}
           </div>
-          <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-lg">
+          <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-lg">
             {/* GBP listing embed (spec §2.7 — the business's own map, not a generic locator) */}
             <LazyMapEmbed
               src="https://www.google.com/maps?q=7257+NW+12th+St,+Miami,+FL+33126&output=embed"
-              className="block h-[320px] w-full rounded-lg align-top md:h-[420px] border-0"
+              className="block h-[360px] w-full rounded-lg align-top md:h-[520px] border-0"
               title={isEs ? "Ubicación de Amorelia Luxury Floral Gifts Miami" : "Amorelia Luxury Floral Gifts Miami Location"}
               placeholderLabel={isEs ? "Mapa" : "Map"}
               allowFullScreen
