@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import Link from "next/link";
 import { format, isBefore, startOfDay } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
 import { invokeFunction } from "@/lib/serverFunctions";
 import { useCartStore } from "@/stores/cartStore";
@@ -175,6 +175,7 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
   // Calendar disabled predicate — SPA rules 1:1 (past days in Miami time +
   // the May 1–12 Mother's Day window).
   const isDateDisabled = (date: Date): boolean =>
+    date.getDay() === 0 || // domingo cerrado
     isBefore(startOfDay(date), startOfDay(todayInMiami())) || (date >= new Date(2026, 4, 1) && date <= new Date(2026, 4, 12));
 
   const toggleAddon = (idx: number) => {
@@ -194,9 +195,9 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
   const totalPrice = pkg.price + addonsCost + ribbonCost + deliveryCost;
 
   const handleAddToCart = async (): Promise<boolean> => {
-    if (deliveryMethod === "delivery" && !selectedAddress) { toast.error("Please select a delivery address."); return false; }
-    if (deliveryMethod === "delivery" && (distanceTooFar || deliveryMiles === null)) { toast.error("The address is invalid or out of range."); return false; }
-    if (!deliveryDate || !deliveryHour) { toast.error("Please select a date and time."); return false; }
+    if (deliveryMethod === "delivery" && !selectedAddress) { toast.error(language === "es" ? "Elige la dirección de entrega en la lista de sugerencias." : "Please choose the delivery address from the suggestions."); return false; }
+    if (deliveryMethod === "delivery" && (distanceTooFar || deliveryMiles === null)) { toast.error(language === "es" ? "No pudimos calcular el envío a esa dirección. Revísala o elígela otra vez de la lista." : "The address is invalid or out of range."); return false; }
+    if (!deliveryDate || !deliveryHour) { toast.error(language === "es" ? "Elige la fecha y la hora." : "Please select a date and time."); return false; }
 
     setIsAdding(true);
     try {
@@ -259,10 +260,9 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
         shopifyVariantId: pkg.shopifyVariantId,
         image: pkg.image,
       });
-      toast.success(`${pkg.name} added to cart!`);
       return true;
     } catch {
-      toast.error("Failed to add to cart.");
+      toast.error(language === "es" ? "No se pudo agregar al carrito. Inténtalo de nuevo." : "Failed to add to cart.");
       return false;
     } finally {
       setIsAdding(false);
@@ -480,11 +480,11 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
                 trigger={
                   <button type="button" onClick={() => setDesktopCalendarOpen(!desktopCalendarOpen)} className="w-full md:w-auto flex items-center gap-2 px-4 py-3 rounded-lg border border-border bg-card font-body text-sm text-foreground hover:border-primary/30 transition-all">
                     <CalendarIcon className="w-4 h-4 text-muted-foreground" />
-                    {deliveryDate ? format(deliveryDate, "PPP", { locale: enUS }) : "Select a date"}
+                    {deliveryDate ? format(deliveryDate, "PPP", { locale: language === "es" ? esLocale : enUS }) : t("product.selectDate")}
                   </button>
                 }
               >
-                <CalendarLite
+                <CalendarLite language={language}
                   selected={deliveryDate}
                   onSelect={(d) => { setDeliveryDate(d); setDeliveryHour(""); setDesktopCalendarOpen(false); }}
                   disabled={isDateDisabled}
@@ -493,7 +493,7 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
             </div>
             {deliveryDate && (
               <div>
-                <label className="text-sm font-body font-semibold text-foreground block mb-2"><Clock className="w-4 h-4 inline mr-1" /> Time</label>
+                <label className="text-sm font-body font-semibold text-foreground block mb-2"><Clock className="w-4 h-4 inline mr-1" /> {t("product.time")}</label>
                 {availableHours.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {availableHours.map((hour) => (
@@ -734,11 +734,11 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
               trigger={
                 <button type="button" onClick={() => setMobileCalendarOpen(!mobileCalendarOpen)} className="w-full flex items-center gap-2 px-4 py-3 rounded-lg border border-border bg-card font-body text-sm text-foreground hover:border-primary/30 transition-all">
                   <CalendarIcon className="w-4 h-4 text-muted-foreground" />
-                  {deliveryDate ? format(deliveryDate, "PPP", { locale: enUS }) : "Select a date"}
+                  {deliveryDate ? format(deliveryDate, "PPP", { locale: language === "es" ? esLocale : enUS }) : t("product.selectDate")}
                 </button>
               }
             >
-              <CalendarLite
+              <CalendarLite language={language}
                 selected={deliveryDate}
                 onSelect={(d) => { setDeliveryDate(d); setDeliveryHour(""); setMobileCalendarOpen(false); }}
                 disabled={isDateDisabled}
@@ -747,7 +747,7 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
           </div>
           {deliveryDate && (
             <div>
-              <label className="text-sm font-body font-semibold text-foreground block mb-2"><Clock className="w-4 h-4 inline mr-1" /> Time</label>
+              <label className="text-sm font-body font-semibold text-foreground block mb-2"><Clock className="w-4 h-4 inline mr-1" /> {t("product.time")}</label>
               {availableHours.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {availableHours.map((hour) => (

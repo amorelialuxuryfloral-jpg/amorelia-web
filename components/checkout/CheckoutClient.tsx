@@ -108,7 +108,7 @@ const CheckoutClient = ({ language = "en" }: { language?: Language }) => {
     // Cinturón además del botón deshabilitado (canCheckout): un pedido de
     // delivery jamás se envía a Shopify sin dirección con distancia calculada.
     if (checkoutDeliveryMethod === "delivery" && !deliveryResult && !fedexAttrs) {
-      toast.error("Please select a delivery address before completing your order.");
+      toast.error(language === "es" ? "Elige la dirección de entrega antes de terminar tu pedido." : "Please select a delivery address before completing your order.");
       return;
     }
 
@@ -258,14 +258,14 @@ const CheckoutClient = ({ language = "en" }: { language?: Language }) => {
       });
 
       if (!checkoutUrl) {
-        toast.error("Could not get checkout URL. Please try again.");
+        toast.error(language === "es" ? "No se pudo abrir la página de pago. Inténtalo de nuevo." : "Could not get checkout URL. Please try again.");
         return;
       }
 
       window.location.href = checkoutUrl;
     } catch (error) {
       console.error("Checkout error:", error);
-      toast.error("Error during checkout. Please try again.");
+      toast.error(language === "es" ? "Hubo un error al ir al pago. Inténtalo de nuevo." : "Error during checkout. Please try again.");
     } finally {
       setIsCheckingOut(false);
     }

@@ -102,7 +102,7 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
               <a href="https://www.instagram.com/amorelialuxury" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">Instagram</a>
               <a href="https://www.facebook.com/share/19G6f7g6c5/" target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">Facebook</a>
             </div>
-            <PaymentIcons size={20} />
+            <PaymentIcons size={22} onDark />
           </div>
         </div>
 

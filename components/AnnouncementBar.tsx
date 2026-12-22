@@ -37,6 +37,12 @@ const AnnouncementBar = ({ language = "en" }: { language?: Language }) => {
         ? "Entrega en el mismo día disponible - Pide antes de las 3PM"
         : "Same-day delivery available - Order before 3PM";
     }
+    // Sábado después del corte: el domingo está cerrado, la próxima entrega es el lunes.
+    if (dayOfWeek === 6) {
+      return language === "es"
+        ? "Entrega el lunes - Pide ahora"
+        : "Monday delivery - Order now";
+    }
     if (hours < closeHour) {
       return language === "es"
         ? "Entrega al día siguiente - Pide ahora"
@@ -56,7 +62,7 @@ const AnnouncementBar = ({ language = "en" }: { language?: Language }) => {
     <div className="bg-primary text-primary-foreground text-center py-1.5 font-body text-[11px] md:text-xs lg:text-[15px] lg:leading-4 lg:font-semibold tracking-wider lg:tracking-[0.12em]">
       {cta ? (
         <>
-          {lead} - <span className="lg:text-gold">{cta}</span>
+          {lead} - <span className="lg:text-[#E6C675]">{cta}</span>
         </>
       ) : (
         message

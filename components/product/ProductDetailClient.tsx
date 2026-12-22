@@ -402,15 +402,15 @@ const ProductDetailClient = ({
   let step = 1;
 
   const handleAddToCart = async (): Promise<string | null> => {
-    if (deliveryMethod === "delivery" && !selectedAddress) { toast.error("Please select a delivery address."); return null; }
-    if (deliveryMethod === "delivery" && deliveryMiles === null) { toast.error("The address is invalid or out of range."); return null; }
+    if (deliveryMethod === "delivery" && !selectedAddress) { toast.error(language === "es" ? "Elige la dirección de entrega en la lista de sugerencias." : "Please choose the delivery address from the suggestions."); return null; }
+    if (deliveryMethod === "delivery" && deliveryMiles === null) { toast.error(language === "es" ? "No pudimos calcular el envío a esa dirección. Revísala o elígela otra vez de la lista." : "The address is invalid or out of range."); return null; }
     if (deliveryMethod === "delivery" && distanceTooFar && !fedexAttrs) {
-      toast.error("Selecciona una opción de envío FedEx para continuar.");
+      toast.error(language === "es" ? "Selecciona una opción de envío FedEx para continuar." : "Choose a FedEx shipping option to continue.");
       return null;
     }
-    if (!deliveryDate) { toast.error("Please select a date and time."); return null; }
+    if (!deliveryDate) { toast.error(language === "es" ? "Elige la fecha y la hora." : "Please select a date and time."); return null; }
     if (!(deliveryMethod === "delivery" && distanceTooFar) && !deliveryHour) {
-      toast.error("Please select a date and time."); return null;
+      toast.error(language === "es" ? "Elige la fecha y la hora." : "Please select a date and time."); return null;
     }
 
     setIsAdding(true);
@@ -420,7 +420,7 @@ const ProductDetailClient = ({
         const rosesStr = String(selectedSize.roses);
         variant = productVariants.find(v => v.selectedOptions.some(opt => opt.value === rosesStr)) || productVariants.find(v => v.title.includes(rosesStr)) || productVariants[0];
       }
-      if (!variant) { toast.error("Could not resolve product variant."); return null; }
+      if (!variant) { toast.error(language === "es" ? "Ese tamaño no está disponible ahora. Elige otro." : "This size is not available right now. Please choose another one."); return null; }
 
       const addons: string[] = [];
       if (addGlitter === true) addons.push("Glitter");
@@ -492,10 +492,9 @@ const ProductDetailClient = ({
       const timeout = new Promise<void>((resolve) => setTimeout(resolve, 10000));
       await Promise.race([addPromise, timeout]);
 
-      toast.success("Bouquet added to cart!");
       return variant.id;
     } catch {
-      toast.error("Failed to add to cart.");
+      toast.error(language === "es" ? "No se pudo agregar al carrito. Inténtalo de nuevo." : "Failed to add to cart.");
       return null;
     } finally {
       setIsAdding(false);
@@ -706,6 +705,7 @@ const ProductDetailClient = ({
     const setCalendarOpen = isMobile ? setMobileCalendarOpen : setDesktopCalendarOpen;
 
     const isDateDisabled = (date: Date): boolean => {
+    if (date.getDay() === 0) return true; // domingo cerrado
       const day = startOfDay(date);
       const today = startOfDay(todayInMiami());
       if (isBefore(day, today)) return true;

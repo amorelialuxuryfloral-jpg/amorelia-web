@@ -12,9 +12,11 @@ const icons = [
 interface Props {
   className?: string;
   size?: number;
+  /** Fondo oscuro (pie de página): cada logo va sobre una placa blanca. */
+  onDark?: boolean;
 }
 
-const PaymentIcons = ({ className = "", size = 24 }: Props) => (
+const PaymentIcons = ({ className = "", size = 24, onDark = false }: Props) => (
   <div
     className={`flex items-center justify-center flex-wrap gap-3 ${className}`}
     aria-label="Accepted payment methods"
@@ -23,7 +25,7 @@ const PaymentIcons = ({ className = "", size = 24 }: Props) => (
       <div
         key={icon.alt}
         style={{ height: size, width: size * 1.6 }}
-        className="flex items-center justify-center"
+        className={`flex items-center justify-center ${onDark ? "bg-white rounded-[4px] px-1 py-0.5" : ""}`}
       >
         <img
           src={icon.src}
