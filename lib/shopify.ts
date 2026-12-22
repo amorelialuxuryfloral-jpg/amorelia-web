@@ -313,7 +313,7 @@ export async function resolveVariantId(
 // ── Cart mutations (client-side checkout flow) ─────────────────────────
 
 const CART_CREATE_MUTATION = `
-  mutation cartCreate($input: CartInput!) {
+  mutation cartCreate($input: CartInput!, $language: LanguageCode) @inContext(language: $language) {
     cartCreate(input: $input) {
       cart {
         id
@@ -366,6 +366,8 @@ export async function createShopifyCartFull(input: {
   /** Store Pickup: open Shopify checkout on the "Retiro" (pickup) tab. */
   pickup?: boolean;
   attributes?: Array<{ key: string; value: string }>;
+  /** Idioma de la web: la página de pago de Shopify abre en el mismo. */
+  language?: "en" | "es";
 }): Promise<{ cartId: string; checkoutUrl: string } | null> {
   if (input.lines.length === 0) {
     console.error('createShopifyCartFull called with no lines');
@@ -413,7 +415,7 @@ export async function createShopifyCartFull(input: {
 
   const data = await storefrontApiRequest(
     CART_CREATE_MUTATION,
-    { input: cartInput },
+    { input: cartInput, language: input.language === "es" ? "ES" : "EN" },
     input.pickup ? { apiVersion: "2025-01" } : {},
   );
 

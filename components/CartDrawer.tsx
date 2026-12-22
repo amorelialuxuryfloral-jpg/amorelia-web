@@ -313,6 +313,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
       const cartTotalForFee = itemsSubtotal + extrasTotal;
 
       const checkoutUrl = await performApiCheckout({
+        language,
         deliveryMethod: checkoutDeliveryMethod,
         deliveryCost,
         serviceFeeBase: cartTotalForFee,

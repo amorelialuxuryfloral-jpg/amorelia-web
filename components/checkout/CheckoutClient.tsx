@@ -244,6 +244,7 @@ const CheckoutClient = ({ language = "en" }: { language?: Language }) => {
       const cartTotalForFee = itemsSubtotal + protectionTotal + deliveryCost;
 
       const checkoutUrl = await performApiCheckout({
+        language,
         deliveryMethod: checkoutDeliveryMethod,
         deliveryCost,
         serviceFeeBase: cartTotalForFee,

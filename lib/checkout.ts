@@ -180,6 +180,8 @@ export interface ApiCheckoutOptions {
   };
   accessories: AccessoryLineItem[];
   note: string;
+  /** Idioma en que compra el cliente (para la página de pago). */
+  language: "en" | "es";
   fedex?: {
     serviceCode: string;
     rosesCount: number;
@@ -335,6 +337,7 @@ export async function performApiCheckout(options: ApiCheckoutOptions): Promise<s
     deliveryAddress,
     pickup: isPickup,
     attributes,
+    language: options.language,
   });
 
   if (!result?.checkoutUrl) return null;
