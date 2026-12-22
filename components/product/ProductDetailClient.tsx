@@ -321,7 +321,7 @@ const ProductDetailClient = ({
   };
   const availableHours = getAvailableHours(deliveryDate);
   // Depende de la hora: se calcula ya montado para no romper la hidratación.
-  const [mountedNotice, setMountedNotice] = useState<string | null>(null);
+  const [mountedNotice, setMountedNotice] = useState<ReturnType<typeof holidayNotice>>(null);
   useEffect(() => setMountedNotice(holidayNotice(language)), [language]);
 
   const shopifySizes = productVariants.length > 0 ? buildShopifySizeOptions(productVariants) : [];
@@ -762,7 +762,12 @@ const ProductDetailClient = ({
             disabled={isDateDisabled}
           />
         </PopoverLite>
-        {mountedNotice && <p className="mt-2 text-xs leading-relaxed text-foreground font-body">{mountedNotice}</p>}
+        {mountedNotice && (
+          <p className="mt-2 text-xs leading-relaxed text-foreground font-body">
+            <strong className="block text-sm font-semibold">{mountedNotice.main}</strong>
+            {mountedNotice.detail}
+          </p>
+        )}
       </div>
       {deliveryDate && !(deliveryMethod === "delivery" && distanceTooFar) && (
         <div className="mb-4">

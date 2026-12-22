@@ -111,19 +111,26 @@ export const slotExpiredMessage = (language: Lang) =>
     : "That date or time is no longer available. Please choose another one on the bouquet page.";
 
 /** Aviso junto al calendario, desde el 18 de diciembre hasta que pase cada fiesta. */
-export function holidayNotice(language: Lang): string | null {
+export function holidayNotice(language: Lang): { main: string; detail: string } | null {
   const today = todayStringInMiami();
   const h = HOLIDAYS.find((x) => today <= x.closed);
   if (!h || today < "2026-12-18") return null;
   const l = h.label[language];
+  const es = language === "es";
   if (orderWindowOpen(h)) {
-    return language === "es"
-      ? `${l.closed}: solo entrega a domicilio, de 11:00 AM a 4:00 PM, si haces tu pedido antes de las 12:00 PM del ${l.eve}. La tienda cierra el ${l.eve} a las 2:00 PM y abre el ${l.reopen} a las 8:00 AM.`
-      : `${l.closed}: home delivery only, 11:00 AM to 4:00 PM, if you order before 12:00 PM on ${l.eve}. The store closes on ${l.eve} at 2:00 PM and reopens on ${l.reopen} at 8:00 AM.`;
+    return es
+      ? {
+          main: `${l.closed}: SOLO DELIVERY (entrega a domicilio), de 11:00 AM a 4:00 PM. No hay recogida en tienda.`,
+          detail: `Confirma tu pedido a más tardar un día antes: el ${l.eve}, antes de las 12:00 PM. La tienda cierra ese día a las 2:00 PM y abre el ${l.reopen} a las 8:00 AM.`,
+        }
+      : {
+          main: `${l.closed}: DELIVERY ONLY, 11:00 AM to 4:00 PM. No store pickup.`,
+          detail: `Confirm your order at least one day before: by 12:00 PM on ${l.eve}. The store closes that day at 2:00 PM and reopens on ${l.reopen} at 8:00 AM.`,
+        };
   }
-  return language === "es"
-    ? `Ya cerramos los pedidos para el ${l.closed}. La tienda abre el ${l.reopen} a las 8:00 AM.`
-    : `Orders for ${l.closed} are now closed. The store reopens on ${l.reopen} at 8:00 AM.`;
+  return es
+    ? { main: `Ya cerramos los pedidos para el ${l.closed}.`, detail: `La tienda abre el ${l.reopen} a las 8:00 AM.` }
+    : { main: `Orders for ${l.closed} are now closed.`, detail: `The store reopens on ${l.reopen} at 8:00 AM.` };
 }
 
 /** Mensaje de la barra superior en víspera y festivo (null = mensaje normal). */
