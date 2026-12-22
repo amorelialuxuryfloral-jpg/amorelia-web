@@ -155,7 +155,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
           (i.deliveryMiles === null && !i.fedexServiceCode)),
     );
     if (deliverySinDireccion) {
-      toast.error("Please select a delivery address for your bouquet on the product page before checkout.");
+      toast.error(language === "es" ? "Falta la dirección de entrega. Elígela en la página del ramo antes de pagar." : "Please select a delivery address for your bouquet on the product page before checkout.");
       return;
     }
 
@@ -313,6 +313,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
       const cartTotalForFee = itemsSubtotal + extrasTotal;
 
       const checkoutUrl = await performApiCheckout({
+        language,
         deliveryMethod: checkoutDeliveryMethod,
         deliveryCost,
         serviceFeeBase: cartTotalForFee,
@@ -332,7 +333,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
       });
 
       if (!checkoutUrl) {
-        toast.error("Could not get checkout URL. Please try again.");
+        toast.error(language === "es" ? "No se pudo abrir la página de pago. Inténtalo de nuevo." : "Could not get checkout URL. Please try again.");
         return;
       }
 
@@ -340,7 +341,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
       window.location.href = checkoutUrl;
     } catch (error) {
       console.error("Checkout error:", error);
-      toast.error("Error during checkout. Please try again.");
+      toast.error(language === "es" ? "Hubo un error al ir al pago. Inténtalo de nuevo." : "Error during checkout. Please try again.");
     } finally {
       setIsCheckingOut(false);
     }
@@ -382,7 +383,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close cart"
+              aria-label={language === "es" ? "Cerrar carrito" : "Close cart"}
               className="-mr-1 w-10 h-10 rounded-full flex items-center justify-center text-foreground hover:bg-muted active:bg-muted transition-colors"
             >
               <X className="w-6 h-6" strokeWidth={2.4} />
@@ -424,7 +425,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
                         </p>
                         <div className="flex items-center justify-between mt-1.5">
                           <p className="font-body text-xs sm:text-sm font-semibold text-foreground">
-                            ${parseFloat((item.totalPrice * (item.quantity || 1)).toFixed(2))}
+                            ${parseFloat((item.price * (item.quantity || 1)).toFixed(2))}
                           </p>
                           <div className="flex items-center gap-1.5 sm:gap-2">
                             <div className="flex items-center border-2 border-primary rounded-full overflow-hidden">
@@ -556,11 +557,14 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
                 {fedexNeedsMultiBouquet ? (
                   <span>{t("fedex.multiBouquetBlock")}</span>
                 ) : (
-                  <span>
+                  <>{language === "es" ? <span>
                     La dirección está fuera del rango local (&gt;90 millas). Vuelve a
                     la página del producto y selecciona una opción de envío{" "}
                     <strong>FedEx</strong> antes de continuar al checkout.
-                  </span>
+                  </span> : <span>
+                    This address is outside our local range (&gt;90 miles). Go back to the product
+                    page and choose a <strong>FedEx</strong> shipping option before checkout.
+                  </span>}</>
                 )}
               </div>
             )}

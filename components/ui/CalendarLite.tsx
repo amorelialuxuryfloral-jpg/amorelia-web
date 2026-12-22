@@ -17,17 +17,25 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
+const WEEKDAYS_ES = ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+const MONTHS_ES = [
+  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+];
+
 interface CalendarLiteProps {
   selected?: Date;
   onSelect: (date: Date) => void;
   disabled?: (date: Date) => boolean;
   className?: string;
+  language?: "en" | "es";
 }
 
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
-const CalendarLite = ({ selected, onSelect, disabled, className }: CalendarLiteProps) => {
+const CalendarLite = ({ selected, onSelect, disabled, className, language = "en" }: CalendarLiteProps) => {
+  const isEs = language === "es";
   const initial = selected ?? new Date();
   const [viewYear, setViewYear] = useState(initial.getFullYear());
   const [viewMonth, setViewMonth] = useState(initial.getMonth());
@@ -56,25 +64,25 @@ const CalendarLite = ({ selected, onSelect, disabled, className }: CalendarLiteP
         <button
           type="button"
           onClick={prevMonth}
-          aria-label="Previous month"
+          aria-label={isEs ? "Mes anterior" : "Previous month"}
           className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
         <p className="font-body text-sm font-medium text-foreground">
-          {MONTHS[viewMonth]} {viewYear}
+          {(isEs ? MONTHS_ES : MONTHS)[viewMonth]} {viewYear}
         </p>
         <button
           type="button"
           onClick={nextMonth}
-          aria-label="Next month"
+          aria-label={isEs ? "Mes siguiente" : "Next month"}
           className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-y-1">
-        {WEEKDAYS.map((d) => (
+        {(isEs ? WEEKDAYS_ES : WEEKDAYS).map((d) => (
           <span key={d} className="w-9 h-8 inline-flex items-center justify-center font-body text-[0.8rem] text-muted-foreground">
             {d}
           </span>

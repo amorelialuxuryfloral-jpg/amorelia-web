@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
 import { Store, Truck, Loader2, CreditCard, CalendarIcon, Clock, Pencil } from "lucide-react";
 import CalendarLite from "@/components/ui/CalendarLite";
@@ -280,11 +280,11 @@ const CheckoutSummaryBlock = ({
                     )}
                   >
                     <CalendarIcon className="w-4 h-4" />
-                    {parsedDate ? format(parsedDate, "PPP", { locale: enUS }) : t("product.selectDate")}
+                    {parsedDate ? format(parsedDate, "PPP", { locale: language === "es" ? esLocale : enUS }) : t("product.selectDate")}
                   </button>
                 }
               >
-                <CalendarLite
+                <CalendarLite language={language}
                   selected={parsedDate ?? undefined}
                   onSelect={(d) => {
                     setDeliveryDate(format(d, "yyyy-MM-dd"));
@@ -333,7 +333,7 @@ const CheckoutSummaryBlock = ({
         ) : (
           <div className="flex items-center gap-4 font-body text-sm">
             <span className="text-foreground">
-              📅 {parsedDate ? format(parsedDate, "PPP", { locale: enUS }) : deliveryDate}
+              📅 {parsedDate ? format(parsedDate, "PPP", { locale: language === "es" ? esLocale : enUS }) : deliveryDate}
             </span>
             {deliveryHour && (
               <span className="text-foreground">

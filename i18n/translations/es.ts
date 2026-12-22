@@ -277,6 +277,7 @@ export const es = {
     miles: "millas",
     shippingCost: "Costo de envío:",
     date: "Fecha de entrega",
+    noHours: "No hay horas disponibles. Selecciona otro día.",
     selectDate: "Seleccionar fecha",
     time: "Hora",
     selectTime: "Seleccionar hora",
@@ -325,7 +326,7 @@ export const es = {
         a: "Sí. Haz tu pedido antes de las 3:00 PM (hora de Miami) de lunes a sábado y elaboraremos a mano y entregaremos tu ramo el mismo día, en cualquier punto a hasta 90 millas de nuestra tienda en Miami. Los pedidos posteriores a las 3:00 PM se programan para el siguiente día disponible.",
       },
       {
-        q: "¿Por qué vuestros precios son más bajos que los de otras floristerías en Miami?",
+        q: "¿Por qué sus precios son más bajos que los de otras floristerías en Miami?",
         a: "Trabajamos directamente con nuestros cultivadores y eliminamos a los intermediarios, así que pagas por las rosas y por la artesanía, no por el sobreprecio del comercio tradicional. Creemos firmemente que las flores de máxima calidad deben ser accesibles y no un lujo reservado para ocasiones especiales.",
       },
       {

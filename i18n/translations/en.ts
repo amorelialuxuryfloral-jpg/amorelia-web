@@ -289,6 +289,7 @@ export const en = {
     miles: "miles",
     shippingCost: "Shipping cost:",
     date: "Delivery Date",
+    noHours: "No available hours. Select another day.",
     selectDate: "Select date",
     time: "Time",
     selectTime: "Select a time",

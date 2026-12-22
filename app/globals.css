@@ -6,44 +6,44 @@
 
 @layer base {
   :root {
-    /* Amorelia — verde de marca EXACTO #2a3b24 = HSL 104 24% 19% + acento dorado (corazón del logo) */
+    /* Amorelia — verde olivo «B» #454c29 = HSL 72 30% 23% (elegido por Diego, 22-dic-2026; antes verde bosque #2a3b24 = 104 24% 19%) + acento dorado */
     --background: 0 0% 100%;
-    --foreground: 104 22% 12%;
+    --foreground: 72 28% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 104 22% 12%;
+    --card-foreground: 72 28% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 104 22% 12%;
+    --popover-foreground: 72 28% 12%;
 
-    --primary: 104 24% 19%;
+    --primary: 72 30% 23%;
     --primary-foreground: 60 33% 97%;
 
-    --secondary: 104 18% 34%;
+    --secondary: 72 22% 34%;
     --secondary-foreground: 60 33% 97%;
 
-    --muted: 104 12% 95%;
-    --muted-foreground: 104 22% 22%; /* PRUEBA 3: antes 104 12% 34% (gris claro) */
+    --muted: 72 15% 95%;
+    --muted-foreground: 72 28% 22%; /* PRUEBA 3: antes 104 12% 34% (gris claro) */
 
-    --accent: 104 18% 32%;
+    --accent: 72 22% 32%;
     --accent-foreground: 60 33% 97%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 104 12% 88%;
-    --input: 104 12% 88%;
-    --ring: 104 24% 19%;
+    --border: 72 15% 88%;
+    --input: 72 15% 88%;
+    --ring: 72 30% 23%;
 
     /* Bordes cuadrados en toda la web */
     --radius: 0rem;
 
     --gold: 42 52% 52%;
-    --gold-foreground: 104 22% 12%;
-    --wine: 104 26% 14%;
+    --gold-foreground: 72 28% 12%;
+    --wine: 72 32% 18%;
     --wine-foreground: 60 33% 97%;
     --cream: 60 40% 96%;
-    --rose: 104 18% 34%;
+    --rose: 72 22% 34%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
