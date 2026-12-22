@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import Link from "next/link";
 import { format, isBefore, startOfDay } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
 import { invokeFunction } from "@/lib/serverFunctions";
 import { useCartStore } from "@/stores/cartStore";
@@ -45,6 +45,7 @@ import {
 const glitterRoseImg = "/assets/glitter-rose.webp";
 const butterflyImg = "/assets/butterfly-gold.webp";
 const noteImg = "/assets/accessory-note.webp";
+const noteImgEs = "/assets/accessory-note-es.webp";
 const butterflyLargeImg = "/assets/accessory-butterfly-large.webp";
 // Respaldo mientras el producto de letras no tenga foto en Shopify.
 const lettersImg = "/assets/accessory-letters.webp";
@@ -386,6 +387,8 @@ const ProductDetailClient = ({
       : 0;
   const basePrice = sizePrice + glitterCost + vaseCost + accessoryCost;
   const totalPrice = basePrice + deliveryCost;
+  // Dólares enteros sin decimales; con centavos, siempre dos ($277.90).
+  const displayTotal = totalPrice.toFixed(2).replace(/\.00$/, "");
 
   // Replace "From $X" / "Desde $X" in description with dynamic Shopify price
   const dynamicMinPrice = useDynamicSizes && shopifySizes.length > 0 ? shopifySizes[0].price : null;
@@ -543,7 +546,8 @@ const ProductDetailClient = ({
     Iridescent: "linear-gradient(135deg,#e8d5f2,#c7ebf5,#fdf3d8,#f5d5e8)",
   };
 
-  const notePhoto: AccessoryPhoto = { src: noteImg, label: t("product.note"), zoom: 1.7, origin: "50% 32%" };
+  const noteSrc = language === "es" ? noteImgEs : noteImg;
+  const notePhoto: AccessoryPhoto = { src: noteSrc, label: t("product.note"), zoom: 1.7, origin: "50% 32%" };
   const butterflyPhoto: AccessoryPhoto = { src: butterflyLargeImg, label: t("product.butterflies") };
   const teddyPhoto = (color: string): AccessoryPhoto => ({
     src: accImages?.teddy.byColor[color] || accImages?.teddy.featured,
@@ -565,7 +569,7 @@ const ProductDetailClient = ({
       <div className="grid grid-cols-2 gap-2">
         <button {...accPreview.hover(notePhoto)} onClick={(e) => { if (!addNote) accPreview.tap(e.currentTarget, notePhoto); setAddNote((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addNote ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
-          <img src={noteImg} alt="Note accessory" className="w-16 h-16 md:w-12 md:h-12 object-contain rounded-lg" /> {t("product.note")} <span className="text-[10px] text-secondary">$3</span>
+          <img src={noteSrc} alt="Note accessory" className="w-16 h-16 md:w-12 md:h-12 object-contain rounded-lg" /> {t("product.note")} <span className="text-[10px] text-secondary">$3</span>
         </button>
         <button {...accPreview.hover(butterflyPhoto)} onClick={(e) => { if (!addButterfly) accPreview.tap(e.currentTarget, butterflyPhoto); setAddButterfly((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addButterfly ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
@@ -738,11 +742,12 @@ const ProductDetailClient = ({
               className="w-full flex items-center gap-2 px-4 py-3 rounded-lg border border-border bg-card font-body text-sm text-foreground hover:border-primary/30 transition-all"
             >
               <CalendarIcon className="w-4 h-4 text-muted-foreground" />
-              {deliveryDate ? format(deliveryDate, "PPP", { locale: enUS }) : t("product.selectDate")}
+              {deliveryDate ? format(deliveryDate, "PPP", { locale: language === "es" ? esLocale : enUS }) : t("product.selectDate")}
             </button>
           }
         >
           <CalendarLite
+            language={language}
             selected={deliveryDate}
             onSelect={(d) => { setDeliveryDate(d); setDeliveryHour(""); setCalendarOpen(false); }}
             disabled={isDateDisabled}
@@ -923,7 +928,7 @@ const ProductDetailClient = ({
               <p className="font-body text-sm lg:text-base text-muted-foreground mt-2">{rangeSubtitle}</p>
             )}
             <p className="font-display text-3xl lg:text-4xl font-semibold text-foreground mt-3 lg:mt-4">${parseFloat(sizePrice.toFixed(2))}</p>
-            <p className="font-body italic text-sm lg:text-base text-muted-foreground mt-1">Subtotal ${parseFloat(totalPrice.toFixed(2))}</p>
+            <p className="font-body italic text-sm lg:text-base text-muted-foreground mt-1">Subtotal ${displayTotal}</p>
             {/* The full description now lives in ProductInfoAccordion (first
                 row, open by default, always in the served HTML). */}
             {colorCollectionTo && (
@@ -956,7 +961,7 @@ const ProductDetailClient = ({
                 {addBalloons && ` · 🎈 ×${balloonQty}`}
                 {addLetters && lettersCount > 0 && ` · 🔤 ${lettersText.trim()}`}
               </p>
-              <p className="font-display text-lg lg:text-2xl font-bold text-foreground whitespace-nowrap">${parseFloat(totalPrice.toFixed(2))}</p>
+              <p className="font-display text-lg lg:text-2xl font-bold text-foreground whitespace-nowrap">${displayTotal}</p>
             </div>
             {deliveryMethod === "pickup" && <StorePickupAlert language={language} />}
             <button ref={orderButtonsDesktopRef} onClick={handleOrderNow} disabled={isAdding || variantsLoading}
@@ -1045,7 +1050,7 @@ const ProductDetailClient = ({
               {addBalloons && ` · 🎈 ×${balloonQty}`}
               {addLetters && lettersCount > 0 && ` · 🔤 ${lettersText.trim()}`}
             </p>
-            <p className="font-display text-lg font-bold text-foreground whitespace-nowrap">${parseFloat(totalPrice.toFixed(2))}</p>
+            <p className="font-display text-lg font-bold text-foreground whitespace-nowrap">${displayTotal}</p>
           </div>
           {deliveryMethod === "pickup" && <StorePickupAlert language={language} />}
           <button ref={orderButtonsMobileRef} onClick={handleOrderNow} disabled={isAdding || variantsLoading}
@@ -1079,7 +1084,7 @@ const ProductDetailClient = ({
                 {product.name} · {selectedSize.roses} {t("product.roses")}
                 {addGlitter === true && " · Glitter"}
               </p>
-              <p className="font-display text-base font-bold text-foreground">${parseFloat(totalPrice.toFixed(2))}</p>
+              <p className="font-display text-base font-bold text-foreground">${displayTotal}</p>
             </div>
             <button
               onClick={handleOrderNow}
