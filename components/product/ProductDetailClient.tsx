@@ -5,7 +5,7 @@ import Link from "next/link";
 import { format, isBefore, startOfDay } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
-import { closeHourFor, holidayNotice, isHolidayBlocked, isSlotStillValid, slotExpiredMessage } from "@/lib/holidayHours";
+import { closeHourFor, holidayNotice, isHolidayBlocked, isSlotStillValid, openHourFor, slotExpiredMessage } from "@/lib/holidayHours";
 import { invokeFunction } from "@/lib/serverFunctions";
 import { useCartStore } from "@/stores/cartStore";
 import { findVariantByRoses, buildShopifySizeOptions, type ShopifyHandleVariant } from "@/lib/shopifyVariants";
@@ -311,7 +311,7 @@ const ProductDetailClient = ({
         hours.push("9:30 AM");
       }
     }
-    for (let h = 10; h <= closeHour; h++) {
+    for (let h = openHourFor(date); h <= closeHour; h++) {
       if (isTodayInMiami(date) && h < minMiamiHour) continue;
       const ampm = h < 12 ? "AM" : "PM";
       const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;

@@ -3,6 +3,7 @@
  *  · 24 y 31 de diciembre: la tienda cierra a las 2:00 PM.
  *  · 25 de diciembre y 1 de enero: tienda cerrada; SOLO entrega a domicilio y
  *    SOLO para pedidos hechos antes de las 12:00 PM de la víspera.
+ *    Entregas de 11:00 AM a 4:00 PM, no más.
  *  · Se retoma el 26 de diciembre y el 2 de enero a las 8:00 AM.
  * Para otro año: añadir una fila a HOLIDAYS.
  */
@@ -20,6 +21,8 @@ interface Holiday {
 
 const EVE_CLOSE_HOUR = 14;
 const EVE_ORDER_CUTOFF = 12;
+const HOLIDAY_OPEN_HOUR = 11;
+const HOLIDAY_CLOSE_HOUR = 16;
 
 const HOLIDAYS: Holiday[] = [
   {
@@ -54,9 +57,16 @@ const orderWindowOpen = (h: Holiday) => {
 /** Tienda cerrada todo el día (para envíos FedEx: ese día no se despacha). */
 export const isStoreClosedISO = (iso: string) => HOLIDAYS.some((h) => h.closed === iso);
 
-/** Hora de cierre del día: 2 PM en vísperas, 5 PM los sábados, 7 PM el resto. */
-export const closeHourFor = (date: Date) =>
-  HOLIDAYS.some((h) => h.eve === toISO(date)) ? EVE_CLOSE_HOUR : date.getDay() === 6 ? 17 : 19;
+/** Última hora del día: 2 PM en vísperas, 4 PM en festivos, 5 PM los sábados, 7 PM el resto. */
+export const closeHourFor = (date: Date) => {
+  const iso = toISO(date);
+  if (HOLIDAYS.some((h) => h.eve === iso)) return EVE_CLOSE_HOUR;
+  if (isStoreClosedISO(iso)) return HOLIDAY_CLOSE_HOUR;
+  return date.getDay() === 6 ? 17 : 19;
+};
+
+/** Primera hora de entrega: 11 AM en festivos, 10 AM el resto. */
+export const openHourFor = (date: Date) => (isStoreClosedISO(toISO(date)) ? HOLIDAY_OPEN_HOUR : 10);
 
 /** ¿El festivo impide elegir esta fecha? */
 export function isHolidayBlocked(date: Date, method: Method, fedex = false): boolean {
@@ -91,7 +101,7 @@ export function isSlotStillValid(
   if (fedex) return true;
   const h = hour24(hour);
   if (h === null) return true;
-  if (h > closeHourFor(date)) return false;
+  if (h > closeHourFor(date) || (isStoreClosedISO(dateStr) && h < HOLIDAY_OPEN_HOUR)) return false;
   return !(dateStr === today && h <= miamiHourNow());
 }
 
@@ -108,8 +118,8 @@ export function holidayNotice(language: Lang): string | null {
   const l = h.label[language];
   if (orderWindowOpen(h)) {
     return language === "es"
-      ? `${l.closed}: solo entrega a domicilio, si haces tu pedido antes de las 12:00 PM del ${l.eve}. La tienda cierra el ${l.eve} a las 2:00 PM y abre el ${l.reopen} a las 8:00 AM.`
-      : `${l.closed}: home delivery only, if you order before 12:00 PM on ${l.eve}. The store closes on ${l.eve} at 2:00 PM and reopens on ${l.reopen} at 8:00 AM.`;
+      ? `${l.closed}: solo entrega a domicilio, de 11:00 AM a 4:00 PM, si haces tu pedido antes de las 12:00 PM del ${l.eve}. La tienda cierra el ${l.eve} a las 2:00 PM y abre el ${l.reopen} a las 8:00 AM.`
+      : `${l.closed}: home delivery only, 11:00 AM to 4:00 PM, if you order before 12:00 PM on ${l.eve}. The store closes on ${l.eve} at 2:00 PM and reopens on ${l.reopen} at 8:00 AM.`;
   }
   return language === "es"
     ? `Ya cerramos los pedidos para el ${l.closed}. La tienda abre el ${l.reopen} a las 8:00 AM.`

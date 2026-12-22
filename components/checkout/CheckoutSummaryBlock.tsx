@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
-import { closeHourFor, isHolidayBlocked } from "@/lib/holidayHours";
+import { closeHourFor, isHolidayBlocked, isStoreClosedISO, openHourFor, toISO } from "@/lib/holidayHours";
 import { Store, Truck, Loader2, CreditCard, CalendarIcon, Clock, Pencil } from "lucide-react";
 import CalendarLite from "@/components/ui/CalendarLite";
 import PopoverLite from "@/components/ui/PopoverLite";
@@ -131,6 +131,7 @@ const CheckoutSummaryBlock = ({
       let hour24 = parseInt(match[1]);
       if (match[3] === "PM" && hour24 !== 12) hour24 += 12;
       if (match[3] === "AM" && hour24 === 12) hour24 = 0;
+      if (isStoreClosedISO(toISO(parsedDate)) && hour24 < openHourFor(parsedDate)) return false;
       return hour24 <= closeHour;
     });
     if (isTodayInMiami(parsedDate)) {
