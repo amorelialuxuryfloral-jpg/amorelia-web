@@ -664,9 +664,9 @@ const ProductDetailClient = ({
       )}
       <div className="mt-2">
         <button {...accPreview.hover(lettersPhoto)} onClick={(e) => { if (!addLetters) accPreview.tap(e.currentTarget, lettersPhoto); setAddLetters((v) => !v); }}
-          className={`w-full flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addLetters ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
-          <img src={accImages?.letters.featured || lettersImg} alt="Baby breath letters accessory" loading="lazy" width={64} height={64} className="w-16 h-16 md:w-12 md:h-12 object-cover rounded-lg" />
-          {t("product.babyBreathLetters")} <span className="text-[10px] text-secondary">{t("product.babyBreathUnitPrice")}</span>
+          className={`w-full flex items-stretch h-[150px] overflow-hidden rounded-lg border-2 transition-all font-body text-sm ${addLetters ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
+          <img src={accImages?.letters.featured || lettersImg} alt="Baby breath letters accessory" loading="lazy" width={174} height={150} className="w-1/2 md:w-[150px] flex-none h-full object-cover object-[50%_10%]" />
+          <span className="flex-1 flex flex-col items-center justify-center gap-1 px-2">{t("product.babyBreathLetters")} <span className="text-[10px] text-secondary">{t("product.babyBreathUnitPrice")}</span></span>
         </button>
       </div>
       {addLetters && (
