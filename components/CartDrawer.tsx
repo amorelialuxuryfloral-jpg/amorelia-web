@@ -10,6 +10,7 @@ import { useCartStore } from "@/stores/cartStore";
 import BrandLogo from "@/components/BrandLogo";
 import { getTranslator, localizePath, type Language } from "@/i18n";
 import { performApiCheckout } from "@/lib/checkout";
+import { isSlotStillValid, slotExpiredMessage } from "@/lib/holidayHours";
 import { buildAccessoryLineItems, BUTTERFLIES_VARIANT_ID } from "@/lib/accessoryVariants";
 import { getPaperForCartItem } from "@/lib/paperHelper";
 import CartItemUpsells from "@/components/checkout/CartItemUpsells";
@@ -156,6 +157,12 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
     );
     if (deliverySinDireccion) {
       toast.error(language === "es" ? "Falta la dirección de entrega. Elígela en la página del ramo antes de pagar." : "Please select a delivery address for your bouquet on the product page before checkout.");
+      return;
+    }
+
+    // El carrito puede llevar horas abierto: la fecha tiene que seguir siendo posible.
+    if (items.some((i) => i.deliveryDate && !isSlotStillValid(i.deliveryDate, i.deliveryHour, i.deliveryMethod, !!i.fedexServiceCode))) {
+      toast.error(slotExpiredMessage(language));
       return;
     }
 

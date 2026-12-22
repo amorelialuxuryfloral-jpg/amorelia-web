@@ -5,6 +5,7 @@ import Link from "next/link";
 import { format, isBefore, startOfDay } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
+import { closeHourFor, holidayNotice, isHolidayBlocked, isSlotStillValid, slotExpiredMessage } from "@/lib/holidayHours";
 import { invokeFunction } from "@/lib/serverFunctions";
 import { useCartStore } from "@/stores/cartStore";
 import { findVariantByRoses, buildShopifySizeOptions, type ShopifyHandleVariant } from "@/lib/shopifyVariants";
@@ -302,8 +303,8 @@ const ProductDetailClient = ({
   const getAvailableHours = (date: Date | undefined) => {
     if (!date) return [];
     const day = date.getDay();
-    if (day === 0) return []; // Sunday closed
-    const closeHour = day === 6 ? 17 : 19;
+    if (day === 0 || isHolidayBlocked(date, deliveryMethod)) return []; // domingo o festivo
+    const closeHour = closeHourFor(date);
     const hours: string[] = [];
     if (deliveryMethod === "pickup") {
       if (!isTodayInMiami(date) || 9.5 >= minMiamiHour) {
@@ -319,6 +320,9 @@ const ProductDetailClient = ({
     return hours;
   };
   const availableHours = getAvailableHours(deliveryDate);
+  // Depende de la hora: se calcula ya montado para no romper la hidratación.
+  const [mountedNotice, setMountedNotice] = useState<string | null>(null);
+  useEffect(() => setMountedNotice(holidayNotice(language)), [language]);
 
   const shopifySizes = productVariants.length > 0 ? buildShopifySizeOptions(productVariants) : [];
 
@@ -411,6 +415,10 @@ const ProductDetailClient = ({
     if (!deliveryDate) { toast.error(language === "es" ? "Elige la fecha y la hora." : "Please select a date and time."); return null; }
     if (!(deliveryMethod === "delivery" && distanceTooFar) && !deliveryHour) {
       toast.error(language === "es" ? "Elige la fecha y la hora." : "Please select a date and time."); return null;
+    }
+
+    if (!isSlotStillValid(format(deliveryDate, "yyyy-MM-dd"), deliveryHour, deliveryMethod, deliveryMethod === "delivery" && distanceTooFar)) {
+      toast.error(slotExpiredMessage(language)); return null;
     }
 
     setIsAdding(true);
@@ -706,6 +714,7 @@ const ProductDetailClient = ({
 
     const isDateDisabled = (date: Date): boolean => {
     if (date.getDay() === 0) return true; // domingo cerrado
+      if (isHolidayBlocked(date, deliveryMethod, deliveryMethod === "delivery" && distanceTooFar)) return true;
       const day = startOfDay(date);
       const today = startOfDay(todayInMiami());
       if (isBefore(day, today)) return true;
@@ -753,6 +762,7 @@ const ProductDetailClient = ({
             disabled={isDateDisabled}
           />
         </PopoverLite>
+        {mountedNotice && <p className="mt-2 text-xs leading-relaxed text-foreground font-body">{mountedNotice}</p>}
       </div>
       {deliveryDate && !(deliveryMethod === "delivery" && distanceTooFar) && (
         <div className="mb-4">

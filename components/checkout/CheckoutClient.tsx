@@ -8,6 +8,7 @@ import { enUS } from "date-fns/locale";
 import { toast } from "sonner";
 import { useCartStore } from "@/stores/cartStore";
 import { performApiCheckout } from "@/lib/checkout";
+import { isSlotStillValid, slotExpiredMessage } from "@/lib/holidayHours";
 import { buildAccessoryLineItems, BUTTERFLIES_VARIANT_ID } from "@/lib/accessoryVariants";
 import type { DeliveryResult } from "@/components/DeliveryCalculator";
 import type { FedExAttrs } from "@/components/FedExShippingOptions";
@@ -109,6 +110,11 @@ const CheckoutClient = ({ language = "en" }: { language?: Language }) => {
     // delivery jamás se envía a Shopify sin dirección con distancia calculada.
     if (checkoutDeliveryMethod === "delivery" && !deliveryResult && !fedexAttrs) {
       toast.error(language === "es" ? "Elige la dirección de entrega antes de terminar tu pedido." : "Please select a delivery address before completing your order.");
+      return;
+    }
+
+    if (deliveryDate && !isSlotStillValid(deliveryDate, deliveryHour, checkoutDeliveryMethod, checkoutDeliveryMethod === "delivery" && !!fedexAttrs)) {
+      toast.error(slotExpiredMessage(language));
       return;
     }
 

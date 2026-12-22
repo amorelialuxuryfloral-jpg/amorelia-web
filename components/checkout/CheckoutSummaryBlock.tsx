@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
+import { closeHourFor, isHolidayBlocked } from "@/lib/holidayHours";
 import { Store, Truck, Loader2, CreditCard, CalendarIcon, Clock, Pencil } from "lucide-react";
 import CalendarLite from "@/components/ui/CalendarLite";
 import PopoverLite from "@/components/ui/PopoverLite";
@@ -99,7 +100,7 @@ const CheckoutSummaryBlock = ({
     const today = todayInMiami();
     const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
     if (startOf(date) < startOf(today)) return true;
-    if (date.getDay() === 0) return true;
+    if (date.getDay() === 0 || isHolidayBlocked(date, deliveryMethod)) return true;
     const from = new Date(2026, 4, 1);
     const to = new Date(2026, 4, 12);
     if (startOf(date) >= startOf(from) && startOf(date) <= startOf(to)) return true;
@@ -122,8 +123,8 @@ const CheckoutSummaryBlock = ({
     const baseHours = deliveryMethod === "pickup" ? PICKUP_HOURS : DELIVERY_HOURS;
     if (!parsedDate) return baseHours;
     const day = parsedDate.getDay();
-    if (day === 0) return []; // Sunday closed
-    const closeHour = day === 6 ? 17 : 19;
+    if (day === 0 || isHolidayBlocked(parsedDate, deliveryMethod)) return []; // domingo o festivo
+    const closeHour = closeHourFor(parsedDate);
     let filtered = baseHours.filter(h => {
       const match = h.match(/^(\d+):(\d+)\s*(AM|PM)$/i);
       if (!match) return false;

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getMiamiTime } from "@/lib/miamiTime";
+import { holidayBarMessage } from "@/lib/holidayHours";
 import type { Language } from "@/i18n";
 
 /**
@@ -21,6 +22,8 @@ const AnnouncementBar = ({ language = "en" }: { language?: Language }) => {
         ? "Entrega en el mismo día disponible - Pide antes de las 3PM"
         : "Same-day delivery available - Order before 3PM";
     }
+    const holiday = holidayBarMessage(language);
+    if (holiday) return holiday;
     const { hours, day: dayOfWeek } = getMiamiTime();
     // Closing hours: Sun=closed, Sat=17, Mon-Fri=19
     const closeHour = dayOfWeek === 6 ? 17 : 19;

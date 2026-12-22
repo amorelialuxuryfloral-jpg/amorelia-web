@@ -8,6 +8,7 @@ import { getTranslator, type Language } from "@/i18n";
 import { format, parseISO } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { getMiamiTime } from "@/lib/miamiTime";
+import { isStoreClosedISO } from "@/lib/holidayHours";
 import type { StructuredAddress, DeliveryResult } from "@/components/DeliveryCalculator";
 
 /**
@@ -356,12 +357,14 @@ function computeFedexDateAvailability(deliveryDateISO: string): {
   const m = getMiamiTime();
   // First ship day starts as today in Miami.
   const ship = new Date(Date.UTC(m.year, m.month - 1, m.date));
-  const todayDow = ship.getUTCDay();
-  if (m.hours >= 11 || isWeekend(todayDow)) {
+  // Festivo (tienda cerrada): ni se despacha ese día ni FedEx entrega ese día.
+  const iso = (d: Date, plus = 0) => new Date(d.getTime() + plus * 86400000).toISOString().slice(0, 10);
+  const cannotShip = (d: Date) => isWeekend(d.getUTCDay()) || isStoreClosedISO(iso(d)) || isStoreClosedISO(iso(d, 1));
+  if (m.hours >= 11 || cannotShip(ship)) {
     // Advance to next business day.
     do {
       ship.setUTCDate(ship.getUTCDate() + 1);
-    } while (isWeekend(ship.getUTCDay()));
+    } while (cannotShip(ship));
   }
   // Earliest delivery = first ship day + 1.
   const minDelivery = new Date(ship);
