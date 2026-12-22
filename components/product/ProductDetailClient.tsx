@@ -36,6 +36,7 @@ import {
   babyBreathCharCount,
 } from "@/lib/accessoryVariants";
 import { getAccessoryImages, type AccessoryImages } from "@/lib/accessoryImages";
+import AccessoryPreview, { useAccessoryPreview, type AccessoryPhoto } from "@/components/product/AccessoryPreview";
 import { getTranslator, type Language } from "@/i18n";
 import {
   Check, Store, Truck, CalendarIcon, Clock, MapPin, Search, Loader2,
@@ -44,6 +45,9 @@ import {
 const glitterRoseImg = "/assets/glitter-rose.webp";
 const butterflyImg = "/assets/butterfly-gold.webp";
 const noteImg = "/assets/accessory-note.webp";
+const butterflyLargeImg = "/assets/accessory-butterfly-large.webp";
+// Respaldo mientras el producto de letras no tenga foto en Shopify.
+const lettersImg = "/assets/accessory-letters.webp";
 
 /**
  * Product configurator — client part of the PDP, ported 1:1 from the SPA's
@@ -145,6 +149,7 @@ const ProductDetailClient = ({
     getAccessoryImages().then((imgs) => { if (alive) setAccImages(imgs); });
     return () => { alive = false; };
   }, []);
+  const accPreview = useAccessoryPreview();
   const [accessoryText, setAccessoryText] = useState("");
   const [addGlitter, setAddGlitter] = useState<boolean | null>(null); // null = not yet selected
   const [addVase] = useState(false);
@@ -316,7 +321,7 @@ const ProductDetailClient = ({
 
   const shopifySizes = productVariants.length > 0 ? buildShopifySizeOptions(productVariants) : [];
 
-  // Default selection: 200 Roses (maximize conversion). Falls back to last available size.
+  // Default selection: 100 Roses (pedido por Diego, dic-2026: 200 asustaba por precio). Falls back to first available size.
   const hasCustomSizes = !!(product.customSizes && product.customSizes.length > 0);
   const useDynamicSizes = shopifySizes.length > 0;
   const sizeOptions = useDynamicSizes ? shopifySizes : (hasCustomSizes ? product.customSizes! : bouquetSizeOptions);
@@ -325,8 +330,8 @@ const ProductDetailClient = ({
     if (defaultAppliedRef.current) return;
     defaultAppliedRef.current = true;
     if (!sizeOptions.length) return;
-    const idx200 = sizeOptions.findIndex((o: { roses: number }) => o.roses === 200);
-    setSelectedSizeIdx(idx200 >= 0 ? idx200 : sizeOptions.length - 1);
+    const idx100 = sizeOptions.findIndex((o: { roses: number }) => o.roses === 100);
+    setSelectedSizeIdx(idx100 >= 0 ? idx100 : 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -538,16 +543,31 @@ const ProductDetailClient = ({
     Iridescent: "linear-gradient(135deg,#e8d5f2,#c7ebf5,#fdf3d8,#f5d5e8)",
   };
 
+  const notePhoto: AccessoryPhoto = { src: noteImg, label: t("product.note"), zoom: 1.7, origin: "50% 32%" };
+  const butterflyPhoto: AccessoryPhoto = { src: butterflyLargeImg, label: t("product.butterflies") };
+  const teddyPhoto = (color: string): AccessoryPhoto => ({
+    src: accImages?.teddy.byColor[color] || accImages?.teddy.featured,
+    label: `${t("product.teddyBear")} · ${t(colorTKey(color))}`,
+  });
+  const balloonPhoto = (color: string): AccessoryPhoto => ({
+    src: accImages?.balloons.byColor[color] || accImages?.balloons.featured,
+    label: `${t("product.heliumBalloons")} · ${t(colorTKey(color))}`,
+    // La foto rosada trae el rollo de cinta abajo: se acerca para dejarlo fuera.
+    ...(color === "Pastel Pink" ? { zoom: 1.3, origin: "47% 38%" } : {}),
+  });
+  const lettersPhoto: AccessoryPhoto = { src: accImages?.letters.featured || lettersImg, label: t("product.babyBreathLetters") };
+
   const renderAccessoriesSection = (isMobile = false) => (
     <Section title={t("product.accessories")} step={step++}>
+      <div data-accessories>
       {/* Cada accesorio con panel (texto/selección) lo muestra JUSTO debajo
           de su propia fila de botones — no al final de la sección. */}
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => setAddNote((v) => !v)}
+        <button {...accPreview.hover(notePhoto)} onClick={(e) => { if (!addNote) accPreview.tap(e.currentTarget, notePhoto); setAddNote((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addNote ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
           <img src={noteImg} alt="Note accessory" className="w-16 h-16 md:w-12 md:h-12 object-contain rounded-lg" /> {t("product.note")} <span className="text-[10px] text-secondary">$3</span>
         </button>
-        <button onClick={() => setAddButterfly((v) => !v)}
+        <button {...accPreview.hover(butterflyPhoto)} onClick={(e) => { if (!addButterfly) accPreview.tap(e.currentTarget, butterflyPhoto); setAddButterfly((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addButterfly ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
           <img src={butterflyImg} alt="Butterfly accessory" className="w-16 h-16 md:w-12 md:h-12 object-contain" /> {t("product.butterflies")} <span className="text-[10px] text-secondary">$3</span>
         </button>
@@ -557,7 +577,7 @@ const ProductDetailClient = ({
           className="w-full mt-2 bg-card border border-border rounded-lg px-3 py-2 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 min-h-[80px] resize-none" maxLength={200} />
       )}
       <div className="grid grid-cols-2 gap-2 mt-2">
-        <button onClick={() => setAddTeddy((v) => !v)}
+        <button {...accPreview.hover(teddyPhoto(teddyColor))} onClick={(e) => { if (!addTeddy) accPreview.tap(e.currentTarget, teddyPhoto(teddyColor)); setAddTeddy((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addTeddy ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
           {(() => {
             const teddyImg = accImages?.teddy.byColor[teddyColor] || accImages?.teddy.featured;
@@ -567,7 +587,7 @@ const ProductDetailClient = ({
           })()}
           {t("product.teddyBear")} <span className="text-[10px] text-secondary">{t("product.teddyFromPrice")}</span>
         </button>
-        <button onClick={() => setAddBalloons((v) => !v)}
+        <button {...accPreview.hover(balloonPhoto(balloonColor))} onClick={(e) => { if (!addBalloons) accPreview.tap(e.currentTarget, balloonPhoto(balloonColor)); setAddBalloons((v) => !v); }}
           className={`flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addBalloons ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
           {(() => {
             const balloonImg = accImages?.balloons.byColor[balloonColor] || accImages?.balloons.featured;
@@ -597,7 +617,7 @@ const ProductDetailClient = ({
             <p className="font-body text-xs font-semibold text-muted-foreground mb-2">{t("product.colorLabel")}</p>
             <div className="flex flex-wrap gap-2">
               {TEDDY_COLORS.map((color) => (
-                <button key={color} onClick={() => setTeddyColor(color)}
+                <button key={color} {...accPreview.hover(teddyPhoto(color))} onClick={(e) => { accPreview.tap(e.currentTarget, teddyPhoto(color)); setTeddyColor(color); }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 text-sm font-body transition-all ${teddyColor === color ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
                   {accImages?.teddy.byColor[color]
                     ? <img src={accImages.teddy.byColor[color]} alt={`${color} teddy bear`} loading="lazy" width={28} height={28} className="w-7 h-7 object-contain" />
@@ -615,7 +635,7 @@ const ProductDetailClient = ({
             <p className="font-body text-xs font-semibold text-muted-foreground mb-2">🎈 {t("product.heliumBalloons")} — {t("product.colorLabel")}</p>
             <div className="flex flex-wrap gap-2">
               {BALLOON_COLORS.map((color) => (
-                <button key={color} onClick={() => setBalloonColor(color)}
+                <button key={color} {...accPreview.hover(balloonPhoto(color))} onClick={(e) => { accPreview.tap(e.currentTarget, balloonPhoto(color)); setBalloonColor(color); }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 text-sm font-body transition-all ${balloonColor === color ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
                   {accImages?.balloons.byColor[color]
                     ? <img src={accImages.balloons.byColor[color]} alt={`${color} balloon`} loading="lazy" width={28} height={28} className="w-7 h-7 object-contain" />
@@ -639,11 +659,9 @@ const ProductDetailClient = ({
         </div>
       )}
       <div className="mt-2">
-        <button onClick={() => setAddLetters((v) => !v)}
+        <button {...accPreview.hover(lettersPhoto)} onClick={(e) => { if (!addLetters) accPreview.tap(e.currentTarget, lettersPhoto); setAddLetters((v) => !v); }}
           className={`w-full flex flex-col items-center gap-1 py-2 px-2 rounded-lg border-2 transition-all font-body text-sm ${addLetters ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>
-          {accImages?.letters.featured
-            ? <img src={accImages.letters.featured} alt="Baby breath letters accessory" loading="lazy" width={64} height={64} className="w-16 h-16 md:w-12 md:h-12 object-contain" />
-            : <span className="w-16 h-16 md:w-12 md:h-12 flex items-center justify-center text-3xl md:text-2xl font-display font-semibold tracking-widest" aria-hidden>A·1</span>}
+          <img src={accImages?.letters.featured || lettersImg} alt="Baby breath letters accessory" loading="lazy" width={64} height={64} className="w-16 h-16 md:w-12 md:h-12 object-cover rounded-lg" />
           {t("product.babyBreathLetters")} <span className="text-[10px] text-secondary">{t("product.babyBreathUnitPrice")}</span>
         </button>
       </div>
@@ -675,6 +693,7 @@ const ProductDetailClient = ({
           </div>
         </div>
       )}
+      </div>
     </Section>
   );
 
@@ -740,7 +759,7 @@ const ProductDetailClient = ({
                   className={`px-3 py-1.5 rounded-lg border-2 text-sm font-body transition-all ${deliveryHour === hour ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground hover:border-primary/30"}`}>{hour}</button>
               ))}
             </div>
-          ) : <p className="text-sm text-muted-foreground font-body">No available hours. Select another day.</p>}
+          ) : <p className="text-sm text-muted-foreground font-body">{t("product.noHours")}</p>}
         </div>
       )}
 
@@ -851,6 +870,7 @@ const ProductDetailClient = ({
 
   return (
     <>
+      <AccessoryPreview shown={accPreview.shown} />
       {/* ===== DESKTOP: two-column layout ===== */}
       <div className="hidden lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] gap-10 lg:gap-16 max-w-7xl mx-auto">
         {/* Left column — sticky gallery (thumbnails + main + bottom big) */}

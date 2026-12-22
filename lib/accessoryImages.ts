@@ -18,10 +18,10 @@ const QUERY = `
     nodes(ids: $ids) {
       ... on Product {
         id
-        featuredImage { url(transform: { maxWidth: 320, maxHeight: 320 }) }
+        featuredImage { url(transform: { maxWidth: 640, maxHeight: 640, preferredContentType: WEBP }) }
         variants(first: 20) {
           nodes {
-            image { url(transform: { maxWidth: 320, maxHeight: 320 }) }
+            image { url(transform: { maxWidth: 640, maxHeight: 640, preferredContentType: WEBP }) }
             selectedOptions { name value }
           }
         }
