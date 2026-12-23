@@ -237,7 +237,7 @@ export default async function BouquetSlugPage({ params }: { params: Promise<{ sl
           ]),
         ]}
       />
-      <div className="pt-24 md:pt-28 lg:pt-44 pb-10">
+      <div className="pt-24 md:pt-28 lg:pt-48 pb-10">
         <div className="container mx-auto px-6">
           <Breadcrumbs
             items={[

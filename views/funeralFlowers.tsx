@@ -134,7 +134,7 @@ export default async function FuneralFlowersView({ language }: { language: Langu
           breadcrumbs,
         ]}
       />
-      <div className="pt-28 lg:pt-40 pb-16">
+      <div className="pt-28 lg:pt-44 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs
             items={[{ label: isEs ? "Inicio" : "Home", to: isEs ? "/es" : "/" }, { label: breadcrumbLabel }]}

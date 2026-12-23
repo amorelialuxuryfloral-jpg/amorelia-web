@@ -141,7 +141,7 @@ export default async function HomeView({ language }: { language: Language }) {
       <JsonLd data={faqSchema(homepageFaqs)} />
 
       {/* Hero */}
-      <section className="relative min-h-[70vh] md:min-h-screen md:pt-[100px] lg:pt-[144px] md:pb-12 flex items-end md:items-center overflow-hidden">
+      <section className="relative min-h-[70vh] md:min-h-screen md:pt-[100px] lg:pt-[166px] md:pb-12 flex items-end md:items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={FOTO_DE_PORTADA}

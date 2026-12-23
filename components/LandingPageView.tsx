@@ -111,7 +111,7 @@ const LandingPageView = ({ page }: Props) => {
           ]),
         ]}
       />
-      <div className="pt-28 lg:pt-40 pb-16">
+      <div className="pt-28 lg:pt-44 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: breadcrumbLabel }]} />
           <div className="max-w-3xl mx-auto">

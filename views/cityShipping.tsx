@@ -114,7 +114,7 @@ export default function CityShippingView({ city, language }: { city: CityPage; l
   return (
     <div className="min-h-screen bg-background">
       <JsonLd data={[localBusinessSchema(), serviceSchema, breadcrumbs]} />
-      <div className="pt-28 lg:pt-40 pb-16">
+      <div className="pt-28 lg:pt-44 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs
             items={[

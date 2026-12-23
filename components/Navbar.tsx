@@ -220,7 +220,7 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
       <AnnouncementBar language={language} />
     </div>
     <nav className="fixed top-9 lg:top-[42px] left-0 right-0 z-50 bg-background/80 lg:bg-background/95 backdrop-blur-md border-b border-border lg:border-gold/40 lg:shadow-sm">
-      <div className="container mx-auto px-4 md:px-6 py-[3px] lg:py-1.5 flex items-center justify-between relative">
+      <div className="container mx-auto px-4 md:px-6 py-[3px] lg:py-0.5 flex items-center justify-between relative">
         {/* Left group: hamburger (mobile) + logo (desktop). Keeping the logo
             INSIDE this left flex item — instead of as a standalone sibling —
             is what pins it to the left: with justify-between there are then
@@ -236,12 +236,12 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
           <Link href={l("/")} onClick={handleLogoClick} className="hidden lg:flex items-center gap-2">
-            <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami – Premium Handcrafted Bouquets" className="h-[84px] w-auto" width={233} height={84} />
+            <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami – Premium Handcrafted Bouquets" className="h-[112px] w-auto max-w-none" width={310} height={112} />
           </Link>
         </div>
 
         <Link href={l("/")} onClick={handleLogoClick} className="lg:hidden flex-1 flex items-center justify-center">
-          <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami" className="h-10 min-[360px]:h-[50px] w-auto" width={139} height={50} />
+          <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami" className="h-10 min-[360px]:h-[54px] w-auto" width={150} height={54} />
         </Link>
 
         <div className="hidden lg:flex items-center gap-3 xl:gap-5 font-body text-[17px] xl:text-[20px] font-bold tracking-wider uppercase text-primary lg:absolute lg:left-1/2 lg:-translate-x-1/2">

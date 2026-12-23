@@ -41,7 +41,7 @@ export default function ContactView({ language }: { language: Language }) {
           ]),
         ]}
       />
-      <div className="pt-28 lg:pt-40 pb-16">
+      <div className="pt-28 lg:pt-44 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs items={[{ label: t("nav.home"), to: l("/") }, { label: t("nav.contact") }]} />
           <h1 className="font-title-retro text-4xl md:text-5xl text-primary text-center mb-10">

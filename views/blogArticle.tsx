@@ -173,7 +173,7 @@ export default async function BlogArticleView({
           ]),
         ]}
       />
-      <div className="pt-28 lg:pt-40 pb-16" lang={language}>
+      <div className="pt-28 lg:pt-44 pb-16" lang={language}>
         <div className="container mx-auto px-6">
           <Breadcrumbs
             items={[

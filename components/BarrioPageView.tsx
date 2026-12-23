@@ -157,7 +157,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
           ]),
         ]}
       />
-      <div className="pt-28 md:pt-40 pb-16">
+      <div className="pt-28 md:pt-40 lg:pt-44 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: t.home, to: isEs ? "/es" : "/" }, { label: page.name }]} />
           <div className="max-w-3xl mx-auto">
