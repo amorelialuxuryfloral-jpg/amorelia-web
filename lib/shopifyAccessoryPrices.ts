@@ -35,13 +35,25 @@ export interface AccessoryPrice {
 const cache = new Map<string, AccessoryPrice>();
 let inflight: Promise<Map<string, AccessoryPrice>> | null = null;
 
+// Un corte pasajero dejaba la nota y las mariposas sin precio: se vuelve a pedir.
+async function requestWithRetry(ids: string[]) {
+  for (const espera of [800, 3000]) {
+    try {
+      const data = await storefrontApiRequest(QUERY, { ids });
+      if (data?.data?.nodes?.some(Boolean)) return data;
+    } catch { /* se intenta otra vez */ }
+    await new Promise((r) => setTimeout(r, espera));
+  }
+  return storefrontApiRequest(QUERY, { ids });
+}
+
 async function loadAccessoryPrices(): Promise<Map<string, AccessoryPrice>> {
   if (cache.size > 0) return cache;
   if (inflight) return inflight;
 
   const ids = [NOTES_VARIANT_ID, BUTTERFLIES_VARIANT_ID].map(toGid);
 
-  inflight = storefrontApiRequest(QUERY, { ids })
+  inflight = requestWithRetry(ids)
     .then((data) => {
       const nodes = (data?.data?.nodes ?? []) as Array<
         { id: string; price?: { amount: string; currencyCode: string } } | null

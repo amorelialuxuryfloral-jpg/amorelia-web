@@ -78,10 +78,11 @@ export function useAccessoryPreview() {
   const visible = !!shown?.touch;
   useEffect(() => {
     if (!visible) return;
-    window.addEventListener("scroll", hide, { passive: true });
+    // En captura, para oír también el scroll dentro del carrito.
+    window.addEventListener("scroll", hide, { passive: true, capture: true });
     window.addEventListener("pointerdown", hide);
     return () => {
-      window.removeEventListener("scroll", hide);
+      window.removeEventListener("scroll", hide, { capture: true });
       window.removeEventListener("pointerdown", hide);
     };
   }, [visible, hide]);
@@ -108,7 +109,7 @@ export function useAccessoryPreview() {
     if (window.matchMedia("(hover: none)").matches) show(el, photo, true);
   };
 
-  return { shown, hover, tap };
+  return { shown, hover, tap, hide };
 }
 
 export default function AccessoryPreview({ shown }: { shown: Shown | null }) {
@@ -117,7 +118,7 @@ export default function AccessoryPreview({ shown }: { shown: Shown | null }) {
     <div
       aria-hidden
       data-accessory-preview
-      className="fixed z-50 pointer-events-none rounded-xl border border-gold/60 bg-white shadow-2xl overflow-hidden animate-in fade-in duration-150"
+      className="fixed z-[70] pointer-events-none rounded-xl border border-gold/60 bg-white shadow-2xl overflow-hidden animate-in fade-in duration-150"
       style={{ top: shown.top, left: shown.left, width: shown.size }}
     >
       <div className="overflow-hidden" style={{ width: "100%", height: shown.size }}>

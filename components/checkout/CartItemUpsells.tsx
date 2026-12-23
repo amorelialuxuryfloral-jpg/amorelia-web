@@ -11,10 +11,13 @@ import { roomDecorPackages } from "@/lib/roomDecorData";
 import { getNotePrice, getButterflyPrice } from "@/lib/shopifyAccessoryPrices";
 import { invokeFunction } from "@/lib/serverFunctions";
 import type { Language } from "@/i18n";
+import AccessoryPreview, { useAccessoryPreview, type AccessoryPhoto } from "@/components/product/AccessoryPreview";
 
 const glitterRoseImg = "/assets/glitter-rose.webp";
 const butterflyImg = "/assets/butterfly-gold.webp";
+const butterflyLargeImg = "/assets/accessory-butterfly-large.webp";
 const noteImg = "/assets/accessory-note.webp";
+const noteImgEs = "/assets/accessory-note-es.webp";
 const crownSilverImg = "/assets/crown-silver.webp";
 const crownGoldImg = "/assets/crown-gold.webp";
 const ribbonImg = "/assets/ribbon.webp";
@@ -42,6 +45,7 @@ const variantsByHandleCache = new Map<string, ShopifyHandleVariant[]>();
  */
 const CartItemUpsells = ({ item, language = "en" }: Props) => {
   const updateItem = useCartStore((s) => s.updateItem);
+  const preview = useAccessoryPreview();
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState(item.accessoryText || "");
   const [upgradeClicked, setUpgradeClicked] = useState(false);
@@ -239,6 +243,27 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
     upgraded: language === "es" ? "Tamaño actualizado" : "Size upgraded",
   };
 
+  // Fotos grandes: las mismas que en la página del ramo.
+  const noteSrc = language === "es" ? noteImgEs : noteImg;
+  const photos = {
+    glitter: { src: glitterRoseImg, label: labels.glitter },
+    note: { src: noteSrc, label: labels.notes, zoom: 1.7, origin: "50% 32%" },
+    butterflies: { src: butterflyLargeImg, label: labels.butterflies },
+    crown: { src: crownGoldImg, label: labels.crown },
+    silver: { src: crownSilverImg, label: `${labels.crown} · ${labels.crownSilver}` },
+    gold: { src: crownGoldImg, label: `${labels.crown} · ${labels.crownGold}` },
+    ribbon: { src: ribbonImg, label: labels.ribbon },
+  } satisfies Record<string, AccessoryPhoto>;
+  // Al tocar, el botón desaparece: con cursor hay que quitar la foto a mano.
+  const withPhoto = (photo: AccessoryPhoto, action: () => void) => ({
+    ...preview.hover(photo),
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
+      preview.hide();
+      preview.tap(e.currentTarget, photo);
+      action();
+    },
+  });
+
   const handleAddGlitter = () => {
     updateItem(item.id, {
       glitter: true,
@@ -248,10 +273,10 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
     toast.success(`${labels.glitter} — ${labels.added}`);
   };
 
-  const handleAddButterfly = () => {
+  const handleAddButterfly = async () => {
     const currentAddons = item.addons ?? [];
     if (currentAddons.some((a) => a.toLowerCase().includes("butterfl"))) return;
-    const cost = butterflyPrice ?? 0;
+    const cost = butterflyPrice ?? (await getButterflyPrice())?.amount ?? 0;
     updateItem(item.id, {
       addons: [...currentAddons, "Butterflies"],
       price: parseFloat((item.price + cost).toFixed(2)),
@@ -260,11 +285,11 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
     toast.success(`${labels.butterflies} — ${labels.added}`);
   };
 
-  const handleSaveNote = () => {
+  const handleSaveNote = async () => {
     const trimmed = noteText.trim();
     if (!trimmed) return;
     const wasAlreadyNote = item.accessory === "note";
-    const cost = wasAlreadyNote ? 0 : (notePrice ?? 0);
+    const cost = wasAlreadyNote ? 0 : (notePrice ?? (await getNotePrice())?.amount ?? 0);
     updateItem(item.id, {
       accessory: "note",
       accessoryText: trimmed,
@@ -390,7 +415,8 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
   };
 
   return (
-    <div className="mt-3 rounded-lg border border-dashed border-primary/40 bg-primary/5 p-2">
+    <div data-accessories className="mt-3 rounded-lg border border-dashed border-primary/40 bg-primary/5 p-2">
+      <AccessoryPreview shown={preview.shown} />
       <p className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-body font-semibold text-primary mb-2 uppercase tracking-wider">
         <span>+ {labels.title}</span>
         <span className="flex-shrink-0 normal-case tracking-normal text-muted-foreground">
@@ -429,7 +455,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
         {canShowGlitter && (
           <button
             type="button"
-            onClick={handleAddGlitter}
+            {...withPhoto(photos.glitter, handleAddGlitter)}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-md bg-card border border-primary/30 hover:border-primary hover:bg-primary/10 transition-colors text-left"
           >
             <img src={glitterRoseImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain flex-shrink-0" />
@@ -442,10 +468,10 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
         {canShowNote && !noteOpen && (
           <button
             type="button"
-            onClick={() => setNoteOpen(true)}
+            {...withPhoto(photos.note, () => setNoteOpen(true))}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-md bg-card border border-primary/30 hover:border-primary hover:bg-primary/10 transition-colors text-left"
           >
-            <img src={noteImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain rounded flex-shrink-0" />
+            <img src={noteSrc} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain rounded flex-shrink-0" />
             <span className="flex-1 text-xs sm:text-sm font-body text-foreground">{labels.notes}</span>
             {notePrice !== null && (
               <span className="text-xs sm:text-sm font-body font-semibold text-primary">
@@ -488,7 +514,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
         {canShowButterfly && (
           <button
             type="button"
-            onClick={handleAddButterfly}
+            {...withPhoto(photos.butterflies, handleAddButterfly)}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-md bg-card border border-primary/30 hover:border-primary hover:bg-primary/10 transition-colors text-left"
           >
             <img src={butterflyImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain flex-shrink-0" />
@@ -505,7 +531,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
         {canShowCrown && !crownOpen && (
           <button
             type="button"
-            onClick={() => setCrownOpen(true)}
+            {...withPhoto(photos.crown, () => setCrownOpen(true))}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-md bg-card border border-primary/30 hover:border-primary hover:bg-primary/10 transition-colors text-left"
           >
             <img src={crownGoldImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain flex-shrink-0" />
@@ -525,7 +551,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
                 <button
                   key={size}
                   type="button"
-                  onClick={() => handleAddCrown(size)}
+                  {...withPhoto(photos[size], () => handleAddCrown(size))}
                   className="flex-1 flex flex-col items-center gap-1 p-2 rounded-md border border-border hover:border-primary hover:bg-primary/10 transition-colors"
                 >
                   <img
@@ -554,7 +580,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
         {canShowRibbon && !ribbonOpen && (
           <button
             type="button"
-            onClick={() => setRibbonOpen(true)}
+            {...withPhoto(photos.ribbon, () => setRibbonOpen(true))}
             className="w-full flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-md bg-card border border-primary/30 hover:border-primary hover:bg-primary/10 transition-colors text-left"
           >
             <img src={ribbonImg} alt="" className="w-7 h-7 sm:w-10 sm:h-10 object-contain flex-shrink-0" />

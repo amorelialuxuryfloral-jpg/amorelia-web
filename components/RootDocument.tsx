@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
+import ImageRetry from "@/components/ImageRetry";
 import CartDrawer from "@/components/CartDrawer";
 import MobileOrbitalNav from "@/components/MobileOrbitalNav";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -187,6 +188,7 @@ export default function RootDocument({
         <WhatsAppButton language={language} />
         <CookieBanner language={language} />
         <CartDrawer language={language} />
+        <ImageRetry />
         <Toaster position="bottom-right" />
 
         {/* Client-side navigation tracking (GA4 page_view + Meta PageView with
