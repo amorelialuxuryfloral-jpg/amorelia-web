@@ -301,7 +301,7 @@ const CheckoutClient = ({ language = "en" }: { language?: Language }) => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="pt-24 lg:pt-36 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
             <p className="text-gold font-body text-sm tracking-[0.3em] uppercase mb-2">{t("checkout.checkout")}</p>

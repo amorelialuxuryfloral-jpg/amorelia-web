@@ -134,7 +134,7 @@ export default async function FuneralFlowersView({ language }: { language: Langu
           breadcrumbs,
         ]}
       />
-      <div className="pt-24 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs
             items={[{ label: isEs ? "Inicio" : "Home", to: isEs ? "/es" : "/" }, { label: breadcrumbLabel }]}
@@ -253,7 +253,7 @@ export default async function FuneralFlowersView({ language }: { language: Langu
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-1 bg-cream/60 hover:bg-cream border border-border rounded-full px-4 py-2 font-body text-sm text-primary"
+                    className="inline-flex items-center gap-1 bg-sage hover:bg-primary hover:text-primary-foreground border border-sage-border rounded-full px-4 py-2 font-body text-sm text-primary"
                   >
                     {link.label}
                   </Link>

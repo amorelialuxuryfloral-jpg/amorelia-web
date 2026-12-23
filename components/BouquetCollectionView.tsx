@@ -232,7 +232,7 @@ const BouquetCollectionView = async ({
           heading,
         ),
       ]} />
-      <div className="pt-24 lg:pt-36 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={crumbItems} />
 
@@ -299,8 +299,8 @@ const BouquetCollectionView = async ({
                   href="/bouquets/bicolor"
                   className={`whitespace-nowrap flex-shrink-0 px-3 md:px-4 py-1.5 rounded-full font-body text-xs md:text-sm transition-all ${
                     !colorColl && filter === "bicolor"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "bg-muted text-muted-foreground hover:bg-accent"
+                      ? "bg-primary text-primary-foreground border border-primary shadow-sm"
+                      : "bg-sage text-primary border border-sage-border hover:bg-primary hover:text-primary-foreground"
                   }`}
                 >
                   {t("nav.bicolorBouquets")}
@@ -331,8 +331,8 @@ const BouquetCollectionView = async ({
                     href={COLLECTION_PATHS[key]}
                     className={`px-3 md:px-5 py-1.5 md:py-2 rounded-full font-body text-xs md:text-sm transition-all inline-flex items-center gap-1 md:gap-1.5 ${
                       !colorColl && filter === key
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "bg-muted text-muted-foreground hover:bg-accent"
+                        ? "bg-primary text-primary-foreground border border-primary shadow-sm"
+                        : "bg-sage text-primary border border-sage-border hover:bg-primary hover:text-primary-foreground"
                     }`}
                   >
                     {label}

@@ -52,7 +52,7 @@ export default function DeliveryView({ language }: { language: Language }) {
           serviceSchema(),
         ]}
       />
-      <div className="pt-24 lg:pt-36 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs items={[{ label: t("nav.home"), to: l("/") }, { label: t("nav.delivery") }]} />
           <h1 className="font-title-retro text-4xl md:text-5xl text-primary text-center mb-4">
@@ -147,14 +147,14 @@ export default function DeliveryView({ language }: { language: Language }) {
               {BARRIO_LINKS.map((b) => (
                 <span
                   key={b.slug}
-                  className="px-4 py-2 rounded-full bg-muted text-muted-foreground font-body text-xs md:text-sm"
+                  className="px-4 py-2 rounded-full bg-sage border border-sage-border text-primary font-body text-xs md:text-sm"
                 >
                   {b.label.replace(/^Flower Delivery /, "")}
                 </span>
               ))}
               <Link
                 href={isEs ? "/es" : "/"}
-                className="px-4 py-2 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground font-body text-xs md:text-sm font-semibold transition-all"
+                className="px-4 py-2 rounded-full bg-sage border border-sage-border text-primary hover:bg-primary hover:text-primary-foreground font-body text-xs md:text-sm font-semibold transition-all"
               >
                 {isEs ? "Floristería en Miami" : "Flower Shop in Miami"}
               </Link>

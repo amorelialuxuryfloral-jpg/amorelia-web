@@ -42,7 +42,7 @@ const ProductGuaranteeBadges = ({ language = "en" }: { language?: Language }) =>
             key={title}
             className="flex flex-col items-center text-center px-2 py-5 rounded-xl border border-border bg-card"
           >
-            <span className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+            <span className="w-11 h-11 rounded-full bg-sage border border-sage-border flex items-center justify-center mb-3">
               <Icon className="w-5 h-5 text-primary" strokeWidth={1.75} />
             </span>
             <p className="font-display text-sm font-semibold text-foreground leading-snug">{title}</p>

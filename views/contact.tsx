@@ -41,7 +41,7 @@ export default function ContactView({ language }: { language: Language }) {
           ]),
         ]}
       />
-      <div className="pt-24 lg:pt-36 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6 max-w-4xl">
           <Breadcrumbs items={[{ label: t("nav.home"), to: l("/") }, { label: t("nav.contact") }]} />
           <h1 className="font-title-retro text-4xl md:text-5xl text-primary text-center mb-10">
@@ -51,7 +51,7 @@ export default function ContactView({ language }: { language: Language }) {
           <div className="grid md:grid-cols-2 gap-10 mb-12">
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-sage border border-sage-border flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -60,7 +60,7 @@ export default function ContactView({ language }: { language: Language }) {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-sage border border-sage-border flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -71,7 +71,7 @@ export default function ContactView({ language }: { language: Language }) {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-sage border border-sage-border flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -82,7 +82,7 @@ export default function ContactView({ language }: { language: Language }) {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-sage border border-sage-border flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5 text-primary" />
                 </div>
                 <div>

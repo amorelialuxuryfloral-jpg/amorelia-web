@@ -219,8 +219,8 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
     <div className="fixed top-0 left-0 right-0 z-[51]">
       <AnnouncementBar language={language} />
     </div>
-    <nav className="fixed top-[30px] left-0 right-0 z-50 bg-background/80 lg:bg-background/95 backdrop-blur-md border-b border-border lg:border-gold/40 lg:shadow-sm">
-      <div className="container mx-auto px-4 md:px-6 py-2 lg:py-4 flex items-center justify-between relative">
+    <nav className="fixed top-9 lg:top-[42px] left-0 right-0 z-50 bg-background/80 lg:bg-background/95 backdrop-blur-md border-b border-border lg:border-gold/40 lg:shadow-sm">
+      <div className="container mx-auto px-4 md:px-6 py-[3px] lg:py-1.5 flex items-center justify-between relative">
         {/* Left group: hamburger (mobile) + logo (desktop). Keeping the logo
             INSIDE this left flex item — instead of as a standalone sibling —
             is what pins it to the left: with justify-between there are then
@@ -236,15 +236,15 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
           <Link href={l("/")} onClick={handleLogoClick} className="hidden lg:flex items-center gap-2">
-            <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami – Premium Handcrafted Bouquets" className="h-16 w-auto" width={111} height={40} />
+            <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami – Premium Handcrafted Bouquets" className="h-[84px] w-auto" width={233} height={84} />
           </Link>
         </div>
 
-        <Link href={l("/")} onClick={handleLogoClick} className="lg:hidden absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami" className="h-9 min-[360px]:h-11 w-auto" width={111} height={40} />
+        <Link href={l("/")} onClick={handleLogoClick} className="lg:hidden flex-1 flex items-center justify-center">
+          <img src="/amorelia-logo.webp" alt="Amorelia Luxury Floral Gifts Miami" className="h-10 min-[360px]:h-[50px] w-auto" width={139} height={50} />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-10 font-body text-[17px] font-semibold tracking-widest uppercase text-primary lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5 font-body text-[17px] xl:text-[20px] font-bold tracking-wider uppercase text-primary lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           {navLinks.map((link) => (
             link.hasDropdown ? (
               <div
@@ -253,8 +253,8 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
                 onMouseEnter={openBouquetDropdown}
                 onMouseLeave={scheduleCloseBouquetDropdown}
               >
-                <Link href={link.to} className="hover:text-gold transition-colors whitespace-nowrap inline-flex items-center gap-1 uppercase">
-                  {link.label} <ChevronDown className="w-4 h-4" />
+                <Link href={link.to} className="rounded-full bg-sage border border-sage-border px-4 xl:px-6 py-2.5 hover:bg-primary hover:text-primary-foreground transition-colors whitespace-nowrap inline-flex items-center gap-1 uppercase">
+                  {link.label} <ChevronDown className="w-5 h-5" />
                 </Link>
                 {/* Mega-menu — ALWAYS in the DOM (real <a> links in the HTML),
                     visibility toggled with CSS only. pt-2 keeps the panel
@@ -293,7 +293,7 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
                 </div>
               </div>
             ) : (
-              <Link key={link.to} href={link.to} className="hover:text-gold transition-colors whitespace-nowrap uppercase">
+              <Link key={link.to} href={link.to} className="rounded-full bg-sage border border-sage-border px-4 xl:px-6 py-2.5 hover:bg-primary hover:text-primary-foreground transition-colors whitespace-nowrap uppercase">
                 {link.label}
               </Link>
             )

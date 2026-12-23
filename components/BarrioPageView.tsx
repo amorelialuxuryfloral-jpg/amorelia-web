@@ -157,7 +157,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
           ]),
         ]}
       />
-      <div className="pt-24 md:pt-36 pb-16">
+      <div className="pt-28 md:pt-40 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: t.home, to: isEs ? "/es" : "/" }, { label: page.name }]} />
           <div className="max-w-3xl mx-auto">
@@ -292,7 +292,7 @@ export default async function BarrioPageView({ page, language }: { page: BarrioP
                     <li key={b.slug}>
                       <Link
                         href={pathFor(b, language)}
-                        className="inline-flex items-center bg-muted hover:bg-accent hover:text-accent-foreground rounded-full px-4 py-2 font-body text-sm text-primary transition-all"
+                        className="inline-flex items-center bg-sage border border-sage-border hover:bg-primary hover:text-primary-foreground rounded-full px-4 py-2 font-body text-sm text-primary transition-all"
                       >
                         {b.name}
                       </Link>

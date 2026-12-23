@@ -183,26 +183,24 @@ export default async function HomeView({ language }: { language: Language }) {
       {/* Shipping Options Bar */}
       <section className="py-5 md:py-6 bg-cream border-y border-primary/10">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-center gap-3 md:gap-12 flex-wrap md:flex-nowrap">
-            <div className="flex items-center gap-1.5 md:gap-2">
-              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <div className="flex items-center justify-center gap-2.5 md:gap-6 flex-wrap md:flex-nowrap">
+            <div className="flex items-center gap-1.5 md:gap-2.5 rounded-full bg-sage border border-sage-border pl-1.5 pr-3.5 md:pl-2 md:pr-5 py-1.5">
+              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-white/70 flex items-center justify-center shrink-0">
                 <Store className="w-3 h-3 md:w-4 md:h-4 text-primary" />
               </div>
-              <span className="font-body text-[9px] md:text-xs tracking-wider text-foreground uppercase whitespace-nowrap">{t("home.storePickup")}</span>
+              <span className="font-body text-[10px] md:text-sm font-semibold tracking-wider text-primary uppercase whitespace-nowrap">{t("home.storePickup")}</span>
             </div>
-            <div className="hidden md:block w-px h-6 bg-primary/15 shrink-0" />
-            <div className="flex items-center gap-1.5 md:gap-2">
-              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-1.5 md:gap-2.5 rounded-full bg-sage border border-sage-border pl-1.5 pr-3.5 md:pl-2 md:pr-5 py-1.5">
+              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-white/70 flex items-center justify-center shrink-0">
                 <Truck className="w-3 h-3 md:w-4 md:h-4 text-primary" />
               </div>
-              <span className="font-body text-[9px] md:text-xs tracking-wider text-foreground uppercase whitespace-nowrap">{t("home.homeDelivery")}</span>
+              <span className="font-body text-[10px] md:text-sm font-semibold tracking-wider text-primary uppercase whitespace-nowrap">{t("home.homeDelivery")}</span>
             </div>
-            <div className="hidden md:block w-px h-6 bg-primary/15 shrink-0" />
-            <div className="flex items-center gap-1.5 md:gap-2">
-              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-1.5 md:gap-2.5 rounded-full bg-sage border border-sage-border pl-1.5 pr-3.5 md:pl-2 md:pr-5 py-1.5">
+              <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-white/70 flex items-center justify-center shrink-0">
                 <Plane className="w-3 h-3 md:w-4 md:h-4 text-primary" />
               </div>
-              <span className="font-body text-[9px] md:text-xs tracking-wider text-foreground uppercase flex flex-wrap items-center justify-center gap-1">
+              <span className="font-body text-[10px] md:text-sm font-semibold tracking-wider text-primary uppercase flex flex-wrap items-center justify-center gap-1">
                 {t("home.nationwideShipping")}
                 <span className="normal-case tracking-normal text-muted-foreground">·</span>
                 <span className="inline-flex items-center gap-1 normal-case tracking-normal text-muted-foreground">
@@ -389,8 +387,8 @@ export default async function HomeView({ language }: { language: Language }) {
               { Icon: Heart, title: t("home.whyUs.value4Title"), desc: t("home.whyUs.value4Desc") },
             ].map(({ Icon, title, desc }) => (
               <div key={title} className="flex flex-col items-center text-center px-2 md:px-4">
-                <span className="flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#FAF6EC] border border-gold/60 mb-4">
-                  <Icon className="h-6 w-6 md:h-7 md:w-7 text-gold" strokeWidth={1.5} />
+                <span className="flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-sage border border-sage-border mb-4">
+                  <Icon className="h-6 w-6 md:h-7 md:w-7 text-primary" strokeWidth={1.5} />
                 </span>
                 <h3 className="font-body text-[11px] md:text-sm font-semibold text-primary uppercase tracking-[0.18em] leading-snug mb-3">{title}</h3>
                 <p className="text-muted-foreground font-body text-xs md:text-sm leading-relaxed">{desc}</p>
@@ -458,7 +456,7 @@ export default async function HomeView({ language }: { language: Language }) {
               <Link
                 key={n.href}
                 href={n.href}
-                className="flex items-center justify-center text-center leading-tight min-h-[52px] md:min-h-0 px-3 md:px-5 py-2.5 md:py-3 rounded-full text-[13px] md:text-base bg-[#F3E7C9] text-primary font-body font-semibold border border-gold/50 hover:bg-gold hover:text-white transition-all"
+                className="flex items-center justify-center text-center leading-tight min-h-[52px] md:min-h-0 px-3 md:px-5 py-2.5 md:py-3 rounded-full text-[13px] md:text-base bg-sage text-primary font-body font-semibold border border-sage-border hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 {n.label}
               </Link>

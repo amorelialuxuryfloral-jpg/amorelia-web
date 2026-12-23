@@ -56,7 +56,7 @@ export default async function BlogIndexView({ language }: { language: Language }
           ]),
         ]}
       />
-      <div className="pt-24 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: t("nav.home"), to: l("/") }, { label: t("nav.blog") }]} />
 

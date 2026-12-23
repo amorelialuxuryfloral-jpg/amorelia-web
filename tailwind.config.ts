@@ -75,6 +75,10 @@ export default {
           foreground: "hsl(var(--wine-foreground))",
         },
         cream: "hsl(var(--cream))",
+        sage: {
+          DEFAULT: "hsl(var(--sage))",
+          border: "hsl(var(--sage-border))",
+        },
         rose: "hsl(var(--rose))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

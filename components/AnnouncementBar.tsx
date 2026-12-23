@@ -59,14 +59,14 @@ const AnnouncementBar = ({ language = "en" }: { language?: Language }) => {
   const [lead, cta] = message.split(" - ");
 
   return (
-    // Same 30px height on every screen (the fixed navbar sits at top-[30px]):
-    // on desktop the text is larger/bolder with a fixed line-height, and the
-    // call to action after " - " is highlighted in brand gold.
-    <div className="bg-primary text-primary-foreground text-center py-1.5 font-body text-[11px] md:text-xs lg:text-[15px] lg:leading-4 lg:font-semibold tracking-wider lg:tracking-[0.12em]">
+    // Fixed height: 36px on phones, 42px on desktop. The fixed navbar sits at
+    // exactly that offset (Navbar.tsx) — change both together. The phone text
+    // scales with the screen so the longest message always fits in one line.
+    <div className="bg-primary text-primary-foreground h-9 lg:h-[42px] px-2 flex items-center justify-center font-body font-bold whitespace-nowrap text-[clamp(10px,3.15vw,14px)] lg:text-[18px] leading-none tracking-normal sm:tracking-wider lg:tracking-[0.1em]">
       {cta ? (
-        <>
-          {lead} - <span className="lg:text-[#E6C675]">{cta}</span>
-        </>
+        <span>
+          {lead} - <span className="text-[#E6C675]">{cta}</span>
+        </span>
       ) : (
         message
       )}

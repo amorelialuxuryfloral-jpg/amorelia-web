@@ -111,7 +111,7 @@ const LandingPageView = ({ page }: Props) => {
           ]),
         ]}
       />
-      <div className="pt-24 pb-16">
+      <div className="pt-28 lg:pt-40 pb-16">
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: breadcrumbLabel }]} />
           <div className="max-w-3xl mx-auto">
@@ -229,7 +229,7 @@ const LandingPageView = ({ page }: Props) => {
                   <li key={link.slug}>
                     <Link
                       href={internalHref(link.slug)}
-                      className="inline-flex items-center gap-1 bg-cream/60 hover:bg-cream border border-border rounded-full px-4 py-2 font-body text-sm text-primary"
+                      className="inline-flex items-center gap-1 bg-sage hover:bg-primary hover:text-primary-foreground border border-sage-border rounded-full px-4 py-2 font-body text-sm text-primary"
                     >
                       {link.label}
                     </Link>
