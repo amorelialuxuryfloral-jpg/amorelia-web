@@ -1,4 +1,5 @@
 import { useCartStore } from "@/stores/cartStore";
+import { findExactFees } from "@/lib/exactFees";
 import {
   DELIVERY_FEE_VARIANT_GID,
   type AccessoryLineItem,
@@ -233,20 +234,30 @@ export async function performApiCheckout(options: ApiCheckoutOptions): Promise<s
   const protectionLines: CartFullLine[] = [];
 
   // 3) Delivery fee line
-  const deliveryLines: CartFullLine[] = [];
-  if (options.deliveryMethod === "delivery" && options.deliveryCost > 0) {
-    deliveryLines.push({
-      merchandiseId: DELIVERY_FEE_VARIANT_GID,
-      quantity: Math.round(options.deliveryCost * 10),
-    });
-  }
+  const deliveryUnits =
+    options.deliveryMethod === "delivery" && options.deliveryCost > 0 ? Math.round(options.deliveryCost * 10) : 0;
 
   // 4) Service fee (4.5% of subtotal + delivery)
   const serviceFeePrice = options.serviceFeeBase * 0.045;
   const serviceFeeQty = Math.round(serviceFeePrice / 0.10);
+
+  // Precio exacto en 1 unidad; si no existe, unidades de $0.10 (mismo total).
+  const exact = await findExactFees(deliveryUnits, serviceFeeQty);
+  const deliveryLines: CartFullLine[] =
+    deliveryUnits > 0
+      ? [
+          exact.deliveryId
+            ? { merchandiseId: exact.deliveryId, quantity: 1 }
+            : { merchandiseId: DELIVERY_FEE_VARIANT_GID, quantity: deliveryUnits },
+        ]
+      : [];
   const serviceLines: CartFullLine[] =
     serviceFeeQty > 0
-      ? [{ merchandiseId: SERVICE_FEE_VARIANT_GID, quantity: serviceFeeQty }]
+      ? [
+          exact.serviceId
+            ? { merchandiseId: exact.serviceId, quantity: 1 }
+            : { merchandiseId: SERVICE_FEE_VARIANT_GID, quantity: serviceFeeQty },
+        ]
       : [];
 
   // Consolidate duplicate variant ids (sum quantities)
