@@ -20,7 +20,7 @@ const noteImg = "/assets/accessory-note.webp";
 const noteImgEs = "/assets/accessory-note-es.webp";
 const crownSilverImg = "/assets/crown-silver.webp";
 const crownGoldImg = "/assets/crown-gold.webp";
-const ribbonImg = "/assets/ribbon.webp";
+const ribbonImg = "/assets/accessory-ribbon.webp";
 
 interface Props {
   item: CartItem;
