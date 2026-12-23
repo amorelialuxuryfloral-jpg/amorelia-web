@@ -1,5 +1,6 @@
 "use client";
 
+import { groupDeliveryTrips, totalDeliveryCost } from "@/lib/deliveryTrips";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
@@ -67,11 +68,9 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
   const deliveryItems = items.filter((i) => i.deliveryMethod === "delivery" && i.deliveryAddress && i.deliveryAddress !== "Store pickup");
   const deliveryItem = deliveryItems[0];
   const checkoutDeliveryMethod: "pickup" | "delivery" = deliveryItem ? "delivery" : "pickup";
-  // Multiple bouquets to multiple addresses = one delivery fee PER address
-  // (sum them all — not just the first). Each item's own delivery cost.
-  const deliveryCost = parseFloat(
-    deliveryItems.reduce((s, i) => s + (i.deliveryCost || 0), 0).toFixed(2),
-  );
+  // One delivery fee per TRIP (same address + day + hour), not per bouquet.
+  const deliveryTrips = groupDeliveryTrips(deliveryItems);
+  const deliveryCost = totalDeliveryCost(deliveryItems);
   const extrasTotal = parseFloat((deliveryCost + (shippingProtectionEnabled ? shippingProtectionAmount : 0)).toFixed(2));
   const displayTotal = parseFloat((itemsSubtotal + extrasTotal).toFixed(2));
   // ── Display-only breakdown (the checkout math above/below is UNTOUCHED) ──
@@ -202,6 +201,7 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
         }`,
       );
 
+      const severalTrips = deliveryTrips.length > 1;
       if (deliveryDate) {
         const dateObj = /^\d{4}-\d{2}-\d{2}$/.test(deliveryDate)
           ? new Date(deliveryDate + "T00:00:00")
@@ -209,15 +209,15 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
         const formattedDate = !isNaN(dateObj.getTime())
           ? format(dateObj, "PPP", { locale: enUS })
           : deliveryDate;
-        noteLines.push(`- 📅 Fecha: ${formattedDate}`);
+        if (!severalTrips) noteLines.push(`- 📅 Fecha: ${formattedDate}`);
       }
-      if (deliveryHour && !isFedex) noteLines.push(`- ⏰ Hora: ${deliveryHour}`);
-      // Single delivery address → show it once up top. Multiple addresses →
-      // each one is printed under its own product below (see the loop).
-      if (checkoutDeliveryMethod === "delivery" && deliveryItems.length === 1 && deliveryItem) {
+      if (deliveryHour && !isFedex && !severalTrips) noteLines.push(`- ⏰ Hora: ${deliveryHour}`);
+      // One trip → address, date and hour once up top. Several trips → each
+      // product prints its own below (see the loop).
+      if (checkoutDeliveryMethod === "delivery" && !severalTrips && deliveryItem) {
         noteLines.push(`- 📍 Dirección: ${deliveryItem.deliveryAddress}`);
-      } else if (checkoutDeliveryMethod === "delivery" && deliveryItems.length > 1) {
-        noteLines.push(`- 📍 ${deliveryItems.length} entregas a distintas direcciones (ver cada producto)`);
+      } else if (severalTrips) {
+        noteLines.push(`- 📍 ${deliveryTrips.length} entregas distintas (ver cada producto)`);
       }
 
       for (let idx = 0; idx < items.length; idx++) {
@@ -225,15 +225,18 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
         noteLines.push("");
         noteLines.push(`DATOS DEL PRODUCTO ${idx + 1}`);
         noteLines.push(`- 🌹 Producto: ${item.productName || item.bouquetType}`);
-        // Multi-address orders: print THIS product's own delivery address + fee.
-        if (
-          deliveryItems.length > 1 &&
-          item.deliveryMethod === "delivery" &&
-          item.deliveryAddress &&
-          item.deliveryAddress !== "Store pickup"
-        ) {
-          noteLines.push(`- 📍 Dirección de entrega: ${item.deliveryAddress}`);
-          if (item.deliveryCost) noteLines.push(`- 🚚 Envío: $${item.deliveryCost.toFixed(2)}`);
+        // Several trips: print THIS product's own address, date, hour and fee.
+        const tripIdx = severalTrips ? deliveryTrips.findIndex((t) => t.items.some((i) => i.id === item.id)) : -1;
+        if (tripIdx >= 0) {
+          const trip = deliveryTrips[tripIdx];
+          noteLines.push(`- 📍 Entrega ${tripIdx + 1}: ${item.deliveryAddress}`);
+          if (item.deliveryDate) {
+            const d = new Date(item.deliveryDate + "T00:00:00");
+            noteLines.push(`- 📅 Fecha: ${isNaN(d.getTime()) ? item.deliveryDate : format(d, "PPP", { locale: enUS })}`);
+          }
+          if (item.deliveryHour && !item.fedexServiceCode) noteLines.push(`- ⏰ Hora: ${item.deliveryHour}`);
+          if (trip.items[0].id !== item.id) noteLines.push(`- 🚚 Envío: incluido en la entrega ${tripIdx + 1}`);
+          else if (trip.cost) noteLines.push(`- 🚚 Envío: $${trip.cost.toFixed(2)}`);
         }
         if ((item.quantity || 1) > 1) {
           noteLines.push(`- 🔢 Cantidad: ${item.quantity}`);
