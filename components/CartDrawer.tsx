@@ -10,7 +10,7 @@ import { X, Trash2, Loader2, Plus, Minus, ShoppingCart } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import BrandLogo from "@/components/BrandLogo";
 import { getTranslator, localizePath, type Language } from "@/i18n";
-import { performApiCheckout } from "@/lib/checkout";
+import { performApiCheckout, serviceFeeUnits } from "@/lib/checkout";
 import { isSlotStillValid, slotExpiredMessage } from "@/lib/holidayHours";
 import { buildAccessoryLineItems, BUTTERFLIES_VARIANT_ID } from "@/lib/accessoryVariants";
 import { getPaperForCartItem } from "@/lib/paperHelper";
@@ -90,6 +90,10 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
   const protectionDisplayTotal = shippingProtectionEnabled ? shippingProtectionAmount : 0;
   const showDeliveryLine = checkoutDeliveryMethod === "delivery";
   const isRoomDecorDelivery = deliveryItem?.bouquetType === "room-decor";
+  // While the delivery is unresolved (FedEx pending) the fee can't be known yet.
+  const deliveryPending = showDeliveryLine && deliveryCost <= 0 && !isRoomDecorDelivery;
+  const serviceFee = deliveryPending ? 0 : serviceFeeUnits(itemsSubtotal + extrasTotal) / 10;
+  const showOneDeliveryNote = showDeliveryLine && !items.some((i) => i.fedexServiceCode) && !deliveryPending;
 
   // FedEx safety net: if a delivery item has an address >87 mi but no FedEx
   // service selected, block "Continue to Safe Checkout" and show a warning.
@@ -545,21 +549,38 @@ const CartDrawer = ({ language = "en" }: { language?: Language }) => {
                   </span>
                 </div>
               )}
+              {serviceFee > 0 && (
+                <div className="flex items-center justify-between -mt-1">
+                  <span className="font-body text-sm text-muted-foreground">
+                    {language === "es" ? "Tarifa de servicio" : "Service fee"}
+                  </span>
+                  <span className="font-body text-sm font-semibold text-foreground">
+                    ${serviceFee.toFixed(2)}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between pt-2 border-t border-border">
                 <span className="font-body text-sm font-semibold text-foreground">
                   {t("floatingCart.total")}
                 </span>
                 <span className="font-display text-xl font-bold text-foreground">
-                  ${displayTotal.toFixed(2)}
+                  ${(displayTotal + serviceFee).toFixed(2)}
                 </span>
               </div>
             </div>
-            {/* Fees/taxes disclaimer — service fee (4.5%) + estimated taxes are
-                added on the Shopify checkout, not in this local breakdown. */}
+            {/* Taxes are added on the Shopify checkout; the service fee is shown above. */}
             <p className="font-body text-[11px] leading-snug text-muted-foreground text-center -mt-1">
-              {language === "es"
-                ? "La tarifa de servicio y los impuestos se calculan en el pago."
-                : "Service fee and taxes are calculated at checkout."}
+              {showOneDeliveryNote &&
+                (language === "es"
+                  ? "El envío se cobra una sola vez si tus ramos van juntos: misma dirección, día y hora. "
+                  : "Delivery is charged once when your bouquets go together: same address, day and time. ")}
+              {deliveryPending
+                ? language === "es"
+                  ? "La tarifa de servicio y los impuestos se calculan en el pago."
+                  : "Service fee and taxes are calculated at checkout."
+                : language === "es"
+                  ? "Los impuestos se calculan en el pago."
+                  : "Taxes are calculated at checkout."}
             </p>
             {/* Shipping Protection eliminado (Amorelia no lo tiene). */}
             {fedexBlockingItem && (

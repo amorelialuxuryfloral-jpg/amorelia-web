@@ -26,6 +26,11 @@ const DELIVERY_FEE_VARIANT_NUMERIC_ID = "48213595652314";
 const SERVICE_FEE_VARIANT_NUMERIC_ID = "48213596274906";
 const SERVICE_FEE_VARIANT_GID = `gid://shopify/ProductVariant/${SERVICE_FEE_VARIANT_NUMERIC_ID}`;
 
+/** Service fee (4.5%) in $0.10 units. The cart shows it and the checkout charges it: same formula. */
+export function serviceFeeUnits(base: number): number {
+  return Math.round((base * 0.045) / 0.10);
+}
+
 const SHOPIFY_CART_BASE_URL = "https://checkout.amorelialuxuryfloral.com/cart";
 
 type CheckoutDeliveryOptions = {
@@ -238,8 +243,7 @@ export async function performApiCheckout(options: ApiCheckoutOptions): Promise<s
     options.deliveryMethod === "delivery" && options.deliveryCost > 0 ? Math.round(options.deliveryCost * 10) : 0;
 
   // 4) Service fee (4.5% of subtotal + delivery)
-  const serviceFeePrice = options.serviceFeeBase * 0.045;
-  const serviceFeeQty = Math.round(serviceFeePrice / 0.10);
+  const serviceFeeQty = serviceFeeUnits(options.serviceFeeBase);
 
   // Precio exacto en 1 unidad; si no existe, unidades de $0.10 (mismo total).
   const exact = await findExactFees(deliveryUnits, serviceFeeQty);
