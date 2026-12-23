@@ -336,7 +336,13 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
     // Recompute glitter cost if the item already has glitter, since glitter
     // price scales with roses count.
     const newGlitterCost = item.glitter ? Math.ceil(nextRoses / 25) * 8 : 0;
-    const newPrice = parseFloat((nextVariantPrice + newGlitterCost).toFixed(2));
+    // Los demás extras (oso, globos, nota, mariposas, corona, cinta, letras…)
+    // no dependen del tamaño: se conservan. Antes se perdían del total del
+    // carrito, aunque el pago sí los cobraba.
+    const oldGlitterCost = item.glitter ? glitterCost : 0;
+    const oldBase = item.basePrice ?? currentVariantPrice ?? item.price - oldGlitterCost;
+    const otherExtras = Math.max(0, item.price - oldBase - oldGlitterCost);
+    const newPrice = parseFloat((nextVariantPrice + newGlitterCost + otherExtras).toFixed(2));
     const productDelta = newPrice - item.price;
 
     // FedEx path: recalc shipping with new rose count before committing.
@@ -377,7 +383,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
           shopifyVariantId: nextVariant.id,
           price: newPrice,
           // Keep the drawer's Subtotal/Extras split in sync: the new BASE is
-          // the new variant's price (extras = price - basePrice = glitter).
+          // the new variant's price (extras = price - basePrice).
           basePrice: nextVariantPrice,
           totalPrice: parseFloat((item.totalPrice + productDelta).toFixed(2)),
           deliveryCost: newDeliveryCost,
@@ -406,7 +412,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
       shopifyVariantId: nextVariant.id,
       price: newPrice,
       // Keep the drawer's Subtotal/Extras split in sync: the new BASE is
-      // the new variant's price (extras = price - basePrice = glitter).
+      // the new variant's price (extras = price - basePrice).
       basePrice: nextVariantPrice,
       totalPrice: parseFloat((item.totalPrice + productDelta).toFixed(2)),
     });
