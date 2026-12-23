@@ -241,7 +241,7 @@ const RoomDecorDetailClient = ({ pkg, resolvedDescription, language = "en" }: Pr
         addons,
         accessory: "none",
         accessoryText: "",
-        ribbonText: addRibbon ? ribbonText : "",
+        ribbonText: addRibbon ? ribbonText.trim() : "",
         crownSize: "",
         specialText: "",
         heartColor: "",

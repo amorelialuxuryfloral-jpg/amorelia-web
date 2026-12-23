@@ -427,7 +427,7 @@ const BouquetBuilderClient = ({ language = "en" }: { language?: Language }) => {
   const buildCartItem = () => {
     const addons: string[] = [];
     if (addCrown) addons.push(`Crown Tiara (${crownSize})`);
-    if (addRibbon) addons.push("Ribbon");
+    if (addRibbon && ribbonText.trim()) addons.push("Ribbon");
     if (addGlitter) addons.push("Glitter");
     if (addVase) addons.push(`Vase (${vaseOptions[selectedVaseIdx].label})`);
     if (specialText) addons.push(`${lettersNumbersType === "letters" ? "Letters" : "Numbers"}: ${specialText}`);
@@ -447,7 +447,8 @@ const BouquetBuilderClient = ({ language = "en" }: { language?: Language }) => {
       addons,
       accessory: addNote ? "note" : "none",
       accessoryText: addNote ? accessoryText : "",
-      ribbonText,
+      // Solo si la cinta está elegida: el pago cobra $25 cuando hay texto.
+      ribbonText: addRibbon ? ribbonText.trim() : "",
       crownSize: addCrown ? crownSize : "",
       specialText,
       heartColor: "",

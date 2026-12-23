@@ -55,8 +55,8 @@ export const VASE_VARIANTS: Record<number, string> = {};
 export const CROWN_SILVER_VARIANT_ID = "48213595160794";
 export const CROWN_GOLD_VARIANT_ID = "48213595193562";
 
-// Ribbon — NO existe en Amorelia.
-export const RIBBON_VARIANT_ID = "";
+// Ribbon ($25): producto "Custom Ribbon", creado el 22-dic-2026.
+export const RIBBON_VARIANT_ID = "69553905238234";
 
 // Custom Bouquet — NO existe en Amorelia.
 export const CUSTOM_BOUQUET_VARIANT_ID = "";
