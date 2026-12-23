@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Check, X, ArrowUpCircle, Loader2 } from "lucide-react";
 import { useCartStore, type CartItem } from "@/stores/cartStore";
-import { GLITTER_VARIANTS } from "@/lib/accessoryVariants";
+import { GLITTER_VARIANTS, RIBBON_VARIANT_ID } from "@/lib/accessoryVariants";
 import { crownPrice, ribbonPrice } from "@/lib/productData";
 import { toast } from "sonner";
 import { fetchVariantsByHandle, findVariantByRoses, type ShopifyHandleVariant } from "@/lib/shopifyVariants";
@@ -180,7 +180,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
   const canShowNote = !hasNote;
   const canShowButterfly = !hasButterfly;
   const canShowCrown = !hasCrown;
-  const canShowRibbon = !hasRibbon;
+  const canShowRibbon = !!RIBBON_VARIANT_ID && !hasRibbon;
 
   // Size upgrade: only if we know the sibling variants and there is a next tier
   // with a real variant available.
@@ -215,7 +215,7 @@ const CartItemUpsells = ({ item, language = "en" }: Props) => {
     { exists: true, has: hasNote },
     { exists: true, has: hasButterfly },
     { exists: true, has: hasCrown },
-    { exists: true, has: hasRibbon },
+    { exists: !!RIBBON_VARIANT_ID || hasRibbon, has: hasRibbon },
   ];
   const extrasAvailableCount = extrasCatalog.filter((e) => e.exists).length;
   const extrasAddedCount = extrasCatalog.filter((e) => e.exists && e.has).length;
