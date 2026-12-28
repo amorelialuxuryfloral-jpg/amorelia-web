@@ -13,6 +13,7 @@ import { bouquetProducts } from "@/lib/catalogData";
 import { occasionsByTier } from "@/lib/occasionPagesData";
 import { BARRIO_PAGES } from "@/lib/barrioPages";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
+import GoogleReviewsLive from "@/components/GoogleReviewsLive";
 import GoogleLogo from "@/components/GoogleLogo";
 import HappyCustomersLine from "@/components/HappyCustomersLine";
 import ReviewerAvatar from "@/components/ReviewerAvatar";
@@ -439,6 +440,9 @@ export default async function HomeView({ language }: { language: Language }) {
         </div>
       </section>
       )}
+
+      {/* Live Google reviews (28-dic-2026, Diego); hidden if Google gives no answer. */}
+      <GoogleReviewsLive language={language} />
 
       {/* H2 #7 — Neighborhoods (Dani §1.1: 8 barrios + hub, REAL links) + GBP map.
           ES heading composed from validated fragments ("Envío de Flores" +
