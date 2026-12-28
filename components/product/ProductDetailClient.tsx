@@ -1141,8 +1141,8 @@ const DeliveryCostNote = ({ language }: { language: Language }) => (
       {language === "es" ? "Entrega desde $25, según la dirección." : "Delivery from $25, based on the address."}
     </span>{" "}
     {language === "es"
-      ? "Recogida en tienda gratis. Se suman la tarifa de servicio (4.5%) y los impuestos."
-      : "Free store pickup. Service fee (4.5%) and taxes are added."}
+      ? "Recogida en tienda gratis. Se suman la tarifa de servicio y los impuestos."
+      : "Free store pickup. Service fee and taxes are added."}
   </p>
 );
 
