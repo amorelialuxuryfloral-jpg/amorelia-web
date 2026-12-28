@@ -885,6 +885,7 @@ const ProductDetailClient = ({
           );
         })}
       </div>
+      <DeliveryCostNote language={language} />
     </Section>
   );
 
@@ -1046,6 +1047,7 @@ const ProductDetailClient = ({
               );
             })}
           </div>
+          <DeliveryCostNote language={language} />
         </Section>
 
         {(() => { step = 2; return null; })()}
@@ -1131,6 +1133,18 @@ const Section = ({ title, step, subtitle, children }: { title: string; step: num
     </div>
   );
 };
+
+/** Costs added to the bouquet price, shown before the cart (28-dic-2026, Diego). */
+const DeliveryCostNote = ({ language }: { language: Language }) => (
+  <p className="mt-3 font-body text-xs text-muted-foreground leading-relaxed">
+    <span className="font-semibold text-foreground">
+      {language === "es" ? "Entrega desde $25, según la dirección." : "Delivery from $25, based on the address."}
+    </span>{" "}
+    {language === "es"
+      ? "Recogida en tienda gratis. Se suman la tarifa de servicio (4.5%) y los impuestos."
+      : "Free store pickup. Service fee (4.5%) and taxes are added."}
+  </p>
+);
 
 const PurchaseBlockedNotice = () => (
   <div className="rounded-lg border-2 border-primary/30 bg-primary/5 p-4 space-y-2">

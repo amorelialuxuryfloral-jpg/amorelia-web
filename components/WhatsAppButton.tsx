@@ -95,6 +95,7 @@ const WhatsAppButton = ({ language = "en" }: { language?: Language }) => {
   const [status, setStatus] = useState<Status>("open");
   const [open, setOpen] = useState(false);
   const [bouquetName, setBouquetName] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const segs = pathname.split("/").filter(Boolean);
   const i = segs.indexOf("bouquets");
@@ -105,6 +106,15 @@ const WhatsAppButton = ({ language = "en" }: { language?: Language }) => {
     update();
     const id = window.setInterval(update, 60_000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // Phones: once the visitor scrolls, only the round icon stays, so the pill
+  // never covers sizes, prices or buttons (28-dic-2026, Diego).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 200);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Close the card when the customer moves to another page.
@@ -139,6 +149,8 @@ const WhatsAppButton = ({ language = "en" }: { language?: Language }) => {
   };
 
   const statusText = status === "open" ? tx.statusOpen : status === "monday" ? tx.statusMonday : tx.statusLater;
+
+  const compact = scrolled || isBouquetPage;
 
   // Mobile: above the bottom nav; bouquet pages: above the sticky Order bar.
   const btnPos = isBouquetPage ? "bottom-[84px] md:bottom-[92px]" : "bottom-[76px] md:bottom-6";
@@ -199,7 +211,11 @@ const WhatsAppButton = ({ language = "en" }: { language?: Language }) => {
         aria-expanded={open}
         aria-label={open ? tx.close : tx.open}
         className={`fixed right-4 md:right-6 z-[45] flex items-center rounded-full border-2 border-gold bg-primary text-primary-foreground shadow-[0_6px_16px_rgba(0,0,0,0.28)] transition-transform hover:scale-[1.03] ${btnPos} ${
-          open ? "h-12 w-12 justify-center md:h-14 md:w-14" : "gap-2 py-1.5 pl-1.5 pr-4 md:pr-5"
+          open
+            ? "h-12 w-12 justify-center md:h-14 md:w-14"
+            : compact
+              ? "p-1 md:gap-2 md:py-1.5 md:pl-1.5 md:pr-5"
+              : "gap-2 py-1.5 pl-1.5 pr-4 md:pr-5"
         }`}
       >
         {open ? (
@@ -209,7 +225,7 @@ const WhatsAppButton = ({ language = "en" }: { language?: Language }) => {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E9D9A6]/10 md:h-10 md:w-10">
               <WaIcon className="h-[22px] w-[22px] md:h-6 md:w-6" />
             </span>
-            <span className="whitespace-nowrap font-body text-[13px] font-bold tracking-[0.02em] md:text-sm">{tx.pill}</span>
+            <span className={`whitespace-nowrap font-body text-[13px] font-bold tracking-[0.02em] md:inline md:text-sm ${compact ? "hidden" : ""}`}>{tx.pill}</span>
           </>
         )}
       </button>

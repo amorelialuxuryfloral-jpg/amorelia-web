@@ -3,6 +3,8 @@
 // Origin: Amorelia Luxury Floral Gifts HQ Miami. Box auto-picked by rose count.
 // Hard cutoff: 11:00 AM America/New_York for same-day pickup.
 
+import { isStoreClosedISO } from "@/lib/holidayHours";
+
 const FEDEX_BASE = "https://apis.fedex.com";
 
 const ORIGIN = {
@@ -55,20 +57,33 @@ const SERVICE_MIN_BUSINESS_DAYS: Record<string, number> = {
   GROUND_HOME_DELIVERY: 3,
 };
 
-// Subtract N business days from an ISO date (skipping Sat/Sun).
+// Neither the store nor FedEx works on Sat/Sun or on closed holidays.
+function isBusinessDay(d: Date): boolean {
+  const dow = d.getUTCDay();
+  return dow !== 0 && dow !== 6 && !isStoreClosedISO(d.toISOString().slice(0, 10));
+}
+
+// Flowers are not shipped on a closed day nor the day before one (they would
+// sit in the box). Same rule as the calendar in FedExShippingOptions.tsx.
+function canShipOn(iso: string): boolean {
+  const next = new Date(`${iso}T12:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return !isStoreClosedISO(iso) && !isStoreClosedISO(next.toISOString().slice(0, 10));
+}
+
+// Subtract N business days from an ISO date (skipping Sat/Sun and holidays).
 function subtractBusinessDays(iso: string, n: number): string {
   const d = new Date(`${iso}T12:00:00Z`);
   let left = n;
   while (left > 0) {
     d.setUTCDate(d.getUTCDate() - 1);
-    const dow = d.getUTCDay();
-    if (dow !== 0 && dow !== 6) left--;
+    if (isBusinessDay(d)) left--;
   }
   return d.toISOString().slice(0, 10);
 }
 
 // Earliest allowed ship day = today in Miami (America/New_York), bumped to
-// next weekday if it lands on Sat/Sun. Backend guard; frontend enforces the
+// next day we can ship if it lands on Sat/Sun or a holiday. Backend guard; frontend enforces the
 // 11am cutoff.
 function earliestShipISO(): string {
   const fmt = new Intl.DateTimeFormat("en-CA", {
@@ -79,7 +94,7 @@ function earliestShipISO(): string {
   });
   const iso = fmt.format(new Date());
   const d = new Date(`${iso}T12:00:00Z`);
-  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) {
+  while (!isBusinessDay(d) || !canShipOn(d.toISOString().slice(0, 10))) {
     d.setUTCDate(d.getUTCDate() + 1);
   }
   return d.toISOString().slice(0, 10);
@@ -93,8 +108,7 @@ function businessDaysBetween(startISO: string, endISO: string): number {
   const cur = new Date(start);
   while (cur < end) {
     cur.setUTCDate(cur.getUTCDate() + 1);
-    const day = cur.getUTCDay();
-    if (day !== 0 && day !== 6) count++;
+    if (isBusinessDay(cur)) count++;
   }
   return count;
 }
@@ -255,7 +269,7 @@ export async function POST(req: Request) {
     // Only worth calling if overnightShip is not before the earliest possible
     // ship day.
     let overnightRates: FedExRate[] = [];
-    if (overnightShip >= earliestShip) {
+    if (overnightShip >= earliestShip && canShipOn(overnightShip)) {
       try {
         overnightRates = await fetchRates(overnightShip);
       } catch {
@@ -292,7 +306,7 @@ export async function POST(req: Request) {
         : SERVICE_MIN_BUSINESS_DAYS.GROUND_HOME_DELIVERY;
       if (transitDays < 1) transitDays = SERVICE_MIN_BUSINESS_DAYS.GROUND_HOME_DELIVERY;
       const homeShip = subtractBusinessDays(deliveryDate, transitDays);
-      if (homeShip >= earliestShip) {
+      if (homeShip >= earliestShip && canShipOn(homeShip)) {
         if (homeShip === homeProbeShip) {
           candidates.push({ rate: homeProbe, shipDate: homeShip });
         } else {
