@@ -8,7 +8,7 @@ import { getTranslator, type Language } from "@/i18n";
 import { format, parseISO } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { getMiamiTime } from "@/lib/miamiTime";
-import { isStoreClosedISO } from "@/lib/holidayHours";
+import { isStoreClosedISO, valentineShipFloorISO } from "@/lib/holidayHours";
 import type { StructuredAddress, DeliveryResult } from "@/components/DeliveryCalculator";
 
 /**
@@ -366,6 +366,9 @@ function computeFedexDateAvailability(deliveryDateISO: string): {
       ship.setUTCDate(ship.getUTCDate() + 1);
     } while (cannotShip(ship));
   }
+  // San Valentín: tras el cierre de pedidos, FedEx recoge desde el lunes 15.
+  const floor = valentineShipFloorISO();
+  if (floor && iso(ship) < floor) ship.setTime(Date.parse(`${floor}T00:00:00Z`));
   // Earliest delivery = first ship day + 1.
   const minDelivery = new Date(ship);
   minDelivery.setUTCDate(minDelivery.getUTCDate() + 1);

@@ -4,6 +4,7 @@ import { COLOR_COLLECTIONS } from "@/lib/colorCollections";
 import { bouquetProducts } from "@/lib/catalogData";
 import { BOUQUET_SLUGS, slugForHandle, slugEsForHandle, isZodiacBouquetHandle } from "@/lib/bouquetSlugs";
 import { BARRIO_PAGES } from "@/lib/barrioPages";
+import { VALENTINE_PATH } from "@/lib/valentinePage";
 
 export const revalidate = 3600;
 
@@ -48,6 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((h) => ({ en: `/bouquets/${slugForHandle(h)}`, es: `/bouquets/${slugEsForHandle(h)}` })),
     // Páginas de barrio (entrega por zona, 2026-12-03).
     ...BARRIO_PAGES.map((b) => ({ en: `/${b.slug}`, es: `/${b.slugEs}` })),
+    // San Valentín (2026-12-28).
+    { en: VALENTINE_PATH.en, es: VALENTINE_PATH.es },
     // Informativas.
     { en: "/delivery" },
     { en: "/faq" },

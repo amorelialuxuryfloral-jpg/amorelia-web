@@ -12,6 +12,8 @@ import { COLOR_COLLECTIONS, productsForColor, colorCollectionForProduct } from "
 import { bouquetProducts } from "@/lib/catalogData";
 import { occasionsByTier } from "@/lib/occasionPagesData";
 import { BARRIO_PAGES } from "@/lib/barrioPages";
+import { valentinePhase } from "@/lib/holidayHours";
+import { VALENTINE_COPY, VALENTINE_PATH } from "@/lib/valentinePage";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import GoogleReviewsLive from "@/components/GoogleReviewsLive";
 import GoogleLogo from "@/components/GoogleLogo";
@@ -264,6 +266,19 @@ export default async function HomeView({ language }: { language: Language }) {
           </div>
         </div>
       </section>
+      )}
+
+      {/* San Valentín: acceso solo del 15 de enero al cierre de pedidos. */}
+      {valentinePhase() === "season" && (
+        <section className="py-6 bg-primary/5 border-b border-primary/10">
+          <Link href={l(VALENTINE_PATH[language])} className="container mx-auto px-6 flex flex-col items-center gap-1 text-center group">
+            <span className="font-title-retro text-2xl md:text-3xl text-primary">{VALENTINE_COPY[language].h1}</span>
+            <span className="font-body text-sm md:text-base text-foreground/80">{VALENTINE_COPY[language].notice.season.main}</span>
+            <span className="font-body text-sm text-primary underline underline-offset-4 inline-flex items-center gap-1.5">
+              {isEs ? "Ver ramos" : "See bouquets"} <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+        </section>
       )}
 
       {/* H2 #1 — Same-Day Delivery (highest volume: 90.5k) */}

@@ -81,9 +81,11 @@ const nextConfig: NextConfig = {
       // ES twins of the fused landings (the landings were EN-only canonicals).
       {
         source: "/es/valentines-day-flowers-miami",
-        destination: "/collections/valentines-flowers",
+        destination: "/es/collections/flores-san-valentin",
         permanent: true,
       },
+      { source: "/es/collections/valentines-flowers", destination: "/es/collections/flores-san-valentin", permanent: true },
+      { source: "/collections/flores-san-valentin", destination: "/collections/valentines-flowers", permanent: true },
       {
         source: "/es/mothers-day-bouquets-miami",
         destination: "/es/mothers-day",

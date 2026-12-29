@@ -5,6 +5,7 @@ import PaymentIcons from "@/components/PaymentIcons";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { COLOR_COLLECTIONS } from "@/lib/colorCollections";
 import { GBP_CID_URL } from "@/lib/constants";
+import { VALENTINE_COPY, VALENTINE_PATH } from "@/lib/valentinePage";
 import { getTranslator, localizePath, type Language } from "@/i18n";
 
 /**
@@ -79,6 +80,7 @@ const Footer = ({ language = "en" }: { language?: Language }) => {
               {shopColors.map((c) => (
                 <Link key={c.color} href={colorLink(c.slug, c.slugEs)} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{t(`nav.${c.color}Roses`)}</Link>
               ))}
+              <Link href={l(VALENTINE_PATH[isEs ? "es" : "en"])} className="inline-block py-1 hover:text-gold hover:scale-[1.06] origin-left transition-all duration-200">{VALENTINE_COPY[isEs ? "es" : "en"].short}</Link>
             </div>
           </div>
 

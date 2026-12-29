@@ -5,7 +5,7 @@ import Link from "next/link";
 import { format, isBefore, startOfDay } from "date-fns";
 import { enUS, es as esLocale } from "date-fns/locale";
 import { miamiHourNow, todayInMiami, isTodayInMiami } from "@/lib/miamiTime";
-import { closeHourFor, holidayNotice, isHolidayBlocked, isSlotStillValid, openHourFor, slotExpiredMessage } from "@/lib/holidayHours";
+import { closeHourFor, holidayNotice, isClosedSunday, isHolidayBlocked, isSlotStillValid, openHourFor, slotExpiredMessage } from "@/lib/holidayHours";
 import { invokeFunction } from "@/lib/serverFunctions";
 import { useCartStore } from "@/stores/cartStore";
 import { findVariantByRoses, buildShopifySizeOptions, type ShopifyHandleVariant } from "@/lib/shopifyVariants";
@@ -302,16 +302,16 @@ const ProductDetailClient = ({
   const minMiamiHour = miamiHourNow() + minLeadHours;
   const getAvailableHours = (date: Date | undefined) => {
     if (!date) return [];
-    const day = date.getDay();
-    if (day === 0 || isHolidayBlocked(date, deliveryMethod)) return []; // domingo o festivo
+    if (isClosedSunday(date) || isHolidayBlocked(date, deliveryMethod)) return []; // domingo o festivo
     const closeHour = closeHourFor(date);
     const hours: string[] = [];
-    if (deliveryMethod === "pickup") {
+    const openHour = openHourFor(date, deliveryMethod);
+    if (openHour === 9.5) {
       if (!isTodayInMiami(date) || 9.5 >= minMiamiHour) {
         hours.push("9:30 AM");
       }
     }
-    for (let h = openHourFor(date); h <= closeHour; h++) {
+    for (let h = Math.ceil(openHour); h <= closeHour; h++) {
       if (isTodayInMiami(date) && h < minMiamiHour) continue;
       const ampm = h < 12 ? "AM" : "PM";
       const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
@@ -713,7 +713,7 @@ const ProductDetailClient = ({
     const setCalendarOpen = isMobile ? setMobileCalendarOpen : setDesktopCalendarOpen;
 
     const isDateDisabled = (date: Date): boolean => {
-    if (date.getDay() === 0) return true; // domingo cerrado
+    if (isClosedSunday(date)) return true; // domingo cerrado
       if (isHolidayBlocked(date, deliveryMethod, deliveryMethod === "delivery" && distanceTooFar)) return true;
       const day = startOfDay(date);
       const today = startOfDay(todayInMiami());

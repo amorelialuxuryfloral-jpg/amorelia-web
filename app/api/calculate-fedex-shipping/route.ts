@@ -3,7 +3,7 @@
 // Origin: Amorelia Luxury Floral Gifts HQ Miami. Box auto-picked by rose count.
 // Hard cutoff: 11:00 AM America/New_York for same-day pickup.
 
-import { isStoreClosedISO } from "@/lib/holidayHours";
+import { isStoreClosedISO, valentineShipFloorISO } from "@/lib/holidayHours";
 
 const FEDEX_BASE = "https://apis.fedex.com";
 
@@ -92,7 +92,9 @@ function earliestShipISO(): string {
     month: "2-digit",
     day: "2-digit",
   });
-  const iso = fmt.format(new Date());
+  const today = fmt.format(new Date());
+  const floor = valentineShipFloorISO();
+  const iso = floor && floor > today ? floor : today;
   const d = new Date(`${iso}T12:00:00Z`);
   while (!isBusinessDay(d) || !canShipOn(d.toISOString().slice(0, 10))) {
     d.setUTCDate(d.getUTCDate() + 1);
