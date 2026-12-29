@@ -198,13 +198,19 @@ export function holidayNotice(language: Lang): { main: string; detail: string } 
     : { main: `Orders for ${l.closed} are now closed.`, detail: `The store reopens on ${l.reopen} at 8:00 AM.` };
 }
 
+/** Del 1 de febrero al cierre de pedidos: la barra anuncia San Valentín y enlaza a su página. */
+export const isValentineBar = () => {
+  const today = todayStringInMiami();
+  return today >= VALENTINE.barFrom && today <= VALENTINE.cutoffDay && !isValentineCutoffPassed();
+};
+
 /** Mensaje de la barra superior en víspera y festivo (null = mensaje normal). */
 export function holidayBarMessage(language: Lang): string | null {
   const today = todayStringInMiami();
   if (isValentineCutoffPassed()) {
     return language === "es" ? "Entrega desde el lunes 15 - Pide ahora" : "Delivery from Monday, Feb 15 - Order now";
   }
-  if (today >= VALENTINE.barFrom && today <= VALENTINE.cutoffDay) {
+  if (isValentineBar()) {
     return language === "es"
       ? "San Valentín - Pide antes del jueves 11, 12PM"
       : "Valentine's Day - Order by Thu, Feb 11, 12PM";

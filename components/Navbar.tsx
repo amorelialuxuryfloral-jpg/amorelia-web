@@ -8,6 +8,8 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import { Menu, X, ChevronDown, Search as SearchIcon, ShoppingCart } from "lucide-react";
 import LanguageFlag from "@/components/LanguageFlag";
 import { bouquetProducts } from "@/lib/catalogData";
+import { valentinePhase } from "@/lib/holidayHours";
+import { VALENTINE_COPY, VALENTINE_PATH } from "@/lib/valentinePage";
 import { slugForHandle, slugEsForHandle, h1ForHandle, h1EsForHandle } from "@/lib/bouquetSlugs";
 import { COLOR_COLLECTIONS } from "@/lib/colorCollections";
 import { getTranslator, localizePath, stripLangPrefix, type Language } from "@/i18n";
@@ -94,6 +96,18 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
   const colorLinkTo = (slug: string, slugEs: string) =>
     language === "es" ? `/es/bouquets/${slugEs}` : `/bouquets/${slug}`;
 
+  // San Valentín: en el menú y el buscador hasta el cierre de pedidos. Se decide
+  // ya montado (el HTML estático puede tener días) para no romper la hidratación.
+  const [showValentine, setShowValentine] = useState(true);
+  useEffect(() => {
+    const phase = valentinePhase();
+    setShowValentine(phase === "early" || phase === "season");
+  }, [pathname]);
+  const valentineLink = {
+    to: l(VALENTINE_PATH[language]),
+    label: VALENTINE_COPY[language].short,
+  };
+
   // Mega-menu grouped by intent. URLs are preserved (no SEO/301 changes).
   const bouquetGroups: Array<{
     title: string;
@@ -104,6 +118,7 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
       title: t("nav.byType"),
       titleTo: l("/bouquets"),
       items: [
+        ...(showValentine ? [valentineLink] : []),
         { to: l("/bouquets"), label: t("nav.allColors") },
         { to: l("/bouquets/single-color"), label: t("nav.singleColor") },
         { to: l("/bouquets/mixed-color"), label: t("nav.mixedBouquets") },
@@ -144,6 +159,9 @@ const Navbar = ({ language = "en" }: { language?: Language }) => {
       ],
       priority: 0,
     })),
+    ...(showValentine
+      ? [{ ...valentineLink, keywords: ["valentine", "valentines day", "valentine's day flowers", "san valentín", "flores para san valentín", "14 de febrero", "february 14", "día de los enamorados"], priority: 0 }]
+      : []),
     // Bouquet subcategory collections.
     { label: t("nav.bicolorBouquets"), to: l("/bouquets/bicolor"), keywords: ["bicolor", "two colors", "dos colores"], priority: 0 },
     { label: t("nav.singleColor"), to: l("/bouquets/single-color"), keywords: ["single color", "un color", "un solo color"], priority: 0 },

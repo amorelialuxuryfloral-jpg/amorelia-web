@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getMiamiTime } from "@/lib/miamiTime";
-import { holidayBarMessage } from "@/lib/holidayHours";
+import Link from "next/link";
+import { holidayBarMessage, isValentineBar } from "@/lib/holidayHours";
+import { VALENTINE_PATH } from "@/lib/valentinePage";
 import type { Language } from "@/i18n";
 
 /**
@@ -57,18 +59,25 @@ const AnnouncementBar = ({ language = "en" }: { language?: Language }) => {
   }, [language, mounted]);
 
   const [lead, cta] = message.split(" - ");
+  const text = cta ? (
+    <span>
+      {lead} - <span className="text-[#E6C675]">{cta}</span>
+    </span>
+  ) : (
+    message
+  );
 
   return (
     // Fixed height: 36px on phones, 42px on desktop. The fixed navbar sits at
     // exactly that offset (Navbar.tsx) — change both together. The phone text
     // scales with the screen so the longest message always fits in one line.
     <div className="bg-primary text-primary-foreground h-9 lg:h-[42px] px-2 flex items-center justify-center font-body font-bold whitespace-nowrap text-[clamp(10px,3.15vw,14px)] lg:text-[18px] leading-none tracking-normal sm:tracking-wider lg:tracking-[0.1em]">
-      {cta ? (
-        <span>
-          {lead} - <span className="text-[#E6C675]">{cta}</span>
-        </span>
+      {mounted && isValentineBar() ? (
+        <Link href={`${language === "es" ? "/es" : ""}${VALENTINE_PATH[language]}`} className="w-full h-full flex items-center justify-center">
+          {text}
+        </Link>
       ) : (
-        message
+        text
       )}
     </div>
   );
