@@ -8,16 +8,16 @@ import type { ValentinePhase } from "@/lib/holidayHours";
 
 export const VALENTINE_PATH = { en: "/collections/valentines-flowers", es: "/collections/flores-san-valentin" };
 
-/** Handles reales de Shopify, en el orden en que se muestran. */
-export const VALENTINE_BOUQUETS = [
-  "scarlet-devotion",
-  "timeless-romance",
-  "crimson-and-ivory",
-  "amore-trio",
-  "fuchsia-glow",
-  "blush-petals",
-  "eternal-grace",
-  "regal-romance",
+/** Ramos y frases aprobados por Diego (28-dic-2026). Handles reales de Shopify, en orden. */
+export const VALENTINE_BOUQUETS: { handle: string; en: string; es: string }[] = [
+  { handle: "scarlet-devotion", es: "Para decirlo sin rodeos.", en: "For saying it without holding back." },
+  { handle: "midnight-amour", es: "Para un amor que no sabe hablar bajito.", en: "For a love that was never quiet." },
+  { handle: "timeless-romance", es: "Para los que se casaron y siguen de novios.", en: "For couples who got married and never stopped dating." },
+  { handle: "crimson-and-ivory", es: "Para la pregunta que llevas semanas ensayando.", en: "For the question you've been rehearsing for weeks." },
+  { handle: "noir-romance", es: "Para la cena que llevan meses dejando para después.", en: "For the dinner you two have been putting off for months." },
+  { handle: "rose-harmony", es: "Para quien conoce todos tus defectos y sigue ahí.", en: "For the one who knows all your flaws and stays." },
+  { handle: "amore-trio", es: "Para el primer San Valentín juntos.", en: "For your first Valentine's Day together." },
+  { handle: "eternal-grace", es: "Para quien dice que el rojo es demasiado.", en: "For the one who thinks red is too much." },
 ];
 
 type Faq = { q: string; a: string };
@@ -26,6 +26,8 @@ interface Copy {
   seoDescription: string;
   h1: string;
   short: string;
+  hook: string;
+  hookLine: string;
   intro: string;
   notice: Record<ValentinePhase, { main: string; detail: string }>;
   gridTitle: string;
@@ -47,8 +49,10 @@ export const VALENTINE_COPY: Record<"en" | "es", Copy> = {
       "Valentine's Day flowers in Miami: rose bouquets handmade in our studio, up to 300 roses, with your message on the card. Home delivery or free pickup.",
     h1: "Valentine's Day Flowers in Miami",
     short: "Valentine's Day",
+    hook: "Every love has its bouquet.",
+    hookLine: "Find yours.",
     intro:
-      "The doorbell rings, and there are the roses you picked out for them. Our Valentine's Day bouquets are made by hand in our Miami studio in the colors they love. You choose the size, up to 300 roses, and the words on the card.",
+      "The one that's just beginning. The one that's thirty years in. The kind you shout about and the kind you whisper. For each of them, we make a rose bouquet by hand in Miami.",
     notice: {
       early: {
         main: "Order by Thursday, February 11 at 12 PM",
@@ -68,12 +72,12 @@ export const VALENTINE_COPY: Record<"en" | "es", Copy> = {
       },
     },
     gridTitle: "Valentine's Day rose bouquets",
-    chooseTitle: "Red roses, or their favorite color?",
+    chooseTitle: "How many roses?",
     choose:
-      "Red is the classic, and Scarlet Devotion is nothing but red roses. If you want to say it another way, mix red with light pink or white, or go all in on hot pink. The photos show 75 roses; most bouquets start at 50 and three-color bouquets start at 75.",
-    messageTitle: "What will the card say?",
+      "You choose the size, up to 300 roses. The photos show 75. Most bouquets start at 50, and three-color bouquets start at 75.",
+    messageTitle: "Not sure what to write on the card?",
     message:
-      "It doesn't have to be a poem. A private joke or the date you met is enough. Add a card to your bouquet, write your message when you order, and we will copy it by hand.",
+      "Start with the thing you're usually too shy to say. Add a card to your order, write it your way, and we will copy it by hand.",
     deliveryTitle: "Flower delivery in Miami, or pick them up",
     delivery:
       "We deliver up to 90 miles from our studio. Delivery starts at $25 and the exact price appears when you enter the address. Pickup at 7257 NW 12th St, Miami, is free. The rest of the year, we offer same-day delivery when you order before 3 PM, Monday to Saturday.",
@@ -109,8 +113,10 @@ export const VALENTINE_COPY: Record<"en" | "es", Copy> = {
       "Flores para San Valentín en Miami: ramos de rosas hechos a mano, hasta 300 rosas, con tu mensaje en la tarjeta. Entrega a domicilio o recogida gratis.",
     h1: "Flores para San Valentín en Miami",
     short: "San Valentín",
+    hook: "Cada amor tiene su ramo.",
+    hookLine: "Encuentra el tuyo.",
     intro:
-      "Suena el timbre, abre la puerta y ahí están las rosas que elegiste pensando en esa persona. Hacemos a mano cada ramo de San Valentín en nuestro estudio de Miami en los colores que más le gustan. Tú eliges el tamaño, hasta 300 rosas, y las palabras de la tarjeta.",
+      "El que apenas empieza. El que lleva treinta años. El que se grita y el que se dice bajito. Para cada uno hacemos a mano un ramo de rosas en Miami.",
     notice: {
       early: {
         main: "Pide antes del jueves 11 de febrero a las 12 PM",
@@ -130,12 +136,12 @@ export const VALENTINE_COPY: Record<"en" | "es", Copy> = {
       },
     },
     gridTitle: "Ramos de rosas para San Valentín",
-    chooseTitle: "¿Rosas rojas o su color favorito?",
+    chooseTitle: "¿Cuántas rosas?",
     choose:
-      "El rojo es el clásico, y Scarlet Devotion lleva solo rosas rojas. Si quieres decirlo de otra manera, combina el rojo con rosado claro o blanco, o elige un fucsia lleno de energía. En las fotos ves 75 rosas; la mayoría de los ramos empieza en 50 y los de tres colores, en 75.",
-    messageTitle: "¿Qué va a decir la tarjeta?",
+      "Tú eliges el tamaño, hasta 300 rosas. En las fotos ves 75. La mayoría de los ramos empieza en 50 y los de tres colores, en 75.",
+    messageTitle: "¿No sabes qué escribir en la tarjeta?",
     message:
-      "No hace falta un poema. Basta una broma que solo ustedes entienden o la fecha en que se conocieron. Añade la tarjeta a tu ramo, escribe el mensaje al hacer el pedido y nosotros lo copiamos a mano.",
+      "Empieza por eso que casi nunca le dices porque te da pena. Añade la tarjeta a tu pedido, escríbelo a tu manera y nosotros lo copiamos a mano.",
     deliveryTitle: "Flores a domicilio en Miami o recogida en el estudio",
     delivery:
       "Entregamos hasta a 90 millas de nuestro estudio. La entrega cuesta desde $25 y ves el precio exacto al escribir la dirección. Recoger en 7257 NW 12th St, Miami, es gratis. El resto del año hay entrega el mismo día si pides antes de las 3 p. m., de lunes a sábado.",

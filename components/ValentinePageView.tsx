@@ -36,12 +36,13 @@ export default async function ValentinePageView({ language }: { language: Langua
 
   const products = (
     await Promise.all(
-      VALENTINE_BOUQUETS.map(async (handle) => {
+      VALENTINE_BOUQUETS.map(async ({ handle, ...phrase }) => {
         const live = await fetchProductSummary(handle);
         if (!live?.featuredImage?.url) return null;
         return {
           handle,
           title: live.title,
+          phrase: phrase[language],
           image: shopifyImageWidth(live.featuredImage.url, 600),
           alt: live.featuredImage.altText ?? live.title,
           price: live.minPrice?.amount ? Math.round(Number(live.minPrice.amount)) : null,
@@ -70,8 +71,12 @@ export default async function ValentinePageView({ language }: { language: Langua
         <div className="container mx-auto px-6">
           <Breadcrumbs items={[{ label: isEs ? "Inicio" : "Home", to: isEs ? "/es" : "/" }, { label: copy.short }]} />
           <div className="max-w-4xl mx-auto">
-            <h1 className="font-title-retro text-3xl md:text-5xl text-primary mb-5">{copy.h1}</h1>
-            <p className="text-foreground/80 font-body text-base md:text-lg leading-relaxed mb-6">{copy.intro}</p>
+            <div className="text-center max-w-3xl mx-auto mt-4 md:mt-2 mb-8">
+              <h1 className="font-body text-sm md:text-base font-semibold tracking-wide text-primary mb-4">{copy.h1}</h1>
+              <p className="font-title-retro text-4xl md:text-5xl lg:text-6xl leading-tight text-primary text-balance">{copy.hook}</p>
+              <p className="font-subtitle-script text-gold text-[2.6rem] md:text-[3.6rem] leading-none mt-3 mb-6">{copy.hookLine}</p>
+              <p className="max-w-2xl mx-auto text-balance text-foreground/80 font-body text-base md:text-lg leading-relaxed">{copy.intro}</p>
+            </div>
 
             <div className="flex items-start gap-3 p-4 bg-primary/5 border border-primary/20 rounded-lg mb-10">
               <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -83,7 +88,7 @@ export default async function ValentinePageView({ language }: { language: Langua
 
             <section className="mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground mb-4">{copy.gridTitle}</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8">
                 {products.map((p, i) => (
                   <Link key={p.handle} href={p.href} className="group block">
                     <div className="aspect-square overflow-hidden rounded-md bg-muted mb-2">
@@ -98,6 +103,7 @@ export default async function ValentinePageView({ language }: { language: Langua
                       />
                     </div>
                     <p className="font-display text-base text-foreground group-hover:text-primary">{p.title}</p>
+                    <p className="font-body text-sm text-foreground/80 leading-snug mt-1 mb-1.5">{p.phrase}</p>
                     {p.price ? (
                       <p className="font-body text-sm text-muted-foreground">
                         {isEs ? "Desde" : "From"} ${p.price}

@@ -272,8 +272,8 @@ export default async function HomeView({ language }: { language: Language }) {
       {valentinePhase() === "season" && (
         <section className="py-6 bg-primary/5 border-b border-primary/10">
           <Link href={l(VALENTINE_PATH[language])} className="container mx-auto px-6 flex flex-col items-center gap-1 text-center group">
-            <span className="font-title-retro text-2xl md:text-3xl text-primary">{VALENTINE_COPY[language].h1}</span>
-            <span className="font-body text-sm md:text-base text-foreground/80">{VALENTINE_COPY[language].notice.season.main}</span>
+            <span className="font-title-retro text-2xl md:text-3xl text-primary">{VALENTINE_COPY[language].hook}</span>
+            <span className="font-body text-sm md:text-base text-foreground/80">{VALENTINE_COPY[language].short}: {VALENTINE_COPY[language].notice.season.main.replace(/^[PO]/, (c) => c.toLowerCase())}</span>
             <span className="font-body text-sm text-primary underline underline-offset-4 inline-flex items-center gap-1.5">
               {isEs ? "Ver ramos" : "See bouquets"} <ArrowRight className="w-4 h-4" />
             </span>
